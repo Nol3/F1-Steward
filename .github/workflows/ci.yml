@@ -32,8 +32,15 @@ jobs:
 
       - name: Instalar ffmpeg (tests de video)
         # Los tests de video extraen fotogramas con ffmpeg; en una maquina sin ffmpeg se saltan y la
-        # cobertura cae por debajo de lo que dicen los documentos. En CI se instala para correrlos.
-        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+        # cobertura cae por debajo de lo que dicen los documentos. El runner de Ubuntu suele traerlo;
+        # si no, se instala con timeout para que un mirror lento de apt no bloquee el job.
+        run: |
+          if command -v ffmpeg >/dev/null 2>&1; then
+            echo "ffmpeg ya instalado: $(ffmpeg -version | head -1)"
+          else
+            sudo timeout 180 apt-get update -qq
+            sudo timeout 180 apt-get install -y -qq ffmpeg
+          fi
 
       - name: Instalar dependencias
         # Todas las dependencias, porque la suite cubre los tres componentes. Los tests NO necesitan
