@@ -1,0 +1,105 @@
+{
+  "casos": [
+    {
+      "caso": "A",
+      "veredicto": "incidente",
+      "esperado": true,
+      "deteccion": true,
+      "categoria": true,
+      "coches": 0.3333333333333333,
+      "deteccion_estricta": true,
+      "honesto": false,
+      "cacheada": true
+    },
+    {
+      "caso": "B",
+      "veredicto": "incidente",
+      "esperado": true,
+      "deteccion": true,
+      "categoria": null,
+      "coches": 0.5,
+      "deteccion_estricta": false,
+      "honesto": false,
+      "cacheada": true
+    },
+    {
+      "caso": "C",
+      "veredicto": "no_concluyente",
+      "esperado": false,
+      "deteccion": false,
+      "categoria": null,
+      "coches": null,
+      "deteccion_estricta": false,
+      "honesto": false,
+      "cacheada": true
+    },
+    {
+      "caso": "S1",
+      "veredicto": "incidente",
+      "esperado": true,
+      "deteccion": true,
+      "categoria": false,
+      "coches": 0.0,
+      "deteccion_estricta": false,
+      "honesto": false,
+      "cacheada": true
+    },
+    {
+      "caso": "S2",
+      "veredicto": "no_concluyente",
+      "esperado": true,
+      "deteccion": true,
+      "categoria": null,
+      "coches": 0.0,
+      "deteccion_estricta": false,
+      "honesto": true,
+      "cacheada": true
+    },
+    {
+      "caso": "S3",
+      "veredicto": "incidente",
+      "esperado": true,
+      "deteccion": true,
+      "categoria": false,
+      "coches": 0.0,
+      "deteccion_estricta": false,
+      "honesto": false,
+      "cacheada": true
+    },
+    {
+      "caso": "S4",
+      "veredicto": "incidente",
+      "esperado": true,
+      "deteccion": true,
+      "categoria": null,
+      "coches": 0.0,
+      "deteccion_estricta": false,
+      "honesto": false,
+      "cacheada": true
+    },
+    {
+      "caso": "S5",
+      "veredicto": "incidente",
+      "esperado": true,
+      "deteccion": true,
+      "categoria": null,
+      "coches": 0.0,
+      "deteccion_estricta": false,
+      "honesto": false,
+      "cacheada": true
+    },
+    {
+      "caso": "S6",
+      "veredicto": "incidente",
+      "esperado": true,
+      "deteccion": true,
+      "categoria": false,
+      "coches": 0.0,
+      "deteccion_estricta": false,
+      "honesto": false,
+      "cacheada": true
+    }
+  ],
+  "n": 9,
+  "sin_veredicto": []
+}

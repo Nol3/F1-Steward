@@ -1,0 +1,12 @@
+{
+  "answer": "Norris marcó la vuelta más rápida: **1:21,432 en la vuelta 53**, **0,313 s** por delante de Verstappen (**1:21,745, vuelta 43**).\n\nNorris alcanzó mayor velocidad punta (**339 frente a 333 km/h**). Verstappen tuvo más acelerador medio (**79,2% frente a 76,7%**) y más tiempo a fondo (**72,8% frente a 69,2%**). Por tercios de vuelta, Norris promedió más velocidad en los tres; Verstappen usó más acelerador en los tercios segundo y tercero.\n\n**Contexto:** Verstappen llevaba medios y Norris, duros. Se generó la gráfica comparativa de telemetría.",
+  "intent": "telemetry",
+  "plot_paths": [
+    "demo/telemetria_monza.png"
+  ],
+  "sources": [],
+  "citations": [],
+  "strategy": null,
+  "pending_approval": null,
+  "trace_id": "46f8d4009de81bdb11f1496b0c7e1b84"
+}

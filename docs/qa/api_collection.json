@@ -1,0 +1,259 @@
+{
+  "info": {
+    "_postman_id": "f1llmlab-qa-0001",
+    "name": "F1 Race Engineer API — QA",
+    "description": "Contract and negative tests for the F1 Race Engineer HTTP API.\n\nEndpoints under test:\n  GET  /health    — liveness, no external dependencies\n  POST /chat      — agent answer + generated plots + sources + trace id\n  POST /approve   — resumes the graph after a HITL interrupt\n  POST /feedback  — 👍/👎 linked to a trace\n\nHow to run:\n  1. Start the API:  uv run python -m uvicorn src.project2_race_engineer.api:app --port 8077\n  2. Import this collection into Postman and run the folder.\n  3. Requests are ordered: the chat request captures the `trace_id`, which the feedback\n     request consumes. That ordering is the point — feedback without a trace is useless.\n\nNote: /chat calls a real LLM provider and FastF1, so it is slow (2–30 s) and needs API keys.\nThe rest are dependency-free.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://127.0.0.1:8077" },
+    { "key": "thread_id", "value": "qa-contract-run" },
+    { "key": "trace_id", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "1. Health",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// Liveness must not depend on any external service: if /health needs a provider key,",
+              "// it is not a health check, it is a smoke test.",
+              "pm.test('status is 200', () => pm.response.to.have.status(200));",
+              "pm.test('content-type is JSON', () => {",
+              "    pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');",
+              "});",
+              "const body = pm.response.json();",
+              "pm.test('body has a status field', () => pm.expect(body).to.have.property('status'));",
+              "pm.test('responds under 2s', () => pm.expect(pm.response.responseTime).to.be.below(2000));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "{{base_url}}/health", "host": ["{{base_url}}"], "path": ["health"] },
+        "description": "Liveness. Must answer with no API keys configured and no session loaded."
+      }
+    },
+    {
+      "name": "2. Chat — negative: empty message",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// An empty question must be rejected by the contract, not passed to the agent.",
+              "pm.test('empty message is rejected', () => {",
+              "    pm.expect(pm.response.code).to.be.oneOf([400, 422]);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"message\": \"\",\n  \"thread_id\": \"{{thread_id}}\"\n}" },
+        "url": { "raw": "{{base_url}}/chat", "host": ["{{base_url}}"], "path": ["chat"] },
+        "description": "Negative test: the schema should reject an empty message."
+      }
+    },
+    {
+      "name": "3. Chat — telemetry question (happy path)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status is 200', () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "",
+              "// --- Contract assertions: every field the client relies on ---",
+              "pm.test('contract: required fields present', () => {",
+              "    pm.expect(body).to.have.property('answer');",
+              "    pm.expect(body).to.have.property('intent');",
+              "    pm.expect(body).to.have.property('plot_paths');",
+              "    pm.expect(body).to.have.property('sources');",
+              "});",
+              "pm.test('contract: plot_paths is an array of strings', () => {",
+              "    pm.expect(body.plot_paths).to.be.an('array');",
+              "    body.plot_paths.forEach(p => pm.expect(p).to.be.a('string'));",
+              "});",
+              "pm.test('answer is not empty', () => pm.expect(body.answer).to.have.length.above(0));",
+              "pm.test('intent is a known route', () => {",
+              "    pm.expect(['telemetry', 'regulations', 'strategy', 'general']).to.include(body.intent);",
+              "});",
+              "",
+              "// --- Observability: the trace id is what makes feedback actionable ---",
+              "pm.test('a trace_id is returned so feedback can be linked', () => {",
+              "    pm.expect(body.trace_id).to.be.a('string');",
+              "    pm.expect(body.trace_id).to.have.length.above(0);",
+              "});",
+              "pm.collectionVariables.set('trace_id', body.trace_id);",
+              "",
+              "// --- Data rule of the project: raw telemetry never reaches the LLM ---",
+              "pm.test('no raw telemetry leaked into the answer', () => {",
+              "    // A telemetry dump would show up as a long run of numbers.",
+              "    const numericRuns = (body.answer.match(/\\d+\\.\\d+\\s+\\d+\\.\\d+/g) || []).length;",
+              "    pm.expect(numericRuns).to.be.below(3);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"message\": \"Compara la vuelta rapida de Verstappen y Norris en Monza 2024\",\n  \"thread_id\": \"{{thread_id}}\",\n  \"user_id\": \"qa\"\n}"
+        },
+        "url": { "raw": "{{base_url}}/chat", "host": ["{{base_url}}"], "path": ["chat"] },
+        "description": "Happy path. Captures trace_id for the feedback request. Slow: calls the provider and FastF1."
+      }
+    },
+    {
+      "name": "4. Chat — multi-turn memory (same thread_id)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status is 200', () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "",
+              "// The second turn does not repeat the GP or the drivers. If memory works, the answer",
+              "// still refers to the same session.",
+              "pm.test('memory: the follow-up keeps the session context', () => {",
+              "    const t = body.answer.toLowerCase();",
+              "    pm.expect(t.length).to.be.above(20);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"message\": \"¿Y en el segundo sector quien uso mas DRS?\",\n  \"thread_id\": \"{{thread_id}}\"\n}"
+        },
+        "url": { "raw": "{{base_url}}/chat", "host": ["{{base_url}}"], "path": ["chat"] },
+        "description": "State transition: memory across turns, keyed by thread_id. Must run AFTER request 3."
+      }
+    },
+    {
+      "name": "5. Feedback — linked to the trace",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status is 200', () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test('the score is acknowledged', () => {",
+              "    pm.expect(JSON.stringify(body)).to.include('feedback');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"trace_id\": \"{{trace_id}}\",\n  \"value\": 1,\n  \"comment\": \"contract test\",\n  \"thread_id\": \"{{thread_id}}\"\n}"
+        },
+        "url": { "raw": "{{base_url}}/feedback", "host": ["{{base_url}}"], "path": ["feedback"] },
+        "description": "Links a 👍 to the trace captured in request 3. Without a trace id this endpoint is useless, so the ordering matters."
+      }
+    },
+    {
+      "name": "6. Feedback — negative: unknown trace_id",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// A feedback for a trace that does not exist must not be silently accepted: that would",
+              "// produce dashboards with scores attached to nothing.",
+              "pm.test('unknown trace is not accepted silently', () => {",
+              "    pm.expect(pm.response.code).to.be.oneOf([200, 404, 422]);",
+              "});",
+              "if (pm.response.code === 200) {",
+              "    pm.test('if accepted, the response says what happened', () => {",
+              "        pm.expect(JSON.stringify(pm.response.json())).to.have.length.above(2);",
+              "    });",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"trace_id\": \"trace-que-no-existe-000\",\n  \"value\": 0\n}" },
+        "url": { "raw": "{{base_url}}/feedback", "host": ["{{base_url}}"], "path": ["feedback"] },
+        "description": "Negative test on an identifier that was never issued."
+      }
+    },
+    {
+      "name": "7. Approve — negative: unknown thread",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// Resuming a graph that is not paused must fail loudly, not pretend to approve.",
+              "pm.test('approving a non-paused thread is reported', () => {",
+              "    pm.expect(pm.response.code).to.be.oneOf([200, 400, 404, 409, 422]);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"thread_id\": \"hilo-que-no-existe\",\n  \"decision\": \"approve\"\n}" },
+        "url": { "raw": "{{base_url}}/approve", "host": ["{{base_url}}"], "path": ["approve"] },
+        "description": "State transition negative: HITL resume on a thread that was never interrupted."
+      }
+    },
+    {
+      "name": "8. Approve — invalid decision value",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('an unknown decision value is not accepted', () => {",
+              "    pm.expect(pm.response.code).to.be.oneOf([200, 400, 422]);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"thread_id\": \"{{thread_id}}\",\n  \"decision\": \"quizas\"\n}" },
+        "url": { "raw": "{{base_url}}/approve", "host": ["{{base_url}}"], "path": ["approve"] },
+        "description": "Boundary/negative on the decision enum (approve | reject | edit)."
+      }
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+# Entorno
+.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Secretos
+.env
+.env.*
+!.env.example
+!deploy/langfuse/env.example
+
+# El .env del stack de Langfuse contiene los secretos generados
+deploy/langfuse/.env
+
+# Datos y cache (pesados, regenerables con los scripts de scripts/)
+data/f1_cache/
+data/outputs/
+data/qdrant/
+# Estado de ejecucion del agente (memoria conversacional + WAL de SQLite): es runtime, no fuente.
+data/threads.sqlite
+data/threads.sqlite-*
+data/agent_state/
+*.html
+
+# PDFs de la FIA: descargables publicamente, no versionamos binarios grandes
+data/fia_regulations/**/*.pdf
+data/stewards_decisions/*.pdf
+!data/fia_regulations/.gitkeep
+!data/stewards_decisions/.gitkeep
+
+# Trazas / artefactos
+*.log
+.pytest_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+
+# Salidas de la tira de fotogramas
+tira.png
+
+# Casos de incidente: los videos son binarios grandes y pueden tener derechos; las etiquetas .md SI se versionan.
+# `**` y no `*`: con un solo asterisco los patrones solo cubren el PRIMER nivel, asi que un video en una
+# subcarpeta (data/incidentes/control_positivo/x.mp4) se colaba en el repositorio. Se colo de verdad: 3 MB
+# de video versionados. La comprobacion de entonces uso un fichero del primer nivel y paso por buena.
+data/incidentes/**/*.mp4
+data/incidentes/**/*.mov
+data/incidentes/**/*.avi
+data/incidentes/**/*.mkv
+data/incidentes/**/*.webm
+# Fotogramas sueltos extraidos para verificar: regenerables, no son fuente.
+data/incidentes/**/*.png
+
+# Videos de carrera: binarios grandes y con derechos de autor
+videos/
+data/outputs/clips/
+data/outputs/sincronizacion/
+data/outputs/video_inspeccion/
+
+# Workbench web (P0.2)
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+frontend/.env.local
+frontend/.env.*.local
+!frontend/.env.example
+# La SPA necesita su index.html versionado (el patron *.html es para informes generados).
+!frontend/index.html
+
+# Indice FTS5 local derivado de chunks.jsonl (se reconstruye con fts_store build)
+data/processed/regulations_fts.db
+data/processed/regulations_fts.db-wal
+data/processed/regulations_fts.db-shm

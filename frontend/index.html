@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>F1-Steward — Explainable F1 Race Steward · RAG, telemetría y firma humana</title>
+    <meta
+      name="description"
+      content="F1-Steward: steward de F1 explicable y open source. RAG sobre reglamentos FIA con citas verificadas, agente de telemetría FastF1 con LangGraph y HITL, steward forense de vídeo con expediente PDF firmado y triaje determinista con reglas, panel de 3 comisarios y FTS5. 541 tests, CI verde, demo pública."
+    />
+    <meta
+      name="keywords"
+      content="F1-Steward, F1 Steward, race steward, Fórmula 1, FIA regulations RAG, FastF1, LangGraph, LangChain, FastAPI, React, telemetría F1, steward forense, human-in-the-loop, RAG citas verificadas, FTS5, explicable, open source, portfolio, Alejandro Cárdenas"
+    />
+    <meta name="author" content="Alejandro Cárdenas Parejo" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#050a18" />
+    <link rel="canonical" href="https://nol3.vercel.app/demos/f1-steward/" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="F1-Steward" />
+    <meta property="og:title" content="F1-Steward — Explainable F1 Race Steward · RAG, telemetría y firma humana" />
+    <meta
+      property="og:description"
+      content="RAG con citas verificadas, telemetría FastF1, steward forense con PDF firmado y triaje determinista con panel de 3 comisarios. 541 tests y CI verde."
+    />
+    <meta property="og:url" content="https://nol3.vercel.app/demos/f1-steward/" />
+    <meta property="og:image" content="https://nol3.vercel.app/demos/f1-steward/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="F1-Steward — Explainable F1 Race Steward" />
+    <meta property="og:locale" content="es_ES" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="F1-Steward — Explainable F1 Race Steward" />
+    <meta
+      name="twitter:description"
+      content="RAG con citas verificadas, telemetría, steward forense con firma humana y triaje determinista. Demo pública y repo MIT."
+    />
+    <meta name="twitter:image" content="https://nol3.vercel.app/demos/f1-steward/og-image.png" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "F1-Steward",
+        "alternateName": ["F1 Steward", "F1-Steward Workbench", "F1 LLM Lab"],
+        "url": "https://nol3.vercel.app/demos/f1-steward/",
+        "sameAs": ["https://github.com/Nol3/F1-Steward"],
+        "codeRepository": "https://github.com/Nol3/F1-Steward",
+        "description": "Explainable open-source F1 race steward: FIA regulations RAG with verified citations, FastF1 telemetry agent (LangGraph + human-in-the-loop), video forensic steward with signed PDF and deterministic incident triage (kinematics, symbolic rules, 3-voter panel, FTS5).",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Windows, Linux, macOS",
+        "programmingLanguage": ["Python", "TypeScript"],
+        "license": "https://opensource.org/licenses/MIT",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+        "keywords": "F1-Steward, F1 Steward, race steward, FIA regulations, RAG, FastF1, LangGraph, FastAPI, React, telemetry, human-in-the-loop",
+        "featureList": [
+          "FIA regulations RAG with verified citations",
+          "FastF1 telemetry agent with LangGraph checkpointing and HITL",
+          "Video forensic steward with signed PDF dossier",
+          "Deterministic incident triage: kinematics, symbolic rules, 3-persona panel, FTS5 BM25",
+          "Gateway hardening: CORS, API key, rate limit, request id, cost budget",
+          "541 tests, 76.90% coverage, CI green"
+        ],
+        "author": { "@type": "Person", "name": "Alejandro Cárdenas Parejo", "url": "https://nol3.vercel.app/" }
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "¿Qué es F1-Steward?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "F1-Steward es un steward de Fórmula 1 explicable y open source: responde consultas sobre reglamentos FIA con citas verificadas, analiza telemetría FastF1 con un agente LangGraph, revisa vídeo forense con expediente PDF firmado y hace triaje determinista con reglas y panel de tres comisarios."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿F1-Steward inventa las citas del reglamento?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No: cada cita se contrasta contra los fragmentos recuperados. Si el artículo no existe en las fuentes se marca como inválido. Además, el texto verificado de reglamentos no se reescribe con una segunda llamada al LLM."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿El veredicto del steward es una sanción oficial?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. F1-Steward es una demo de investigación no afiliada a la FIA ni a la Fórmula 1. El veredicto es una recomendación de apoyo y la decisión final la firma una persona (human-in-the-loop)."
+            }
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <h1>F1-Steward — Explainable F1 Race Steward</h1>
+      <p>
+        Steward de F1 explicable: RAG sobre reglamentos FIA con citas verificadas, agente de
+        telemetría FastF1 con LangGraph y aprobación humana, steward forense de vídeo con
+        expediente PDF firmado y triaje determinista con reglas, panel de tres comisarios y FTS5.
+      </p>
+      <p><a href="https://github.com/Nol3/F1-Steward">Repositorio en GitHub (MIT)</a></p>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

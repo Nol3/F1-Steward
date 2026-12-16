@@ -1,0 +1,36 @@
+{
+  "id": "demo-sintetico-01",
+  "expediente": {
+    "video": "demo_sintetico_incidente.mp4",
+    "clave": "demo-sintetico-01",
+    "categoria": "causing_a_collision",
+    "sancion_propuesta": "10 s de detención y parada (drive-through) — propuesta de demostración",
+    "reglamento": "2026 FIA F1 Sporting Regulations · Art. B2.5.1",
+    "decision_humana": null,
+    "aprobado_por": null,
+    "comentario_comisario": null,
+    "sancion_corregida": null,
+    "que_cambio": [],
+    "firmado_en": null,
+    "observacion": {
+      "resumen": "Caso sintético de demostración: el coche azul #27 cierra la trazada sobre el coche naranja #14 en la frenada, provoca el contacto y el naranja trompea. No corresponde a ninguna sesión real ni usa metraje de TV.",
+      "contacto": true,
+      "coches_implicados": [
+        "Coche azul #27 (sintético)",
+        "Coche naranja #14 (sintético)"
+      ],
+      "maniobra": "El azul se desplaza hacia el interior y contacta con el lateral del naranja.",
+      "indicios": [
+        "Trayectoria convergente",
+        "Contacto lateral",
+        "Trompo del coche naranja"
+      ],
+      "no_determinable": "Nada relevante: el clip es una reconstrucción sintética controlada."
+    },
+    "avisos": [
+      "Caso sintético para la demo pública; sin metraje real ni logos."
+    ],
+    "tira": "demo/tira_sintetica.png",
+    "generado": "2026-12-16T12:00:00"
+  }
+}

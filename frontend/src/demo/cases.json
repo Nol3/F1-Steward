@@ -1,0 +1,15 @@
+[
+  {
+    "id": "demo-sintetico-01",
+    "video": "demo_sintetico_incidente.mp4",
+    "categoria": "causing_a_collision",
+    "sancion_propuesta": "10 s de detención y parada (drive-through) — propuesta de demostración",
+    "decision_humana": null,
+    "aprobado_por": null,
+    "firmado": false,
+    "firmado_en": null,
+    "generado": "2026-12-16T12:00:00",
+    "has_pdf": false,
+    "has_strip": true
+  }
+]

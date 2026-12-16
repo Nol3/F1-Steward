@@ -1,0 +1,70 @@
+name: CI
+
+# Por que existe este fichero
+# ---------------------------
+# El smoke suite corre en 5 s y no lo lanzaba nadie automaticamente. Una suite que depende de que
+# alguien se acuerde de ejecutarla se pudre: los tests que fallan se dejan de mirar y el "<N> en verde"
+# del README pasa a ser una afirmacion que nadie puede comprobar.
+#
+# Y el numero en si: los documentos AFIRMAN numeros (tests, defectos, cobertura). Aqui se comprueban
+# contra la medida real, para que no puedan quedarse viejos sin que nadie se entere.
+#
+# A partir de aqui, un push que rompe un test se ve en GitHub sin que nadie lo cuente.
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  workflow_dispatch: # permite lanzarlo a mano desde la pestana Actions
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Instalar uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Instalar ffmpeg (tests de video)
+        # Los tests de video extraen fotogramas con ffmpeg; en una maquina sin ffmpeg se saltan y la
+        # cobertura cae por debajo de lo que dicen los documentos. En CI se instala para correrlos.
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+
+      - name: Instalar dependencias
+        # Todas las dependencias, porque la suite cubre los tres componentes. Los tests NO necesitan
+        # red, claves de API ni el corpus indexado: el smoke suite es autonomo a proposito, y los
+        # tests que si necesitan un proveedor se saltan solos cuando falta la clave.
+        run: uv sync --all-groups --frozen
+
+      - name: Lint
+        # El proyecto se mantiene en cero avisos. Si esto falla, es que se ha colado algo sin mirar.
+        run: uv run ruff check src scripts tests
+
+      - name: Suite completa con cobertura
+        # Se escribe TAMBIEN el JSON: el paso siguiente lee de ahi la cobertura medida. Sin el, el
+        # verificador no tendria con que comparar la cifra que afirman los documentos y se limitaria a
+        # avisar de que no hay medida — que es honesto pero inutil.
+        run: uv run pytest --cov=src --cov-report=term-missing:skip-covered --cov-report=json:data/outputs/coverage.json
+
+      - name: Cobertura de ramas del agente (P1.8)
+        # El umbral global de 70 es de linea; aqui se mide ademas ramas del grafo P2 con el test
+        # multi-turno guionizado y los tests de rutas/HITL. --cov-branch hace que el porcentaje sea
+        # linea+rama; 70 es el suelo, no el objetivo (medido ~78 % en graph.py).
+        run: uv run pytest tests/test_race_engineer.py tests/test_graph_limits.py tests/test_api_contract.py tests/test_smoke.py -q --cov=src.project2_race_engineer.graph --cov-branch --cov-report=term-missing --cov-fail-under=70
+
+      - name: Los numeros de la documentacion son los que el proyecto tiene
+        # Se comprueba DESPUES de la suite, porque necesita la cobertura recien medida.
+        # Por que existe: el 2026-10-13 una auditoria encontro 17 numeros desfasados repartidos en
+        # cinco ficheros (el README decia 399 tests cuando habia 461). Un dato escrito a mano en cinco
+        # sitios se queda viejo en cuatro, y el README es lo primero que lee quien evalua el proyecto.
+        run: uv run python scripts/qa/verificar_numeros.py
+
+      - name: Smoke suite (la puerta antes de una release)
+        # Se ejecuta aparte y con nombre propio: es el subconjunto que tiene que pasar siempre, y
+        # verlo como paso independiente deja claro cuando falla ESA puerta y no un test cualquiera.
+        run: uv run pytest tests/test_smoke.py -q
