@@ -105,7 +105,8 @@ export default function App() {
           <div className="mb-5 rounded-xl border border-amber-500/25 bg-amber-500/[0.07] px-4 py-3 text-xs leading-relaxed text-amber-100/90">
             <strong className="font-semibold text-amber-200">Demo pública con datos precargados.</strong> Una
             consulta real de reglamento, una comparativa real de telemetría, un expediente
-            sintético (sin metraje de TV) y tres packs de triaje determinista precargados. El
+            sintético (sin metraje de TV) y cuatro packs de triaje determinista precargados
+            (tres sintéticos y uno real de FastF1: Monza 2024, VER vs NOR). El
             backend FastAPI, el RAG y LangGraph están en el repositorio para ejecutarlos en local.
           </div>
         )}

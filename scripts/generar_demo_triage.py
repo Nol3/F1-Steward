@@ -1,4 +1,4 @@
-"""Genera el fixture de la pestana Triage del workbench (3 packs + resultados precalculados).
+"""Genera el fixture de la pestana Triage del workbench (3 packs sinteticos + 1 FastF1 real).
 
 En modo demo la UI no llama al backend: muestra estos resultados. En modo live envia el pack
 a POST /incidents/triage (misma logica). Las citas se calculan con el indice FTS5 local si
