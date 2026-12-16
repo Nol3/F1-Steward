@@ -51,16 +51,16 @@ export default function App() {
             <a
               href={PORTFOLIO_URL}
               className="mono inline-flex items-center gap-1.5 text-xs text-slate-400 transition hover:text-white"
-              aria-label="Volver al portfolio de Alejandro Cárdenas"
+             
             >
               <span className="text-blue-400">&lt;</span>
               AC
               <span className="text-cyan-400">.</span>
               dev
               <span className="text-blue-400"> /&gt;</span>
-              <span className="text-slate-600">/</span>
+              <span className="text-slate-400">/</span>
               <span>demos</span>
-              <span className="text-slate-600">/</span>
+              <span className="text-slate-400">/</span>
               <span className="text-slate-200">f1-steward</span>
             </a>
             <p className="mono mt-5 text-xs font-medium uppercase tracking-[0.28em] text-blue-400">
@@ -89,7 +89,7 @@ export default function App() {
               GitHub ↗
             </a>
             <a
-              className="rounded-lg bg-blue-500 px-3 py-1.5 font-medium text-white shadow-lg shadow-blue-500/25 transition hover:bg-blue-400"
+              className="rounded-lg bg-blue-600 px-3 py-1.5 font-medium text-white shadow-lg shadow-blue-500/25 transition hover:bg-blue-600"
               href={DOCS_URL}
               target="_blank"
               rel="noreferrer"
@@ -111,7 +111,7 @@ export default function App() {
           </div>
         )}
 
-        <div className="mono mb-4 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] text-slate-500">
+        <div className="mono mb-4 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] text-slate-400">
           <span className="uppercase tracking-[0.2em] text-slate-400">Código de color</span>
           {LEGEND.map((item) => (
             <span key={item.label} className="inline-flex items-center gap-1.5">
@@ -132,7 +132,7 @@ export default function App() {
                 onClick={() => setTab(item.id)}
                 className={`relative overflow-hidden rounded-2xl border px-4 py-3 text-left transition ${
                   active
-                    ? "border-blue-500/40 bg-blue-500/[0.07] text-white shadow-lg shadow-blue-950/40"
+                    ? "border-blue-500/40 bg-blue-600/[0.07] text-white shadow-lg shadow-blue-950/40"
                     : "border-white/[0.07] bg-card text-slate-300 hover:border-blue-500/25 hover:bg-card-hover"
                 }`}
               >
@@ -157,7 +157,7 @@ export default function App() {
         </div>
       </main>
 
-      <footer className="relative border-t border-white/[0.06] py-6 text-center text-xs text-slate-500">
+      <footer className="relative border-t border-white/[0.06] py-6 text-center text-xs text-slate-400">
         <p className="mono px-5">
           Apoyo al triaje: las decisiones finales las firma una persona. · Demo sin logos ni metraje de F1.
         </p>

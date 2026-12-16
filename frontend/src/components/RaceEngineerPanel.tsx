@@ -47,18 +47,18 @@ function PlotImage({ path }: { path: string }) {
 
   if (failed) {
     return (
-      <p className="rounded-lg border border-slate-800 bg-slate-950/60 px-3 py-2 text-xs text-slate-500">
+      <p className="rounded-lg border border-slate-800 bg-slate-950/60 px-3 py-2 text-xs text-slate-400">
         No se pudo cargar la gráfica: <span className="mono">{path}</span>
       </p>
     );
   }
   if (!url) {
-    return <p className="text-xs text-slate-500">Cargando gráfica…</p>;
+    return <p className="text-xs text-slate-400">Cargando gráfica…</p>;
   }
   return (
     <figure className="overflow-hidden rounded-xl border border-slate-800 bg-slate-950/60">
       <img src={url} alt={`Gráfica de telemetría ${path}`} className="w-full" />
-      <figcaption className="mono truncate px-3 py-2 text-[11px] text-slate-500">{path}</figcaption>
+      <figcaption className="mono truncate px-3 py-2 text-[11px] text-slate-400">{path}</figcaption>
     </figure>
   );
 }
@@ -151,15 +151,15 @@ export function RaceEngineerPanel() {
         </p>
         <dl className="mt-5 space-y-3 text-xs">
           <div className="rounded-xl border border-slate-800 bg-slate-950/50 px-3 py-2.5">
-            <dt className="text-slate-500">thread_id</dt>
+            <dt className="text-slate-400">thread_id</dt>
             <dd className="mono mt-1 break-all text-sky-300">{threadId}</dd>
           </div>
           <div className="rounded-xl border border-slate-800 bg-slate-950/50 px-3 py-2.5">
-            <dt className="text-slate-500">Memoria</dt>
+            <dt className="text-slate-400">Memoria</dt>
             <dd className="mt-1 text-slate-300">SQLite · contexto multi-turno</dd>
           </div>
           <div className="rounded-xl border border-slate-800 bg-slate-950/50 px-3 py-2.5">
-            <dt className="text-slate-500">Regla de datos</dt>
+            <dt className="text-slate-400">Regla de datos</dt>
             <dd className="mt-1 text-slate-300">La telemetría cruda nunca entra al LLM</dd>
           </div>
         </dl>
@@ -170,7 +170,7 @@ export function RaceEngineerPanel() {
         >
           Nueva conversación
         </button>
-        <div className="mt-4 space-y-1.5 text-xs text-slate-500">
+        <div className="mt-4 space-y-1.5 text-xs text-slate-400">
           <p>Prueba: «Compara la vuelta rápida de VER y NOR en Monza 2024».</p>
           <p>Prueba: «¿Cuándo debo parar en boxes en la vuelta 30?»</p>
         </div>
@@ -186,7 +186,7 @@ export function RaceEngineerPanel() {
 
         <div className="mt-4 flex-1 space-y-4 overflow-y-auto pr-1">
           {messages.length === 0 && (
-            <div className="rounded-2xl border border-dashed border-slate-800 p-8 text-center text-sm text-slate-500">
+            <div className="rounded-2xl border border-dashed border-slate-800 p-8 text-center text-sm text-slate-400">
               Pregunta por telemetría, reglamento o estrategia. Si el cálculo pide aprobación, el
               grafo se pausa y aparece la tarjeta de decisión humana.
             </div>
@@ -200,7 +200,7 @@ export function RaceEngineerPanel() {
               <div
                 className={`max-w-[92%] rounded-2xl px-4 py-3 text-sm leading-relaxed ${
                   message.role === "user"
-                    ? "bg-sky-500 text-white"
+                    ? "bg-sky-700 text-white"
                     : "border border-slate-800 bg-slate-950/60 text-slate-100"
                 }`}
               >
@@ -346,7 +346,7 @@ export function RaceEngineerPanel() {
           <button
             type="submit"
             disabled={loading || pending !== null || !input.trim()}
-            className="rounded-xl bg-sky-500 px-4 py-2.5 text-sm font-semibold text-white hover:bg-sky-400 disabled:cursor-not-allowed disabled:opacity-50"
+            className="rounded-xl bg-sky-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-sky-700 disabled:cursor-not-allowed disabled:opacity-50"
           >
             Enviar
           </button>

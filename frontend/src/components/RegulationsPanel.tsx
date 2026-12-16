@@ -99,7 +99,7 @@ export function RegulationsPanel() {
           <button
             type="submit"
             disabled={loading || !question.trim()}
-            className="rounded-xl bg-sky-500 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-sky-400 disabled:cursor-not-allowed disabled:opacity-50"
+            className="rounded-xl bg-sky-700 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-sky-700 disabled:cursor-not-allowed disabled:opacity-50"
           >
             {loading ? "Consultando el reglamento…" : "Preguntar al reglamento"}
           </button>
@@ -129,7 +129,7 @@ export function RegulationsPanel() {
         </div>
 
         {!answer && !loading && (
-          <p className="mt-3 text-sm text-slate-500">
+          <p className="mt-3 text-sm text-slate-400">
             La respuesta aparece aquí con sus fuentes y la comprobación de citas.
           </p>
         )}
@@ -195,7 +195,7 @@ export function RegulationsPanel() {
                   >
                     <summary className="cursor-pointer text-xs font-medium text-slate-200">
                       [{index + 1}] {source.citation}
-                      <span className="ml-2 text-slate-500">score {source.score.toFixed(3)}</span>
+                      <span className="ml-2 text-slate-400">score {source.score.toFixed(3)}</span>
                     </summary>
                     {source.title && (
                       <p className="mt-2 text-xs font-medium text-slate-300">{source.title}</p>

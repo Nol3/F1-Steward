@@ -1,0 +1,159 @@
+{
+  "dataset": "fia-2026-singapore-sprint-real",
+  "n": 4,
+  "disclaimer": "Set real de regresion con telemetria FastF1 de la sprint de Singapur 2026 y etiquetas de mensajes FIA (categoria/disposicion, no sancion final); n=4, resolucion ~11.8 m; no es muestra representativa.",
+  "modes": {
+    "full": {
+      "mode": "full",
+      "n": 4,
+      "agreement": 0.25,
+      "ok": 1,
+      "abstention_rate": 0.0,
+      "review": 0,
+      "rows": [
+        {
+          "incident_id": "fia-2026-singapore-sprint-s1",
+          "truth": "PENALTY",
+          "prediction": "PENALTY",
+          "ok": true,
+          "symbolic_verdict": "PENALTY"
+        },
+        {
+          "incident_id": "fia-2026-singapore-sprint-s3",
+          "truth": "PENALTY",
+          "prediction": "NFA",
+          "ok": false,
+          "symbolic_verdict": "NFA"
+        },
+        {
+          "incident_id": "fia-2026-singapore-sprint-s5",
+          "truth": "NFA",
+          "prediction": "PENALTY",
+          "ok": false,
+          "symbolic_verdict": "PENALTY"
+        },
+        {
+          "incident_id": "fia-2026-singapore-sprint-s6",
+          "truth": "PENALTY",
+          "prediction": "NFA",
+          "ok": false,
+          "symbolic_verdict": "NFA"
+        }
+      ]
+    },
+    "rules_only": {
+      "mode": "rules_only",
+      "n": 4,
+      "agreement": 0.25,
+      "ok": 1,
+      "abstention_rate": 0.0,
+      "review": 0,
+      "rows": [
+        {
+          "incident_id": "fia-2026-singapore-sprint-s1",
+          "truth": "PENALTY",
+          "prediction": "PENALTY",
+          "ok": true,
+          "symbolic_verdict": null
+        },
+        {
+          "incident_id": "fia-2026-singapore-sprint-s3",
+          "truth": "PENALTY",
+          "prediction": "NFA",
+          "ok": false,
+          "symbolic_verdict": null
+        },
+        {
+          "incident_id": "fia-2026-singapore-sprint-s5",
+          "truth": "NFA",
+          "prediction": "PENALTY",
+          "ok": false,
+          "symbolic_verdict": null
+        },
+        {
+          "incident_id": "fia-2026-singapore-sprint-s6",
+          "truth": "PENALTY",
+          "prediction": "NFA",
+          "ok": false,
+          "symbolic_verdict": null
+        }
+      ]
+    },
+    "telemetry_only": {
+      "mode": "telemetry_only",
+      "n": 4,
+      "agreement": 0.25,
+      "ok": 1,
+      "abstention_rate": 0.0,
+      "review": 0,
+      "rows": [
+        {
+          "incident_id": "fia-2026-singapore-sprint-s1",
+          "truth": "PENALTY",
+          "prediction": "PENALTY",
+          "ok": true,
+          "symbolic_verdict": null
+        },
+        {
+          "incident_id": "fia-2026-singapore-sprint-s3",
+          "truth": "PENALTY",
+          "prediction": "NFA",
+          "ok": false,
+          "symbolic_verdict": null
+        },
+        {
+          "incident_id": "fia-2026-singapore-sprint-s5",
+          "truth": "NFA",
+          "prediction": "PENALTY",
+          "ok": false,
+          "symbolic_verdict": null
+        },
+        {
+          "incident_id": "fia-2026-singapore-sprint-s6",
+          "truth": "PENALTY",
+          "prediction": "NFA",
+          "ok": false,
+          "symbolic_verdict": null
+        }
+      ]
+    },
+    "title_prior": {
+      "mode": "title_prior",
+      "n": 4,
+      "agreement": 0.25,
+      "ok": 1,
+      "abstention_rate": 0.0,
+      "review": 0,
+      "rows": [
+        {
+          "incident_id": "fia-2026-singapore-sprint-s1",
+          "truth": "PENALTY",
+          "prediction": "PENALTY",
+          "ok": true,
+          "symbolic_verdict": null
+        },
+        {
+          "incident_id": "fia-2026-singapore-sprint-s3",
+          "truth": "PENALTY",
+          "prediction": "NFA",
+          "ok": false,
+          "symbolic_verdict": null
+        },
+        {
+          "incident_id": "fia-2026-singapore-sprint-s5",
+          "truth": "NFA",
+          "prediction": "PENALTY",
+          "ok": false,
+          "symbolic_verdict": null
+        },
+        {
+          "incident_id": "fia-2026-singapore-sprint-s6",
+          "truth": "PENALTY",
+          "prediction": "NFA",
+          "ok": false,
+          "symbolic_verdict": null
+        }
+      ]
+    }
+  }
+}

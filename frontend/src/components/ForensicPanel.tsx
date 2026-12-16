@@ -198,7 +198,7 @@ export function ForensicPanel() {
         </p>
 
         <div className="mt-5 flex items-center justify-between">
-          <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+          <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
             Casos ({cases.length})
           </span>
           <button
@@ -213,9 +213,9 @@ export function ForensicPanel() {
         </div>
 
         <div className="mt-2 space-y-2">
-          {loadingCases && <p className="text-sm text-slate-500">Cargando casos…</p>}
+          {loadingCases && <p className="text-sm text-slate-400">Cargando casos…</p>}
           {!loadingCases && cases.length === 0 && (
-            <p className="rounded-xl border border-dashed border-slate-800 p-4 text-xs leading-relaxed text-slate-500">
+            <p className="rounded-xl border border-dashed border-slate-800 p-4 text-xs leading-relaxed text-slate-400">
               No hay expedientes generados en <span className="mono">data/outputs/expedientes/</span>.
               En una copia pública es lo esperado: no se redistribuyen clips ni expedientes con
               metraje de TV. Genera uno con <span className="mono">scripts/analizar_incidente.py</span>.
@@ -230,7 +230,7 @@ export function ForensicPanel() {
                 onClick={() => setSelectedId(item.id)}
                 className={`w-full rounded-xl border px-3 py-3 text-left transition ${
                   active
-                    ? "border-sky-500/60 bg-sky-500/10"
+                    ? "border-sky-500/60 bg-sky-700/10"
                     : "border-slate-800 bg-slate-950/40 hover:border-slate-700 hover:bg-slate-900/60"
                 }`}
               >
@@ -247,7 +247,7 @@ export function ForensicPanel() {
                   </span>
                 </div>
                 <p className="mt-1 truncate text-xs text-slate-400">{item.video}</p>
-                <p className="mt-1 text-[11px] text-slate-500">
+                <p className="mt-1 text-[11px] text-slate-400">
                   {item.categoria ? item.categoria.replaceAll("_", " ") : "sin categoría"} ·{" "}
                   {item.generado ?? "—"}
                 </p>
@@ -270,7 +270,7 @@ export function ForensicPanel() {
         )}
 
         {!selectedId && !loadingCases && (
-          <div className="rounded-2xl border border-dashed border-slate-800 p-8 text-center text-sm text-slate-500">
+          <div className="rounded-2xl border border-dashed border-slate-800 p-8 text-center text-sm text-slate-400">
             Selecciona un expediente para ver su evidencia y firmarlo.
           </div>
         )}
@@ -282,7 +282,7 @@ export function ForensicPanel() {
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
                 <h2 className="text-xl font-semibold text-white">Expediente {detail.id}</h2>
-                <p className="mt-1 text-xs text-slate-500">
+                <p className="mt-1 text-xs text-slate-400">
                   {video} · generado {textField(generado)}
                 </p>
               </div>
@@ -299,20 +299,20 @@ export function ForensicPanel() {
 
             <div className="grid gap-3 sm:grid-cols-2">
               <div className="rounded-xl border border-slate-800 bg-slate-950/50 p-3">
-                <p className="text-[11px] uppercase tracking-wider text-slate-500">Categoría</p>
+                <p className="text-[11px] uppercase tracking-wider text-slate-400">Categoría</p>
                 <p className="mt-1 text-sm text-slate-100">
                   {categoria ? categoria.replaceAll("_", " ") : "No determinada"}
                 </p>
               </div>
               <div className="rounded-xl border border-slate-800 bg-slate-950/50 p-3">
-                <p className="text-[11px] uppercase tracking-wider text-slate-500">
+                <p className="text-[11px] uppercase tracking-wider text-slate-400">
                   Decisión humana
                 </p>
                 <p className="mt-1 text-sm text-slate-100">
                   {decisionHumana ?? "—"}
                   {aprobadoPor ? ` · ${aprobadoPor}` : ""}
                 </p>
-                {firmadoEn && <p className="mt-1 text-[11px] text-slate-500">{firmadoEn}</p>}
+                {firmadoEn && <p className="mt-1 text-[11px] text-slate-400">{firmadoEn}</p>}
               </div>
             </div>
 
@@ -353,10 +353,10 @@ export function ForensicPanel() {
                   Tira de fotogramas con evidencia
                 </h3>
                 {stripFailed && (
-                  <p className="text-xs text-slate-500">No se pudo cargar la tira de fotogramas.</p>
+                  <p className="text-xs text-slate-400">No se pudo cargar la tira de fotogramas.</p>
                 )}
                 {!stripUrl && !stripFailed && (
-                  <p className="text-xs text-slate-500">Cargando tira de fotogramas…</p>
+                  <p className="text-xs text-slate-400">Cargando tira de fotogramas…</p>
                 )}
                 {stripUrl && (
                   <img
@@ -383,7 +383,7 @@ export function ForensicPanel() {
 
             <form className="rounded-2xl border border-slate-800 bg-slate-950/50 p-4" onSubmit={handleSign}>
               <h3 className="text-sm font-semibold text-white">Firma humana</h3>
-              <p className="mt-1 text-xs text-slate-500">
+              <p className="mt-1 text-xs text-slate-400">
                 Sin firma el expediente es una propuesta automática. Corregir la sanción queda
                 registrado como delta.
               </p>

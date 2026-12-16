@@ -1,0 +1,370 @@
+{
+  "incident_id": "fia-2026-singapore-sprint-s5",
+  "title": "FIA 2026 Singapur sprint S5: coches 10/27",
+  "cars": [
+    "GAS",
+    "HUL"
+  ],
+  "rows": [
+    {
+      "t": -1.919,
+      "car": "GAS",
+      "x": -158.9,
+      "y": 15.7,
+      "speed": 172.0,
+      "brake": 0.0,
+      "throttle": 100.0
+    },
+    {
+      "t": -1.919,
+      "car": "HUL",
+      "x": -146.0,
+      "y": 15.5,
+      "speed": 163.0,
+      "brake": 0.0,
+      "throttle": 100.0
+    },
+    {
+      "t": -1.739,
+      "car": "GAS",
+      "x": -167.3,
+      "y": 16.2,
+      "speed": 172.0,
+      "brake": 0.0,
+      "throttle": 100.0
+    },
+    {
+      "t": -1.739,
+      "car": "HUL",
+      "x": -154.1,
+      "y": 15.6,
+      "speed": 163.0,
+      "brake": 0.0,
+      "throttle": 100.0
+    },
+    {
+      "t": -1.459,
+      "car": "GAS",
+      "x": -180.6,
+      "y": 17.3,
+      "speed": 172.0,
+      "brake": 0.0,
+      "throttle": 100.0
+    },
+    {
+      "t": -1.459,
+      "car": "HUL",
+      "x": -167.5,
+      "y": 16.2,
+      "speed": 167.0,
+      "brake": 0.0,
+      "throttle": 100.0
+    },
+    {
+      "t": -1.219,
+      "car": "GAS",
+      "x": -192.1,
+      "y": 18.3,
+      "speed": 172.0,
+      "brake": 0.0,
+      "throttle": 100.0
+    },
+    {
+      "t": -1.219,
+      "car": "HUL",
+      "x": -179.7,
+      "y": 17.2,
+      "speed": 183.0,
+      "brake": 0.0,
+      "throttle": 100.0
+    },
+    {
+      "t": -1.139,
+      "car": "GAS",
+      "x": -195.9,
+      "y": 18.7,
+      "speed": 172.0,
+      "brake": 0.0,
+      "throttle": 100.0
+    },
+    {
+      "t": -1.139,
+      "car": "HUL",
+      "x": -183.9,
+      "y": 17.6,
+      "speed": 191.0,
+      "brake": 0.0,
+      "throttle": 100.0
+    },
+    {
+      "t": -0.939,
+      "car": "GAS",
+      "x": -205.4,
+      "y": 19.6,
+      "speed": 172.0,
+      "brake": 0.0,
+      "throttle": 100.0
+    },
+    {
+      "t": -0.939,
+      "car": "HUL",
+      "x": -195.2,
+      "y": 18.6,
+      "speed": 198.0,
+      "brake": 0.0,
+      "throttle": 100.0
+    },
+    {
+      "t": -0.659,
+      "car": "GAS",
+      "x": -218.7,
+      "y": 20.8,
+      "speed": 172.0,
+      "brake": 0.0,
+      "throttle": 100.0
+    },
+    {
+      "t": -0.659,
+      "car": "HUL",
+      "x": -210.4,
+      "y": 20.0,
+      "speed": 208.0,
+      "brake": 0.0,
+      "throttle": 100.0
+    },
+    {
+      "t": -0.419,
+      "car": "GAS",
+      "x": -230.1,
+      "y": 21.8,
+      "speed": 172.0,
+      "brake": 1.0,
+      "throttle": 100.0
+    },
+    {
+      "t": -0.419,
+      "car": "HUL",
+      "x": -224.4,
+      "y": 21.3,
+      "speed": 211.0,
+      "brake": 0.0,
+      "throttle": 100.0
+    },
+    {
+      "t": -0.219,
+      "car": "GAS",
+      "x": -239.6,
+      "y": 22.6,
+      "speed": 172.0,
+      "brake": 1.0,
+      "throttle": 100.0
+    },
+    {
+      "t": -0.219,
+      "car": "HUL",
+      "x": -237.0,
+      "y": 22.4,
+      "speed": 219.0,
+      "brake": 0.0,
+      "throttle": 100.0
+    },
+    {
+      "t": 0.0,
+      "car": "GAS",
+      "x": -250.0,
+      "y": 23.5,
+      "speed": 172.0,
+      "brake": 0.0,
+      "throttle": 100.0
+    },
+    {
+      "t": 0.0,
+      "car": "HUL",
+      "x": -249.9,
+      "y": 23.5,
+      "speed": 221.0,
+      "brake": 0.0,
+      "throttle": 100.0
+    },
+    {
+      "t": 0.2,
+      "car": "GAS",
+      "x": -259.5,
+      "y": 24.3,
+      "speed": 172.0,
+      "brake": 0.0,
+      "throttle": 100.0
+    },
+    {
+      "t": 0.2,
+      "car": "HUL",
+      "x": -262.5,
+      "y": 24.5,
+      "speed": 231.0,
+      "brake": 0.0,
+      "throttle": 100.0
+    },
+    {
+      "t": 0.4,
+      "car": "GAS",
+      "x": -269.0,
+      "y": 25.1,
+      "speed": 172.0,
+      "brake": 0.0,
+      "throttle": 100.0
+    },
+    {
+      "t": 0.4,
+      "car": "HUL",
+      "x": -275.4,
+      "y": 25.6,
+      "speed": 231.0,
+      "brake": 0.0,
+      "throttle": 100.0
+    },
+    {
+      "t": 0.62,
+      "car": "GAS",
+      "x": -279.5,
+      "y": 26.0,
+      "speed": 172.0,
+      "brake": 0.0,
+      "throttle": 100.0
+    },
+    {
+      "t": 0.62,
+      "car": "HUL",
+      "x": -289.8,
+      "y": 26.8,
+      "speed": 237.0,
+      "brake": 0.0,
+      "throttle": 100.0
+    },
+    {
+      "t": 0.7,
+      "car": "GAS",
+      "x": -283.3,
+      "y": 26.3,
+      "speed": 172.0,
+      "brake": 0.0,
+      "throttle": 100.0
+    },
+    {
+      "t": 0.7,
+      "car": "HUL",
+      "x": -295.2,
+      "y": 27.2,
+      "speed": 242.0,
+      "brake": 0.0,
+      "throttle": 100.0
+    },
+    {
+      "t": 0.98,
+      "car": "GAS",
+      "x": -300.6,
+      "y": 27.6,
+      "speed": 244.0,
+      "brake": 0.0,
+      "throttle": 100.0
+    },
+    {
+      "t": 0.98,
+      "car": "HUL",
+      "x": -314.1,
+      "y": 28.6,
+      "speed": 245.0,
+      "brake": 0.0,
+      "throttle": 100.0
+    },
+    {
+      "t": 1.22,
+      "car": "GAS",
+      "x": -316.9,
+      "y": 28.8,
+      "speed": 232.0,
+      "brake": 0.0,
+      "throttle": 100.0
+    },
+    {
+      "t": 1.22,
+      "car": "HUL",
+      "x": -331.3,
+      "y": 29.8,
+      "speed": 249.0,
+      "brake": 0.0,
+      "throttle": 100.0
+    },
+    {
+      "t": 1.4,
+      "car": "GAS",
+      "x": -339.1,
+      "y": 30.5,
+      "speed": 251.0,
+      "brake": 0.0,
+      "throttle": 100.0
+    },
+    {
+      "t": 1.4,
+      "car": "HUL",
+      "x": -353.8,
+      "y": 31.7,
+      "speed": 255.0,
+      "brake": 0.0,
+      "throttle": 100.0
+    },
+    {
+      "t": 1.7,
+      "car": "GAS",
+      "x": -350.3,
+      "y": 31.4,
+      "speed": 253.0,
+      "brake": 0.0,
+      "throttle": 100.0
+    },
+    {
+      "t": 1.7,
+      "car": "HUL",
+      "x": -365.2,
+      "y": 32.6,
+      "speed": 257.0,
+      "brake": 0.0,
+      "throttle": 100.0
+    }
+  ],
+  "meta": {
+    "source": "fastf1",
+    "schema_version": "triage-pack-2026.1",
+    "xy_scale": 0.1,
+    "units": {
+      "t": "s",
+      "x": "m",
+      "y": "m",
+      "speed": "km/h",
+      "brake": "0/1",
+      "throttle": "%"
+    },
+    "window": {
+      "t_center_s": 5773.651,
+      "half_window_s": 2.0
+    },
+    "samples": {
+      "GAS": 18,
+      "HUL": 18,
+      "total": {
+        "GAS": 18,
+        "HUL": 18
+      }
+    },
+    "warnings": [],
+    "fia_case": "S5",
+    "fia_source": "FIA, sprint de Singapur 2026, t=6109.9s (v11): TURN 1 INCIDENT INVOLVING CARS 10 (GAS) AND 27 (HUL) NOTED (y t=6638.9s: REVIEWED NO FURTHER INVESTIGATION)",
+    "fia_sanction": "revisado, sin mas investigacion",
+    "fia_message_t_s": 6109.9,
+    "contact_t_s": 5773.65,
+    "min_gap_raw_m": 0.1,
+    "resolution_note": "FastF1 posiciones ~11.8 m; el instante del mensaje FIA no es el del contacto; t_contact es el minimo de distancia en la ventana previa al mensaje."
+  },
+  "truth": "NFA",
+  "label_basis": "sancion FIA revisado/sin mas investigacion o no further action -> NFA",
+  "description": "FIA S5: coches 10/27 (GAS vs HUL), categoria=ninguna, sancion=revisado, sin mas investigacion"
+}

@@ -34,7 +34,7 @@ const VERDICT_STYLE: Record<string, string> = {
 const SEVERITY_STYLE: Record<string, string> = {
   high: "bg-rose-500/15 text-rose-300",
   medium: "bg-amber-500/15 text-amber-300",
-  low: "bg-sky-500/15 text-sky-300",
+  low: "bg-sky-700/15 text-sky-300",
 };
 
 export function TriagePanel() {
@@ -119,7 +119,7 @@ export function TriagePanel() {
           <button
             type="submit"
             disabled={loading || !selected}
-            className="rounded-xl bg-sky-500 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-sky-400 disabled:cursor-not-allowed disabled:opacity-50"
+            className="rounded-xl bg-sky-700 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-sky-700 disabled:cursor-not-allowed disabled:opacity-50"
           >
             {loading ? "Analizando…" : "Analizar incidente"}
           </button>
@@ -133,7 +133,7 @@ export function TriagePanel() {
 
         {result && (
           <div className="mt-5 space-y-3 border-t border-slate-800 pt-4">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-400">
               Seeds FTS5 generadas
             </p>
             <ul className="space-y-1 text-xs text-slate-400">
@@ -141,7 +141,7 @@ export function TriagePanel() {
                 <li key={seed}>· {seed}</li>
               ))}
             </ul>
-            <p className="text-[11px] leading-relaxed text-slate-500">
+            <p className="text-[11px] leading-relaxed text-slate-400">
               {DEMO_MODE ? "Demo estática: resultado precargado con el mismo código del endpoint. " : ""}
               Human-in-the-loop obligatorio: la decisión final la firma una persona.
             </p>
@@ -154,7 +154,7 @@ export function TriagePanel() {
           <div>
             <h2 className="text-lg font-semibold text-white">Dictamen explicable</h2>
             {result && (
-              <p className="mt-1 text-xs text-slate-500">
+              <p className="mt-1 text-xs text-slate-400">
                 {result.incident_id} · hash {result.pack_hash} · {result.rules_version}
               </p>
             )}
@@ -178,7 +178,7 @@ export function TriagePanel() {
 
         {loading && DEMO_DELAY_MS > 0 && <p className="mt-3 text-sm text-slate-400">Ejecutando reglas y panel…</p>}
         {!result && !loading && (
-          <p className="mt-3 text-sm text-slate-500">
+          <p className="mt-3 text-sm text-slate-400">
             Elige un pack y pulsa «Analizar incidente» para ver cinemática, reglas, votos y citas.
           </p>
         )}
@@ -198,7 +198,7 @@ export function TriagePanel() {
             </div>
 
             <div>
-              <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
+              <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-400">
                 Reglas disparadas
               </h3>
               <ul className="mt-2 space-y-2">
@@ -209,7 +209,7 @@ export function TriagePanel() {
                       <span className={`rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase ${SEVERITY_STYLE[rule.severity] ?? ""}`}>
                         {rule.severity}
                       </span>
-                      <span className="text-[11px] text-slate-500">{(rule.references ?? []).join(" · ")}</span>
+                      <span className="text-[11px] text-slate-400">{(rule.references ?? []).join(" · ")}</span>
                     </div>
                     <p className="mt-1 text-xs leading-relaxed text-slate-300">{rule.rationale}</p>
                   </li>
@@ -218,7 +218,7 @@ export function TriagePanel() {
             </div>
 
             <div>
-              <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
+              <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-400">
                 Panel de comisarios
               </h3>
               <div className="mt-2 grid gap-2 sm:grid-cols-3">
@@ -237,7 +237,7 @@ export function TriagePanel() {
             </div>
 
             <div>
-              <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
+              <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-400">
                 Citas del reglamento (BM25 · FTS5)
               </h3>
               {result.citations && result.citations.length > 0 ? (
@@ -257,11 +257,11 @@ export function TriagePanel() {
               )}
             </div>
 
-            <p className="text-[11px] leading-relaxed text-slate-500">
+            <p className="text-[11px] leading-relaxed text-slate-400">
               Contrato: {String((result.kinematics as Record<string, unknown>).schema_version ?? "triage-kinematics-2026.1")} ·
               unidades t s, x/y m, speed km/h (los campos desconocidos se muestran como «—», nunca como «no»).
             </p>
-            <p className="text-[11px] leading-relaxed text-slate-500">{result.disclaimer}</p>
+            <p className="text-[11px] leading-relaxed text-slate-400">{result.disclaimer}</p>
           </div>
         )}
       </section>
@@ -272,7 +272,7 @@ export function TriagePanel() {
 function Metric({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-xl border border-slate-800 bg-slate-950/50 px-3 py-2">
-      <p className="text-[10px] uppercase tracking-wide text-slate-500">{label}</p>
+      <p className="text-[10px] uppercase tracking-wide text-slate-400">{label}</p>
       <p className="mt-0.5 text-sm font-semibold text-slate-100">{value}</p>
     </div>
   );

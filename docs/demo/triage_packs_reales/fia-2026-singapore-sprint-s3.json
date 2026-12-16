@@ -1,0 +1,281 @@
+{
+  "incident_id": "fia-2026-singapore-sprint-s3",
+  "title": "FIA 2026 Singapur sprint S3: coches 5/23",
+  "cars": [
+    "BOR",
+    "ALB"
+  ],
+  "rows": [
+    {
+      "t": -1.82,
+      "car": "ALB",
+      "x": -962.7,
+      "y": -25.9,
+      "speed": 135.0,
+      "brake": 1.0,
+      "throttle": 0.0
+    },
+    {
+      "t": -1.82,
+      "car": "BOR",
+      "x": -957.1,
+      "y": -12.4,
+      "speed": 113.0,
+      "brake": 1.0,
+      "throttle": 0.0
+    },
+    {
+      "t": -1.541,
+      "car": "ALB",
+      "x": -961.0,
+      "y": -21.5,
+      "speed": 113.0,
+      "brake": 1.0,
+      "throttle": 0.0
+    },
+    {
+      "t": -1.541,
+      "car": "BOR",
+      "x": -955.4,
+      "y": -8.8,
+      "speed": 99.0,
+      "brake": 1.0,
+      "throttle": 0.0
+    },
+    {
+      "t": -1.281,
+      "car": "ALB",
+      "x": -956.1,
+      "y": -10.3,
+      "speed": 105.0,
+      "brake": 1.0,
+      "throttle": 0.0
+    },
+    {
+      "t": -1.281,
+      "car": "BOR",
+      "x": -950.3,
+      "y": 0.1,
+      "speed": 91.0,
+      "brake": 1.0,
+      "throttle": 0.0
+    },
+    {
+      "t": -0.921,
+      "car": "ALB",
+      "x": -953.4,
+      "y": -4.9,
+      "speed": 99.0,
+      "brake": 1.0,
+      "throttle": 0.0
+    },
+    {
+      "t": -0.921,
+      "car": "BOR",
+      "x": -947.2,
+      "y": 4.1,
+      "speed": 86.0,
+      "brake": 1.0,
+      "throttle": 0.0
+    },
+    {
+      "t": -0.661,
+      "car": "ALB",
+      "x": -949.9,
+      "y": 0.6,
+      "speed": 89.0,
+      "brake": 1.0,
+      "throttle": 0.0
+    },
+    {
+      "t": -0.661,
+      "car": "BOR",
+      "x": -943.0,
+      "y": 8.0,
+      "speed": 78.0,
+      "brake": 1.0,
+      "throttle": 0.0
+    },
+    {
+      "t": -0.381,
+      "car": "ALB",
+      "x": -944.0,
+      "y": 7.2,
+      "speed": 82.0,
+      "brake": 1.0,
+      "throttle": 0.0
+    },
+    {
+      "t": -0.381,
+      "car": "BOR",
+      "x": -935.7,
+      "y": 11.7,
+      "speed": 76.0,
+      "brake": 0.0,
+      "throttle": 0.0
+    },
+    {
+      "t": 0.0,
+      "car": "ALB",
+      "x": -939.6,
+      "y": 10.1,
+      "speed": 77.0,
+      "brake": 1.0,
+      "throttle": 0.0
+    },
+    {
+      "t": 0.0,
+      "car": "BOR",
+      "x": -930.6,
+      "y": 12.6,
+      "speed": 72.0,
+      "brake": 0.0,
+      "throttle": 0.0
+    },
+    {
+      "t": 0.2,
+      "car": "ALB",
+      "x": -934.5,
+      "y": 12.0,
+      "speed": 72.0,
+      "brake": 1.0,
+      "throttle": 0.0
+    },
+    {
+      "t": 0.2,
+      "car": "BOR",
+      "x": -925.1,
+      "y": 12.4,
+      "speed": 71.0,
+      "brake": 0.0,
+      "throttle": 7.0
+    },
+    {
+      "t": 0.56,
+      "car": "ALB",
+      "x": -929.2,
+      "y": 12.7,
+      "speed": 68.0,
+      "brake": 0.0,
+      "throttle": 0.0
+    },
+    {
+      "t": 0.56,
+      "car": "BOR",
+      "x": -919.6,
+      "y": 11.2,
+      "speed": 71.0,
+      "brake": 0.0,
+      "throttle": 9.0
+    },
+    {
+      "t": 0.86,
+      "car": "ALB",
+      "x": -921.7,
+      "y": 11.7,
+      "speed": 64.0,
+      "brake": 0.0,
+      "throttle": 13.0
+    },
+    {
+      "t": 0.86,
+      "car": "BOR",
+      "x": -911.4,
+      "y": 7.7,
+      "speed": 75.0,
+      "brake": 0.0,
+      "throttle": 18.0
+    },
+    {
+      "t": 1.24,
+      "car": "ALB",
+      "x": -915.3,
+      "y": 9.6,
+      "speed": 67.0,
+      "brake": 0.0,
+      "throttle": 30.0
+    },
+    {
+      "t": 1.24,
+      "car": "BOR",
+      "x": -904.3,
+      "y": 3.4,
+      "speed": 80.0,
+      "brake": 0.0,
+      "throttle": 23.0
+    },
+    {
+      "t": 1.64,
+      "car": "ALB",
+      "x": -910.0,
+      "y": 6.9,
+      "speed": 72.0,
+      "brake": 0.0,
+      "throttle": 45.0
+    },
+    {
+      "t": 1.64,
+      "car": "BOR",
+      "x": -898.3,
+      "y": -0.8,
+      "speed": 90.0,
+      "brake": 0.0,
+      "throttle": 42.0
+    },
+    {
+      "t": 1.88,
+      "car": "ALB",
+      "x": -903.7,
+      "y": 3.0,
+      "speed": 77.0,
+      "brake": 0.0,
+      "throttle": 45.0
+    },
+    {
+      "t": 1.88,
+      "car": "BOR",
+      "x": -891.0,
+      "y": -6.5,
+      "speed": 95.0,
+      "brake": 0.0,
+      "throttle": 46.0
+    }
+  ],
+  "meta": {
+    "source": "fastf1",
+    "schema_version": "triage-pack-2026.1",
+    "xy_scale": 0.1,
+    "units": {
+      "t": "s",
+      "x": "m",
+      "y": "m",
+      "speed": "km/h",
+      "brake": "0/1",
+      "throttle": "%"
+    },
+    "window": {
+      "t_center_s": 4830.471,
+      "half_window_s": 2.0
+    },
+    "samples": {
+      "BOR": 13,
+      "ALB": 13,
+      "total": {
+        "BOR": 13,
+        "ALB": 13
+      }
+    },
+    "warnings": [],
+    "fia_case": "S3",
+    "fia_source": "FIA, sprint de Singapur 2026, t=5800.9s (v8): TURN 16 INCIDENT INVOLVING CARS 23 (ALB) AND 5 (BOR) NOTED - CAUSING A COLLISION",
+    "fia_sanction": "notado; bajo investigacion despues de la sprint",
+    "fia_message_t_s": 5800.9,
+    "contact_t_s": 4830.47,
+    "min_gap_raw_m": 9.34,
+    "resolution_note": "FastF1 posiciones ~11.8 m; el instante del mensaje FIA no es el del contacto; t_contact es el minimo de distancia en la ventana previa al mensaje."
+  },
+  "category": "collision",
+  "truth": "PENALTY",
+  "label_basis": "categoria FIA causing_a_collision -> PENALTY",
+  "description": "FIA S3: coches 5/23 (BOR vs ALB), categoria=causing_a_collision, sancion=notado; bajo investigacion despues de la sprint"
+}

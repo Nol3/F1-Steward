@@ -43,9 +43,11 @@ sin cubrir; 45 módulos ≥15 sentencias, media 83,9 %); `ruff` limpio; CI con j
       metros, timedelta, ventana, filas incompletas y contrato de unidades.
 - [x] **QA docs al día**: `docs/qa/README.md` ya no dice «no CI» ni «28 smoke»; refleja 30 casos de
       humo, 43 defectos cerrados y el job `frontend`.
-- [ ] **Benchmark real etiquetado** (`P1`): el arnés acepta cualquier pack con `truth`, pero no hay
-      un set real redistribuible etiquetado por personas; el actual n=8 es sintético y se declara.
-      Criterio de cierre: ≥30 packs reales con etiqueta revisada y agreement global + por categoría.
+- [~] **Benchmark real etiquetado** (`P1`): añadido set real **n=4** de la sprint de Singapur 2026
+      (`docs/demo/triage_packs_reales/`, `docs/qa/triage_benchmark_reales.json`) con etiquetas FIA
+      y extracción FastF1; resultado **1/4** en todos los modos, documentado con sus causas
+      (resolución ~11,8 m, instante del mensaje ≠ contacto, etiqueta de categoría ≠ sanción final).
+      Criterio de cierre: ≥30 packs reales con etiqueta revisada por personas y agreement por categoría.
 - [ ] **Corpus Apéndice L / DSG** (`P1`): no se redistribuye por derechos; si se añade en local,
       `fts_store` ya filtra por sección y `citations_note` distingue «sin coincidencias» de «sin corpus».
 - [ ] **Pruebas de carga y accesibilidad a nivel de documento** (`P2`): fuera de CI; el smoke de 30

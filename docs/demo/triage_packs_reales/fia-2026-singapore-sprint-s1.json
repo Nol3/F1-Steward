@@ -1,0 +1,317 @@
+{
+  "incident_id": "fia-2026-singapore-sprint-s1",
+  "title": "FIA 2026 Singapur sprint S1: coches 11/18",
+  "cars": [
+    "PER",
+    "STR"
+  ],
+  "rows": [
+    {
+      "t": -1.82,
+      "car": "PER",
+      "x": -876.3,
+      "y": -18.7,
+      "speed": 113.0,
+      "brake": 0.0,
+      "throttle": 62.0
+    },
+    {
+      "t": -1.82,
+      "car": "STR",
+      "x": -870.0,
+      "y": -24.2,
+      "speed": 116.0,
+      "brake": 0.0,
+      "throttle": 42.0
+    },
+    {
+      "t": -1.54,
+      "car": "PER",
+      "x": -869.2,
+      "y": -24.9,
+      "speed": 129.0,
+      "brake": 0.0,
+      "throttle": 79.0
+    },
+    {
+      "t": -1.54,
+      "car": "STR",
+      "x": -863.2,
+      "y": -30.3,
+      "speed": 123.0,
+      "brake": 0.0,
+      "throttle": 50.0
+    },
+    {
+      "t": -1.261,
+      "car": "PER",
+      "x": -861.7,
+      "y": -31.6,
+      "speed": 146.0,
+      "brake": 0.0,
+      "throttle": 100.0
+    },
+    {
+      "t": -1.261,
+      "car": "STR",
+      "x": -856.0,
+      "y": -36.9,
+      "speed": 133.0,
+      "brake": 0.0,
+      "throttle": 79.0
+    },
+    {
+      "t": -1.101,
+      "car": "PER",
+      "x": -854.2,
+      "y": -38.6,
+      "speed": 146.0,
+      "brake": 0.0,
+      "throttle": 100.0
+    },
+    {
+      "t": -1.101,
+      "car": "STR",
+      "x": -849.0,
+      "y": -43.5,
+      "speed": 133.0,
+      "brake": 0.0,
+      "throttle": 79.0
+    },
+    {
+      "t": -0.761,
+      "car": "PER",
+      "x": -846.7,
+      "y": -45.7,
+      "speed": 155.0,
+      "brake": 0.0,
+      "throttle": 100.0
+    },
+    {
+      "t": -0.761,
+      "car": "STR",
+      "x": -842.6,
+      "y": -49.6,
+      "speed": 133.0,
+      "brake": 0.0,
+      "throttle": 79.0
+    },
+    {
+      "t": -0.501,
+      "car": "PER",
+      "x": -838.2,
+      "y": -53.8,
+      "speed": 159.0,
+      "brake": 0.0,
+      "throttle": 100.0
+    },
+    {
+      "t": -0.501,
+      "car": "STR",
+      "x": -834.5,
+      "y": -57.1,
+      "speed": 154.0,
+      "brake": 0.0,
+      "throttle": 100.0
+    },
+    {
+      "t": -0.241,
+      "car": "PER",
+      "x": -828.7,
+      "y": -62.2,
+      "speed": 184.0,
+      "brake": 0.0,
+      "throttle": 100.0
+    },
+    {
+      "t": -0.241,
+      "car": "STR",
+      "x": -826.1,
+      "y": -64.4,
+      "speed": 154.0,
+      "brake": 0.0,
+      "throttle": 100.0
+    },
+    {
+      "t": 0.0,
+      "car": "PER",
+      "x": -814.2,
+      "y": -74.4,
+      "speed": 184.0,
+      "brake": 0.0,
+      "throttle": 100.0
+    },
+    {
+      "t": 0.0,
+      "car": "STR",
+      "x": -814.3,
+      "y": -74.3,
+      "speed": 154.0,
+      "brake": 0.0,
+      "throttle": 100.0
+    },
+    {
+      "t": 0.28,
+      "car": "PER",
+      "x": -807.5,
+      "y": -80.0,
+      "speed": 193.0,
+      "brake": 0.0,
+      "throttle": 100.0
+    },
+    {
+      "t": 0.28,
+      "car": "STR",
+      "x": -809.0,
+      "y": -78.8,
+      "speed": 154.0,
+      "brake": 1.0,
+      "throttle": 100.0
+    },
+    {
+      "t": 0.62,
+      "car": "PER",
+      "x": -788.2,
+      "y": -96.1,
+      "speed": 206.0,
+      "brake": 0.0,
+      "throttle": 100.0
+    },
+    {
+      "t": 0.62,
+      "car": "STR",
+      "x": -793.4,
+      "y": -91.8,
+      "speed": 166.0,
+      "brake": 1.0,
+      "throttle": 104.0
+    },
+    {
+      "t": 0.9,
+      "car": "PER",
+      "x": -779.8,
+      "y": -102.7,
+      "speed": 212.0,
+      "brake": 0.0,
+      "throttle": 100.0
+    },
+    {
+      "t": 0.9,
+      "car": "STR",
+      "x": -786.6,
+      "y": -97.3,
+      "speed": 166.0,
+      "brake": 1.0,
+      "throttle": 104.0
+    },
+    {
+      "t": 1.12,
+      "car": "PER",
+      "x": -769.0,
+      "y": -110.6,
+      "speed": 221.0,
+      "brake": 0.0,
+      "throttle": 85.0
+    },
+    {
+      "t": 1.12,
+      "car": "STR",
+      "x": -777.5,
+      "y": -104.4,
+      "speed": 188.0,
+      "brake": 1.0,
+      "throttle": 100.0
+    },
+    {
+      "t": 1.32,
+      "car": "PER",
+      "x": -758.8,
+      "y": -117.5,
+      "speed": 223.0,
+      "brake": 0.0,
+      "throttle": 87.0
+    },
+    {
+      "t": 1.32,
+      "car": "STR",
+      "x": -769.1,
+      "y": -110.6,
+      "speed": 188.0,
+      "brake": 1.0,
+      "throttle": 100.0
+    },
+    {
+      "t": 1.58,
+      "car": "PER",
+      "x": -744.7,
+      "y": -125.5,
+      "speed": 226.0,
+      "brake": 0.0,
+      "throttle": 85.0
+    },
+    {
+      "t": 1.58,
+      "car": "STR",
+      "x": -757.9,
+      "y": -118.1,
+      "speed": 188.0,
+      "brake": 1.0,
+      "throttle": 100.0
+    },
+    {
+      "t": 1.78,
+      "car": "PER",
+      "x": -733.2,
+      "y": -130.9,
+      "speed": 231.0,
+      "brake": 0.0,
+      "throttle": 80.0
+    },
+    {
+      "t": 1.78,
+      "car": "STR",
+      "x": -748.9,
+      "y": -123.3,
+      "speed": 188.0,
+      "brake": 1.0,
+      "throttle": 100.0
+    }
+  ],
+  "meta": {
+    "source": "fastf1",
+    "schema_version": "triage-pack-2026.1",
+    "xy_scale": 0.1,
+    "units": {
+      "t": "s",
+      "x": "m",
+      "y": "m",
+      "speed": "km/h",
+      "brake": "0/1",
+      "throttle": "%"
+    },
+    "window": {
+      "t_center_s": 4836.751,
+      "half_window_s": 2.0
+    },
+    "samples": {
+      "PER": 15,
+      "STR": 15,
+      "total": {
+        "PER": 15,
+        "STR": 15
+      }
+    },
+    "warnings": [],
+    "fia_case": "S1",
+    "fia_source": "FIA, sprint de Singapur 2026, t=5376.9s (v5): TURN 16 INCIDENT INVOLVING CARS 11 (PER) AND 18 (STR) NOTED - CAUSING A COLLISION",
+    "fia_sanction": "notado en pista; investigado despues de la sprint",
+    "fia_message_t_s": 5376.9,
+    "contact_t_s": 4836.75,
+    "min_gap_raw_m": 0.14,
+    "resolution_note": "FastF1 posiciones ~11.8 m; el instante del mensaje FIA no es el del contacto; t_contact es el minimo de distancia en la ventana previa al mensaje."
+  },
+  "category": "collision",
+  "truth": "PENALTY",
+  "label_basis": "categoria FIA causing_a_collision -> PENALTY",
+  "description": "FIA S1: coches 11/18 (PER vs STR), categoria=causing_a_collision, sancion=notado en pista; investigado despues de la sprint"
+}

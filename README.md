@@ -106,7 +106,10 @@ req = urllib.request.Request(
 )
 print(urllib.request.urlopen(req).read().decode())
 PY
-uv run python scripts/qa/evaluar_triage.py             # benchmark n=8 + ablaciones
+uv run python scripts/qa/evaluar_triage.py             # benchmark sintético n=8 + ablaciones
+uv run python scripts/generar_packs_reales_triaje.py   # 4 packs reales FastF1 + etiquetas FIA
+uv run python scripts/qa/evaluar_triage.py --packs docs/demo/triage_packs_reales \
+    --out docs/qa/triage_benchmark_reales.json         # set real n=4: 1/4 honesto
 uv run python scripts/extraer_pack_fastf1.py --year 2024 --gp Monza --session R \
     --drivers VER NOR --lap 1 --out pack.json          # adaptador FastF1 -> pack (decimetros -> metros)
 ```

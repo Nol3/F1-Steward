@@ -84,14 +84,20 @@ def evaluar(packs: list[dict[str, Any]], *, mode: str) -> dict[str, Any]:
     }
 
 
-def run(path: Path = DEFAULT_PACKS) -> dict[str, Any]:
+def run(
+    path: Path = DEFAULT_PACKS,
+    *,
+    dataset: str = "synthetic-triage-regression",
+    disclaimer: str | None = None,
+) -> dict[str, Any]:
     packs = _load_packs(path)
     modes = ["full", "rules_only", "telemetry_only", "title_prior"]
     results = {mode: evaluar(packs, mode=mode) for mode in modes}
     return {
-        "dataset": "synthetic-triage-regression",
+        "dataset": dataset,
         "n": len(packs),
-        "disclaimer": "Set sintetico de regresion; no es una muestra representativa de decisiones reales de la FIA.",
+        "disclaimer": disclaimer
+        or "Set sintetico de regresion; no es una muestra representativa de decisiones reales de la FIA.",
         "modes": results,
     }
 
@@ -100,8 +106,10 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--packs", type=Path, default=DEFAULT_PACKS)
     parser.add_argument("--out", type=Path, default=DEFAULT_OUT)
+    parser.add_argument("--dataset", default="synthetic-triage-regression")
+    parser.add_argument("--disclaimer", default=None)
     args = parser.parse_args()
-    result = run(args.packs)
+    result = run(args.packs, dataset=args.dataset, disclaimer=args.disclaimer)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     for mode, data in result["modes"].items():

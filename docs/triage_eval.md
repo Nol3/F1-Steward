@@ -37,6 +37,39 @@ con año/GP/sesión/pilotos/ventana/muestras/warnings. `compute_kinematics` expo
 `null` (nunca se convierten en `false`). Uso: `scripts/extraer_pack_fastf1.py` (requiere FastF1;
 no se ejecuta en CI). Tests propios: `tests/test_fastf1_pack.py`.
 
+## Benchmark real (n=4, FastF1 + etiquetas FIA)
+
+`docs/qa/triage_benchmark_reales.json` y `docs/demo/triage_packs_reales/` contienen un set
+**real** extraído con `scripts/generar_packs_reales_triaje.py` de la sprint de Singapur 2026
+(FastF1, coches reales) y etiquetado con mensajes de race control de la FIA
+(`data/processed/casos_evaluacion.jsonl`). Solo entran los casos con dos coches y timestamp en la
+fuente: S1 (PER/STR, `causing_a_collision`), S3 (BOR/ALB, `causing_a_collision`), S5 (GAS/HUL,
+`revisado, sin mas investigacion`) y S6 (NOR/PIA, `causing_a_collision`). S2 y S4 quedan fuera
+porque la FIA solo nombra un coche y el triaje necesita dos.
+
+| Caso | Etiqueta FIA (`truth`) | Predicción `full` | ¿Acierto? |
+|---|---|---|---|
+| S1 | PENALTY | PENALTY | sí |
+| S3 | PENALTY | NFA | no |
+| S5 | NFA | PENALTY | no |
+| S6 | PENALTY | NFA | no |
+
+Resultado honesto: **1/4 (25 %)** en todos los modos (full, rules_only, telemetry_only y
+title_prior; sin abstenciones). No se ha maquillado: el set real saca a la luz los límites de la
+telemetría pública:
+
+- La etiqueta es la categoría/disposición FIA (`causing_a_collision` → `PENALTY`;
+  `revisado, sin más investigación` → `NFA`), **no una sanción final**; se guarda en `label_basis`.
+- El instante del mensaje FIA no es el del contacto; el script elige el mínimo de distancia en la
+  ventana previa al mensaje. En S3 la telemetría no muestra acercamiento (9,34 m en unidades
+  escaladas) y en S6 el mínimo queda a 2,38 m con resolución ~11,8 m: ambos acaban en `NFA`
+  cuando la FIA los etiqueta como colisión.
+- En S5 la telemetría sí ve contacto (gap ~0,1 m) y el sistema propone `PENALTY`, pero la FIA lo
+  revisó y dijo «sin más investigación». Es un falso positivo real, no un fallo del arnés.
+- `n=4` es pequeño y de una sola sesión; sirve de **regresión real y aviso de dominios**, no de
+  muestra representativa. Ampliar a ≥30 casos reales con etiquetas revisadas por personas sigue
+  como P1 en `docs/roadmap_f1_steward.md`.
+
 ## Cómo se calcula
 
 1. **Cinemática** (`kinematics.py`): hueco mínimo en `[t-1,5 s, t+1,5 s]` (no solo en `t=0`),
