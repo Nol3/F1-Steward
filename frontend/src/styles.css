@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+/*
+ * Tema del workbench alineado con el portfolio (Portfolio_Nol3):
+ * misma paleta navy (#050a18 / #080e1f / #0c1428 / #162033), mismos acentos
+ * azul→cian (#3b82f6 / #22d3ee) y mismas tipografías (Space Grotesk + JetBrains Mono).
+ * Se redefinen los tokens de Tailwind en vez de reescribir cada componente.
+ */
+@theme {
+  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --color-deep: #050a18;
+  --color-surface: #080e1f;
+  --color-card: #0c1428;
+  --color-card-hover: #0f192f;
+
+  --color-slate-950: #050a18;
+  --color-slate-900: #080e1f;
+  --color-slate-800: #162033;
+  --color-slate-700: #253451;
+  --color-slate-600: #475569;
+  --color-slate-500: #64748b;
+  --color-slate-400: #94a3b8;
+  --color-slate-300: #cbd5e1;
+  --color-slate-200: #e2e8f0;
+  --color-slate-100: #f1f5f9;
+
+  --color-sky-950: #172554;
+  --color-sky-500: #3b82f6;
+  --color-sky-400: #60a5fa;
+  --color-sky-300: #93c5fd;
+  --color-sky-200: #bfdbfe;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: #050a18;
+  color: #e2e8f0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: rgba(59, 130, 246, 0.25);
+  color: #f1f5f9;
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050a18;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #3b82f6, #06b6d4);
+  border-radius: 10px;
+}
+
+.card {
+  border: 1px solid #162033;
+  background: #0c1428;
+  border-radius: 1rem;
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+/* Misma rejilla de puntos del hero del portfolio */
+.bg-grid {
+  background-image: url("data:image/svg+xml,%3Csvg width='32' height='32' viewBox='0 0 32 32' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='1' cy='1' r='1' fill='%23ffffff' fill-opacity='0.06'/%3E%3C/svg%3E");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

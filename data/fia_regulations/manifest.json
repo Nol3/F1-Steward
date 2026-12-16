@@ -1,0 +1,45 @@
+{
+  "fetched_at": "2026-09-30T10:49:39.061684+00:00",
+  "docs": {
+    "2026-A": {
+      "status": "downloaded",
+      "path": "data\\fia_regulations\\2026\\section_A_general_provisions_iss03.pdf",
+      "year": 2026,
+      "section": "A",
+      "issue": 3,
+      "url": "https://www.fia.com/system/files/documents/fia_2026_f1_regulations_-_section_a_general_provisions_-_iss_03_-_2026-06-25.pdf",
+      "sha256": "6ce8c9420ddb8194e1b5ea8f678dbbdcb4bb2094780e636324b709ee70d276d6",
+      "bytes": 972269
+    },
+    "2026-B": {
+      "status": "downloaded",
+      "path": "data\\fia_regulations\\2026\\section_B_sporting_iss08.pdf",
+      "year": 2026,
+      "section": "B",
+      "issue": 8,
+      "url": "https://www.fia.com/system/files/documents/fia_2026_f1_regulations_-_section_b_sporting_-_iss_08_-_2026-08-05_7.pdf",
+      "sha256": "cbe329807d7803a4db511f80d829de1212d0c6a1c3b327cddb1b841823baa9fd",
+      "bytes": 1328277
+    },
+    "2026-C": {
+      "status": "downloaded",
+      "path": "data\\fia_regulations\\2026\\section_C_technical_iss20.pdf",
+      "year": 2026,
+      "section": "C",
+      "issue": 20,
+      "url": "https://www.fia.com/system/files/documents/fia_2026_f1_regulations_-_section_c_technical_-_iss_20_-_2026-08-05.pdf",
+      "sha256": "cf0b919eef5eecc27497fb6de012f8d27e200f6dbd34d62b7e5385f7274ff652",
+      "bytes": 5825714
+    },
+    "2026-F": {
+      "status": "downloaded",
+      "path": "data\\fia_regulations\\2026\\section_F_operational_iss10.pdf",
+      "year": 2026,
+      "section": "F",
+      "issue": 10,
+      "url": "https://www.fia.com/system/files/documents/fia_2026_f1_regulations_-_section_f_operational_-_iss_10_-_2026-08-05.pdf",
+      "sha256": "c53c9f07e6313d0c0a0263204d745ba1f99e8c496286924a2166bc66dac38845",
+      "bytes": 492202
+    }
+  }
+}

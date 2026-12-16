@@ -1,0 +1,271 @@
+{
+  "dataset": "synthetic-triage-regression",
+  "n": 8,
+  "disclaimer": "Set sintetico de regresion; no es una muestra representativa de decisiones reales de la FIA.",
+  "modes": {
+    "full": {
+      "mode": "full",
+      "n": 8,
+      "agreement": 1.0,
+      "ok": 8,
+      "abstention_rate": 0.0,
+      "review": 0,
+      "rows": [
+        {
+          "incident_id": "syn-001-tight-contact",
+          "truth": "PENALTY",
+          "prediction": "PENALTY",
+          "ok": true,
+          "symbolic_verdict": "PENALTY"
+        },
+        {
+          "incident_id": "syn-002-mutual-braking",
+          "truth": "NFA",
+          "prediction": "NFA",
+          "ok": true,
+          "symbolic_verdict": "NFA"
+        },
+        {
+          "incident_id": "syn-003-closing-contact",
+          "truth": "PENALTY",
+          "prediction": "PENALTY",
+          "ok": true,
+          "symbolic_verdict": "PENALTY"
+        },
+        {
+          "incident_id": "syn-004-track-limits",
+          "truth": "PENALTY",
+          "prediction": "PENALTY",
+          "ok": true,
+          "symbolic_verdict": "PENALTY"
+        },
+        {
+          "incident_id": "syn-005-unsafe-release",
+          "truth": "PENALTY",
+          "prediction": "PENALTY",
+          "ok": true,
+          "symbolic_verdict": "PENALTY"
+        },
+        {
+          "incident_id": "syn-006-forced-off",
+          "truth": "PENALTY",
+          "prediction": "PENALTY",
+          "ok": true,
+          "symbolic_verdict": "PENALTY"
+        },
+        {
+          "incident_id": "syn-007-clean-pass",
+          "truth": "NFA",
+          "prediction": "NFA",
+          "ok": true,
+          "symbolic_verdict": "NFA"
+        },
+        {
+          "incident_id": "syn-008-title-leak",
+          "truth": "NFA",
+          "prediction": "NFA",
+          "ok": true,
+          "symbolic_verdict": "NFA"
+        }
+      ]
+    },
+    "rules_only": {
+      "mode": "rules_only",
+      "n": 8,
+      "agreement": 1.0,
+      "ok": 8,
+      "abstention_rate": 0.0,
+      "review": 0,
+      "rows": [
+        {
+          "incident_id": "syn-001-tight-contact",
+          "truth": "PENALTY",
+          "prediction": "PENALTY",
+          "ok": true,
+          "symbolic_verdict": null
+        },
+        {
+          "incident_id": "syn-002-mutual-braking",
+          "truth": "NFA",
+          "prediction": "NFA",
+          "ok": true,
+          "symbolic_verdict": null
+        },
+        {
+          "incident_id": "syn-003-closing-contact",
+          "truth": "PENALTY",
+          "prediction": "PENALTY",
+          "ok": true,
+          "symbolic_verdict": null
+        },
+        {
+          "incident_id": "syn-004-track-limits",
+          "truth": "PENALTY",
+          "prediction": "PENALTY",
+          "ok": true,
+          "symbolic_verdict": null
+        },
+        {
+          "incident_id": "syn-005-unsafe-release",
+          "truth": "PENALTY",
+          "prediction": "PENALTY",
+          "ok": true,
+          "symbolic_verdict": null
+        },
+        {
+          "incident_id": "syn-006-forced-off",
+          "truth": "PENALTY",
+          "prediction": "PENALTY",
+          "ok": true,
+          "symbolic_verdict": null
+        },
+        {
+          "incident_id": "syn-007-clean-pass",
+          "truth": "NFA",
+          "prediction": "NFA",
+          "ok": true,
+          "symbolic_verdict": null
+        },
+        {
+          "incident_id": "syn-008-title-leak",
+          "truth": "NFA",
+          "prediction": "NFA",
+          "ok": true,
+          "symbolic_verdict": null
+        }
+      ]
+    },
+    "telemetry_only": {
+      "mode": "telemetry_only",
+      "n": 8,
+      "agreement": 0.625,
+      "ok": 5,
+      "abstention_rate": 0.0,
+      "review": 0,
+      "rows": [
+        {
+          "incident_id": "syn-001-tight-contact",
+          "truth": "PENALTY",
+          "prediction": "PENALTY",
+          "ok": true,
+          "symbolic_verdict": null
+        },
+        {
+          "incident_id": "syn-002-mutual-braking",
+          "truth": "NFA",
+          "prediction": "NFA",
+          "ok": true,
+          "symbolic_verdict": null
+        },
+        {
+          "incident_id": "syn-003-closing-contact",
+          "truth": "PENALTY",
+          "prediction": "PENALTY",
+          "ok": true,
+          "symbolic_verdict": null
+        },
+        {
+          "incident_id": "syn-004-track-limits",
+          "truth": "PENALTY",
+          "prediction": "NFA",
+          "ok": false,
+          "symbolic_verdict": null
+        },
+        {
+          "incident_id": "syn-005-unsafe-release",
+          "truth": "PENALTY",
+          "prediction": "NFA",
+          "ok": false,
+          "symbolic_verdict": null
+        },
+        {
+          "incident_id": "syn-006-forced-off",
+          "truth": "PENALTY",
+          "prediction": "NFA",
+          "ok": false,
+          "symbolic_verdict": null
+        },
+        {
+          "incident_id": "syn-007-clean-pass",
+          "truth": "NFA",
+          "prediction": "NFA",
+          "ok": true,
+          "symbolic_verdict": null
+        },
+        {
+          "incident_id": "syn-008-title-leak",
+          "truth": "NFA",
+          "prediction": "NFA",
+          "ok": true,
+          "symbolic_verdict": null
+        }
+      ]
+    },
+    "title_prior": {
+      "mode": "title_prior",
+      "n": 8,
+      "agreement": 0.75,
+      "ok": 6,
+      "abstention_rate": 0.25,
+      "review": 2,
+      "rows": [
+        {
+          "incident_id": "syn-001-tight-contact",
+          "truth": "PENALTY",
+          "prediction": "PENALTY",
+          "ok": true,
+          "symbolic_verdict": null
+        },
+        {
+          "incident_id": "syn-002-mutual-braking",
+          "truth": "NFA",
+          "prediction": "NFA",
+          "ok": true,
+          "symbolic_verdict": null
+        },
+        {
+          "incident_id": "syn-003-closing-contact",
+          "truth": "PENALTY",
+          "prediction": "PENALTY",
+          "ok": true,
+          "symbolic_verdict": null
+        },
+        {
+          "incident_id": "syn-004-track-limits",
+          "truth": "PENALTY",
+          "prediction": "PENALTY",
+          "ok": true,
+          "symbolic_verdict": null
+        },
+        {
+          "incident_id": "syn-005-unsafe-release",
+          "truth": "PENALTY",
+          "prediction": "PENALTY",
+          "ok": true,
+          "symbolic_verdict": null
+        },
+        {
+          "incident_id": "syn-006-forced-off",
+          "truth": "PENALTY",
+          "prediction": "REVIEW",
+          "ok": false,
+          "symbolic_verdict": null
+        },
+        {
+          "incident_id": "syn-007-clean-pass",
+          "truth": "NFA",
+          "prediction": "NFA",
+          "ok": true,
+          "symbolic_verdict": null
+        },
+        {
+          "incident_id": "syn-008-title-leak",
+          "truth": "NFA",
+          "prediction": "REVIEW",
+          "ok": false,
+          "symbolic_verdict": null
+        }
+      ]
+    }
+  }
+}

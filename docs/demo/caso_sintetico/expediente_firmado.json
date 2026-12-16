@@ -1,0 +1,72 @@
+{
+  "video": "data\\incidentes\\demo_sintetico_incidente.mp4",
+  "clave": "e2898f97cb87c6ad",
+  "duracion": 4.0,
+  "ventana": [
+    0.0,
+    4.411
+  ],
+  "categoria": null,
+  "articulos": [],
+  "sancion_propuesta": "Penalizacion de 10 segundos (contacto en t=2.4 s)",
+  "reglamento": null,
+  "datos_carrera": null,
+  "decision_humana": "edit",
+  "aprobado_por": "Comisario Demo",
+  "comentario_comisario": "El modelo no vio el contacto en los fotogramas enviados (t=2.4 s queda fuera); revisado el clip completo, procede sancion.",
+  "sancion_corregida": "Penalizacion de 10 segundos (contacto en t=2.4 s)",
+  "que_cambio": [
+    "sancion corregida por el humano"
+  ],
+  "firmado_en": "2026-12-16T20:53:47+00:00",
+  "observacion": {
+    "datos": {
+      "resumen": "Dos coches circulan en sentidos opuestos por carriles paralelos, se aproximan y se cruzan sin tocarse; después continúan su marcha. No se observa ningún incidente.",
+      "contacto": false,
+      "instante_contacto": null,
+      "coches_implicados": [
+        "coche azul rotulado AZUL 27, en el carril superior",
+        "coche naranja rotulado NAR 14, en el carril inferior"
+      ],
+      "maniobra": "cruce en sentidos opuestos por carriles paralelos, sin cambio de carril ni contacto aparente",
+      "posible_responsable": null,
+      "rotulos": [
+        "AZUL 27",
+        "NAR 14"
+      ],
+      "indicios": [
+        "cruzado en pista",
+        "impacto o contacto"
+      ],
+      "no_determinable": "No se puede determinar la identidad real de pilotos o equipos a partir de los rótulos sintéticos, ni el instante exacto del cruce entre los fotogramas de t=1.41 s y t=2.11 s; no hay indicios visuales de golpe ni de pérdida de control."
+    },
+    "categoria": null,
+    "modelo": "deepseek-v4.1-flash",
+    "tokens_in": 1861,
+    "tokens_out": 1951,
+    "coste_usd": 0.0028995,
+    "intentos": 1,
+    "finish_reason": "stop",
+    "latencia_s": 59.59,
+    "estructurado": true,
+    "avisos": [
+      "se descarto la categoria 'causing_a_collision': la observacion dice que NO hubo contacto y la palabra aparecia en una negacion",
+      "HAY INDICIOS de incidente sin contacto visible (cruzado en pista; impacto o contacto). No es lo mismo que 'no paso nada': el informe no puede descartarlo."
+    ],
+    "respuesta_cruda": "{\n  \"resumen\": \"Dos coches circulan en sentidos opuestos por carriles paralelos, se aproximan y se cruzan sin tocarse; después continúan su marcha. No se observa ningún incidente.\",\n  \"contacto\": false,\n  \"instante_contacto\": null,\n  \"coches_implicados\": [\n    \"coche azul rotulado AZUL 27, en el carril superior\",\n    \"coche naranja rotulado NAR 14, en el carril inferior\"\n  ],\n  \"maniobra\": \"cruce en sentidos opuestos por carriles paralelos, sin cambio de carril ni contacto aparente\",\n  \"posible_responsable\": null,\n  \"rotulos\": [\n    \"AZUL 27\",\n    \"NAR 14\"\n  ],\n  \"indicios\": [],\n  \"no_determinable\": \"No se puede determinar la identidad real de pilotos o equipos a partir de los rótulos sintéticos, ni el instante exacto del cruce entre los fotogramas de t=1.41 s y t=2.11 s; no hay indicios visuales de golpe ni de pérdida de control.\"\n}",
+    "acuerdo": true,
+    "verificacion": {
+      "modelo": "deepseek-v4.1-flash",
+      "contacto": false,
+      "resumen": "El coche azul AZUL 27 circula de izquierda a derecha por la parte superior y el naranja NAR 14 lo hace de derecha a izquierda por la parte inferior. Se cruzan entre los fotogramas de t=1.41 s y t=2.11",
+      "coste_usd": 0.0034563
+    }
+  },
+  "tira": "docs/demo/caso_sintetico/tira.png",
+  "avisos": [
+    "fotogramas desde el pico (t=0.36s) hacia delante, paso 0.7s: cubren t=0.01-2.11s (el contacto suele ir DESPUES del pico: medido +0,72 s)",
+    "incidente localizado en t=0.00-4.41s (pico de movimiento 1.53); localizarlo no gasto tokens",
+    "preparacion reutilizada de cache (0 s, sin ffmpeg)"
+  ],
+  "generado": "2026-12-16T21:52:59"
+}

@@ -1,0 +1,21 @@
+{
+  "generated_at": "2026-10-12T12:51:02.495241+00:00",
+  "regulations": {
+    "documents": 4,
+    "chunks": 1672,
+    "avg_chars": 599.4
+  },
+  "decisions": {
+    "documents": 45,
+    "with_articles_cited": 44,
+    "with_reason": 44,
+    "with_session": 43,
+    "with_doc_number": 45
+  },
+  "by_section": {
+    "A": 241,
+    "B": 347,
+    "C": 986,
+    "F": 98
+  }
+}

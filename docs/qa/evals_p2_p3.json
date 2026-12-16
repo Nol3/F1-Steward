@@ -1,0 +1,252 @@
+{
+  "generated_at": "2026-12-16T22:01:49",
+  "router": {
+    "mode": "heuristic (fallback determinista, sin red)",
+    "n": 12,
+    "accuracy": 0.917,
+    "correct": 11,
+    "cases": [
+      {
+        "question": "Compara la vuelta rapida de Verstappen y Norris en Monza 2024",
+        "expected": "telemetry",
+        "heuristic": "telemetry"
+      },
+      {
+        "question": "¿Quien tuvo mayor velocidad punta en la carrera?",
+        "expected": "telemetry",
+        "heuristic": "telemetry"
+      },
+      {
+        "question": "Dame la degradacion de neumaticos de Norris",
+        "expected": "telemetry",
+        "heuristic": "strategy"
+      },
+      {
+        "question": "¿Que sancion se aplica por exceso de velocidad en el pit lane?",
+        "expected": "regulations",
+        "heuristic": "regulations"
+      },
+      {
+        "question": "Cita el articulo B1.6.3 del reglamento",
+        "expected": "regulations",
+        "heuristic": "regulations"
+      },
+      {
+        "question": "¿Es legal adelantar por fuera de la pista?",
+        "expected": "regulations",
+        "heuristic": "regulations"
+      },
+      {
+        "question": "¿Cuando deberia parar Verstappen en boxes?",
+        "expected": "strategy",
+        "heuristic": "strategy"
+      },
+      {
+        "question": "¿Me conviene hacer undercut a Norris?",
+        "expected": "strategy",
+        "heuristic": "strategy"
+      },
+      {
+        "question": "¿Cuantas vueltas le quedan al neumatico duro?",
+        "expected": "strategy",
+        "heuristic": "strategy"
+      },
+      {
+        "question": "Hola, buenos dias",
+        "expected": "chat",
+        "heuristic": "chat"
+      },
+      {
+        "question": "¿Quien eres?",
+        "expected": "chat",
+        "heuristic": "chat"
+      },
+      {
+        "question": "Gracias, hasta luego",
+        "expected": "chat",
+        "heuristic": "chat"
+      }
+    ]
+  },
+  "p2_scripted": {
+    "n": 6,
+    "success": 6,
+    "accuracy": 1.0,
+    "cases": [
+      {
+        "id": "telemetry_tool",
+        "expected_intent": "telemetry",
+        "intent": "telemetry",
+        "intent_ok": true,
+        "tool_ok": true,
+        "hitl_ok": null,
+        "memory_ok": null,
+        "regulations_ok": true,
+        "success": true
+      },
+      {
+        "id": "chat_sin_datos",
+        "expected_intent": "chat",
+        "intent": "chat",
+        "intent_ok": true,
+        "tool_ok": true,
+        "hitl_ok": null,
+        "memory_ok": null,
+        "regulations_ok": true,
+        "success": true
+      },
+      {
+        "id": "regulations_cita",
+        "expected_intent": "regulations",
+        "intent": "regulations",
+        "intent_ok": true,
+        "tool_ok": true,
+        "hitl_ok": null,
+        "memory_ok": null,
+        "regulations_ok": true,
+        "success": true
+      },
+      {
+        "id": "strategy_hitl_approve",
+        "expected_intent": "strategy",
+        "intent": "strategy",
+        "intent_ok": true,
+        "tool_ok": true,
+        "hitl_ok": true,
+        "memory_ok": null,
+        "regulations_ok": true,
+        "success": true
+      },
+      {
+        "id": "strategy_hitl_reject",
+        "expected_intent": "strategy",
+        "intent": "strategy",
+        "intent_ok": true,
+        "tool_ok": true,
+        "hitl_ok": true,
+        "memory_ok": null,
+        "regulations_ok": true,
+        "success": true
+      },
+      {
+        "id": "multiturno_memoria",
+        "expected_intent": "telemetry",
+        "intent": "telemetry",
+        "intent_ok": true,
+        "tool_ok": true,
+        "hitl_ok": null,
+        "memory_ok": true,
+        "regulations_ok": true,
+        "success": true
+      }
+    ]
+  },
+  "p3": {
+    "n": 9,
+    "source": "docs\\qa\\evaluacion_steward_n9.json",
+    "deteccion": {
+      "ok": 8,
+      "n": 9,
+      "rate": 0.889
+    },
+    "deteccion_estricta": {
+      "ok": 1,
+      "n": 9,
+      "rate": 0.111
+    },
+    "categoria": {
+      "ok": 1,
+      "n": 4,
+      "rate": 0.25
+    },
+    "coches_cobertura": 0.104,
+    "coches_n": 8,
+    "honesto": 1
+  },
+  "roles": {
+    "measured_at": "2026-12-16T21:48:28",
+    "n_por_rol": 1,
+    "roles": [
+      {
+        "role": "rag_answer",
+        "provider": "opencode",
+        "model": "gpt-6-luna",
+        "n": 1,
+        "errors": 0,
+        "error_samples": [],
+        "latency_ms_mean": 1137.4,
+        "tokens_in_mean": 14.0,
+        "tokens_out_mean": 5.0,
+        "cost_usd_mean": 3.9e-06,
+        "cost_usd_n": 1
+      },
+      {
+        "role": "judge",
+        "provider": "opencode",
+        "model": "deepseek-v4-flash",
+        "n": 0,
+        "errors": 1,
+        "error_samples": [
+          "OpenAIInvalidRequestError: Error code: 400 - {'error': {'type': 'server_error', 'message': \"Model deepseek-v4-flash isn't included in OpenCode Go. See the models it includes at https://op"
+        ],
+        "latency_ms_mean": null,
+        "tokens_in_mean": null,
+        "tokens_out_mean": null,
+        "cost_usd_mean": null,
+        "cost_usd_n": 0
+      },
+      {
+        "role": "router",
+        "provider": "opencode",
+        "model": "gpt-6-luna",
+        "n": 1,
+        "errors": 0,
+        "error_samples": [],
+        "latency_ms_mean": 887.6,
+        "tokens_in_mean": 14.0,
+        "tokens_out_mean": 5.0,
+        "cost_usd_mean": 3.9e-06,
+        "cost_usd_n": 1
+      },
+      {
+        "role": "translation",
+        "provider": "opencode",
+        "model": "gpt-6-luna",
+        "n": 1,
+        "errors": 0,
+        "error_samples": [],
+        "latency_ms_mean": 692.2,
+        "tokens_in_mean": 14.0,
+        "tokens_out_mean": 5.0,
+        "cost_usd_mean": 3.9e-06,
+        "cost_usd_n": 1
+      },
+      {
+        "role": "agent",
+        "provider": "opencode",
+        "model": "gpt-6-luna",
+        "n": 1,
+        "errors": 0,
+        "error_samples": [],
+        "latency_ms_mean": 1100.2,
+        "tokens_in_mean": 14.0,
+        "tokens_out_mean": 16.0,
+        "cost_usd_mean": 9.4e-06,
+        "cost_usd_n": 1
+      },
+      {
+        "role": "vision",
+        "provider": "local",
+        "model": "varios (expedientes locales)",
+        "n": 3,
+        "errors": 0,
+        "latency_ms_mean": 168180.0,
+        "tokens_in_mean": 2799.6667,
+        "tokens_out_mean": 12633.0,
+        "cost_usd_mean": 0.0039,
+        "cost_usd_n": 3,
+        "source": "data/outputs/expedientes/*/expediente.json"
+      }
+    ]
+  }
+}

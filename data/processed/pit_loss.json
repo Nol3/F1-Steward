@@ -1,0 +1,1619 @@
+{
+  "definicion": "(t_entrada + t_salida) - 2 * mediana(vueltas limpias del piloto)",
+  "valor_por_defecto_actual_s": 22.0,
+  "global_mediana_s": 24.11,
+  "global_n_paradas": 186,
+  "global_mediana_estables_fiables_s": 23.49,
+  "global_n_paradas_estables_fiables": 143,
+  "circuitos": [
+    {
+      "year": 2024,
+      "gp": "Japanese Grand Prix",
+      "event": "Japanese Grand Prix",
+      "location": "Suzuka",
+      "n_paradas": 35,
+      "condiciones_mixtas": false,
+      "iqr_vueltas_limpias_s": 2.34,
+      "fiable": true,
+      "perdida_mediana_s": 22.8,
+      "perdida_p25_s": 21.21,
+      "perdida_p75_s": 24.45,
+      "perdida_min_s": 17.82,
+      "perdida_max_s": 29.72
+    },
+    {
+      "year": 2024,
+      "gp": "Spanish Grand Prix",
+      "event": "Spanish Grand Prix",
+      "location": "Barcelona",
+      "n_paradas": 41,
+      "condiciones_mixtas": false,
+      "iqr_vueltas_limpias_s": 1.88,
+      "fiable": true,
+      "perdida_mediana_s": 22.41,
+      "perdida_p25_s": 21.78,
+      "perdida_p75_s": 24.04,
+      "perdida_min_s": 20.15,
+      "perdida_max_s": 30.25
+    },
+    {
+      "year": 2024,
+      "gp": "British Grand Prix",
+      "event": "British Grand Prix",
+      "location": "Silverstone",
+      "n_paradas": 41,
+      "condiciones_mixtas": true,
+      "iqr_vueltas_limpias_s": 8.33,
+      "fiable": false,
+      "perdida_mediana_s": 36.89,
+      "perdida_p25_s": 29.66,
+      "perdida_p75_s": 43.41,
+      "perdida_min_s": 17.25,
+      "perdida_max_s": 52.08
+    },
+    {
+      "year": 2024,
+      "gp": "Italian Grand Prix",
+      "event": "Italian Grand Prix",
+      "location": "Monza",
+      "n_paradas": 30,
+      "condiciones_mixtas": false,
+      "iqr_vueltas_limpias_s": 1.94,
+      "fiable": true,
+      "perdida_mediana_s": 26.55,
+      "perdida_p25_s": 24.26,
+      "perdida_p75_s": 28.83,
+      "perdida_min_s": 22.65,
+      "perdida_max_s": 41.39
+    },
+    {
+      "year": 2024,
+      "gp": "United States Grand Prix",
+      "event": "United States Grand Prix",
+      "location": "Austin",
+      "n_paradas": 21,
+      "condiciones_mixtas": false,
+      "iqr_vueltas_limpias_s": 2.13,
+      "fiable": true,
+      "perdida_mediana_s": 21.87,
+      "perdida_p25_s": 20.87,
+      "perdida_p75_s": 23.51,
+      "perdida_min_s": 17.96,
+      "perdida_max_s": 28.89
+    },
+    {
+      "year": 2026,
+      "gp": "Azerbaijan Grand Prix",
+      "event": "Azerbaijan Grand Prix",
+      "location": "Baku",
+      "n_paradas": 2,
+      "condiciones_mixtas": false,
+      "iqr_vueltas_limpias_s": 2.0,
+      "fiable": false,
+      "perdida_mediana_s": 25.77,
+      "perdida_p25_s": 20.85,
+      "perdida_p75_s": 30.68,
+      "perdida_min_s": 22.49,
+      "perdida_max_s": 29.04
+    },
+    {
+      "year": 2026,
+      "gp": "Singapore Grand Prix",
+      "event": "Singapore Grand Prix",
+      "location": "Marina Bay",
+      "n_paradas": 16,
+      "condiciones_mixtas": false,
+      "iqr_vueltas_limpias_s": 2.31,
+      "fiable": true,
+      "perdida_mediana_s": 24.06,
+      "perdida_p25_s": 22.87,
+      "perdida_p75_s": 24.7,
+      "perdida_min_s": 20.58,
+      "perdida_max_s": 26.09
+    }
+  ],
+  "detalle_paradas": {
+    "2024 Japanese Grand Prix": [
+      {
+        "driver": "ALO",
+        "lap_in": 13,
+        "t_in_s": 100.816,
+        "t_out_s": 116.544,
+        "referencia_s": 97.289,
+        "perdida_s": 22.782
+      },
+      {
+        "driver": "ALO",
+        "lap_in": 33,
+        "t_in_s": 99.794,
+        "t_out_s": 115.043,
+        "referencia_s": 97.289,
+        "perdida_s": 20.259
+      },
+      {
+        "driver": "BOT",
+        "lap_in": 6,
+        "t_in_s": 101.288,
+        "t_out_s": 117.449,
+        "referencia_s": 98.092,
+        "perdida_s": 22.553
+      },
+      {
+        "driver": "BOT",
+        "lap_in": 22,
+        "t_in_s": 102.311,
+        "t_out_s": 121.647,
+        "referencia_s": 98.092,
+        "perdida_s": 27.774
+      },
+      {
+        "driver": "GAS",
+        "lap_in": 16,
+        "t_in_s": 103.476,
+        "t_out_s": 118.732,
+        "referencia_s": 98.873,
+        "perdida_s": 24.462
+      },
+      {
+        "driver": "GAS",
+        "lap_in": 32,
+        "t_in_s": 101.728,
+        "t_out_s": 117.833,
+        "referencia_s": 98.873,
+        "perdida_s": 21.815
+      },
+      {
+        "driver": "HAM",
+        "lap_in": 23,
+        "t_in_s": 101.466,
+        "t_out_s": 115.127,
+        "referencia_s": 96.665,
+        "perdida_s": 23.264
+      },
+      {
+        "driver": "HAM",
+        "lap_in": 39,
+        "t_in_s": 99.03,
+        "t_out_s": 114.409,
+        "referencia_s": 96.665,
+        "perdida_s": 20.11
+      },
+      {
+        "driver": "HUL",
+        "lap_in": 5,
+        "t_in_s": 101.491,
+        "t_out_s": 117.275,
+        "referencia_s": 98.414,
+        "perdida_s": 21.938
+      },
+      {
+        "driver": "HUL",
+        "lap_in": 33,
+        "t_in_s": 103.896,
+        "t_out_s": 117.385,
+        "referencia_s": 98.414,
+        "perdida_s": 24.453
+      },
+      {
+        "driver": "LEC",
+        "lap_in": 26,
+        "t_in_s": 103.175,
+        "t_out_s": 115.623,
+        "referencia_s": 96.681,
+        "perdida_s": 25.436
+      },
+      {
+        "driver": "MAG",
+        "lap_in": 22,
+        "t_in_s": 102.164,
+        "t_out_s": 121.576,
+        "referencia_s": 98.539,
+        "perdida_s": 26.662
+      },
+      {
+        "driver": "NOR",
+        "lap_in": 11,
+        "t_in_s": 100.76,
+        "t_out_s": 115.643,
+        "referencia_s": 96.375,
+        "perdida_s": 23.653
+      },
+      {
+        "driver": "NOR",
+        "lap_in": 26,
+        "t_in_s": 100.917,
+        "t_out_s": 116.621,
+        "referencia_s": 96.375,
+        "perdida_s": 24.788
+      },
+      {
+        "driver": "OCO",
+        "lap_in": 19,
+        "t_in_s": 102.283,
+        "t_out_s": 118.375,
+        "referencia_s": 98.702,
+        "perdida_s": 23.254
+      },
+      {
+        "driver": "OCO",
+        "lap_in": 33,
+        "t_in_s": 100.764,
+        "t_out_s": 117.831,
+        "referencia_s": 98.702,
+        "perdida_s": 21.191
+      },
+      {
+        "driver": "PER",
+        "lap_in": 15,
+        "t_in_s": 100.906,
+        "t_out_s": 114.826,
+        "referencia_s": 96.573,
+        "perdida_s": 22.586
+      },
+      {
+        "driver": "PER",
+        "lap_in": 33,
+        "t_in_s": 99.409,
+        "t_out_s": 114.946,
+        "referencia_s": 96.573,
+        "perdida_s": 21.209
+      },
+      {
+        "driver": "PIA",
+        "lap_in": 12,
+        "t_in_s": 101.083,
+        "t_out_s": 118.558,
+        "referencia_s": 96.984,
+        "perdida_s": 25.673
+      },
+      {
+        "driver": "PIA",
+        "lap_in": 32,
+        "t_in_s": 99.482,
+        "t_out_s": 115.493,
+        "referencia_s": 96.984,
+        "perdida_s": 21.007
+      },
+      {
+        "driver": "RUS",
+        "lap_in": 22,
+        "t_in_s": 100.895,
+        "t_out_s": 115.552,
+        "referencia_s": 96.724,
+        "perdida_s": 22.999
+      },
+      {
+        "driver": "RUS",
+        "lap_in": 37,
+        "t_in_s": 98.83,
+        "t_out_s": 113.925,
+        "referencia_s": 96.724,
+        "perdida_s": 19.307
+      },
+      {
+        "driver": "SAI",
+        "lap_in": 15,
+        "t_in_s": 100.439,
+        "t_out_s": 116.159,
+        "referencia_s": 96.901,
+        "perdida_s": 22.796
+      },
+      {
+        "driver": "SAI",
+        "lap_in": 36,
+        "t_in_s": 99.31,
+        "t_out_s": 115.063,
+        "referencia_s": 96.901,
+        "perdida_s": 20.571
+      },
+      {
+        "driver": "SAR",
+        "lap_in": 22,
+        "t_in_s": 101.989,
+        "t_out_s": 121.843,
+        "referencia_s": 98.13,
+        "perdida_s": 27.572
+      },
+      {
+        "driver": "SAR",
+        "lap_in": 34,
+        "t_in_s": 100.392,
+        "t_out_s": 116.181,
+        "referencia_s": 98.13,
+        "perdida_s": 20.313
+      },
+      {
+        "driver": "STR",
+        "lap_in": 12,
+        "t_in_s": 101.638,
+        "t_out_s": 116.221,
+        "referencia_s": 97.729,
+        "perdida_s": 22.401
+      },
+      {
+        "driver": "STR",
+        "lap_in": 22,
+        "t_in_s": 102.328,
+        "t_out_s": 116.743,
+        "referencia_s": 97.729,
+        "perdida_s": 23.613
+      },
+      {
+        "driver": "STR",
+        "lap_in": 34,
+        "t_in_s": 99.55,
+        "t_out_s": 113.728,
+        "referencia_s": 97.729,
+        "perdida_s": 17.82
+      },
+      {
+        "driver": "TSU",
+        "lap_in": 7,
+        "t_in_s": 100.998,
+        "t_out_s": 118.044,
+        "referencia_s": 97.595,
+        "perdida_s": 23.852
+      },
+      {
+        "driver": "TSU",
+        "lap_in": 22,
+        "t_in_s": 101.916,
+        "t_out_s": 117.251,
+        "referencia_s": 97.595,
+        "perdida_s": 23.977
+      },
+      {
+        "driver": "VER",
+        "lap_in": 16,
+        "t_in_s": 100.272,
+        "t_out_s": 116.478,
+        "referencia_s": 96.402,
+        "perdida_s": 23.946
+      },
+      {
+        "driver": "VER",
+        "lap_in": 34,
+        "t_in_s": 99.226,
+        "t_out_s": 115.503,
+        "referencia_s": 96.402,
+        "perdida_s": 21.925
+      },
+      {
+        "driver": "ZHO",
+        "lap_in": 7,
+        "t_in_s": 102.874,
+        "t_out_s": 118.402,
+        "referencia_s": 99.794,
+        "perdida_s": 21.688
+      },
+      {
+        "driver": "ZHO",
+        "lap_in": 11,
+        "t_in_s": 101.117,
+        "t_out_s": 128.193,
+        "referencia_s": 99.794,
+        "perdida_s": 29.722
+      }
+    ],
+    "2024 Spanish Grand Prix": [
+      {
+        "driver": "ALB",
+        "lap_in": 18,
+        "t_in_s": 86.838,
+        "t_out_s": 100.225,
+        "referencia_s": 81.454,
+        "perdida_s": 24.156
+      },
+      {
+        "driver": "ALB",
+        "lap_in": 43,
+        "t_in_s": 85.925,
+        "t_out_s": 97.415,
+        "referencia_s": 81.454,
+        "perdida_s": 20.433
+      },
+      {
+        "driver": "ALO",
+        "lap_in": 19,
+        "t_in_s": 85.298,
+        "t_out_s": 98.729,
+        "referencia_s": 81.093,
+        "perdida_s": 21.841
+      },
+      {
+        "driver": "ALO",
+        "lap_in": 45,
+        "t_in_s": 84.032,
+        "t_out_s": 98.308,
+        "referencia_s": 81.093,
+        "perdida_s": 20.154
+      },
+      {
+        "driver": "BOT",
+        "lap_in": 11,
+        "t_in_s": 85.342,
+        "t_out_s": 99.211,
+        "referencia_s": 81.587,
+        "perdida_s": 21.379
+      },
+      {
+        "driver": "BOT",
+        "lap_in": 28,
+        "t_in_s": 85.577,
+        "t_out_s": 99.622,
+        "referencia_s": 81.587,
+        "perdida_s": 22.025
+      },
+      {
+        "driver": "GAS",
+        "lap_in": 14,
+        "t_in_s": 85.491,
+        "t_out_s": 102.656,
+        "referencia_s": 80.425,
+        "perdida_s": 27.296
+      },
+      {
+        "driver": "GAS",
+        "lap_in": 38,
+        "t_in_s": 85.413,
+        "t_out_s": 97.749,
+        "referencia_s": 80.425,
+        "perdida_s": 22.311
+      },
+      {
+        "driver": "HAM",
+        "lap_in": 16,
+        "t_in_s": 84.966,
+        "t_out_s": 98.332,
+        "referencia_s": 79.944,
+        "perdida_s": 23.411
+      },
+      {
+        "driver": "HAM",
+        "lap_in": 43,
+        "t_in_s": 84.149,
+        "t_out_s": 96.194,
+        "referencia_s": 79.944,
+        "perdida_s": 20.456
+      },
+      {
+        "driver": "HUL",
+        "lap_in": 12,
+        "t_in_s": 87.477,
+        "t_out_s": 100.395,
+        "referencia_s": 80.975,
+        "perdida_s": 25.921
+      },
+      {
+        "driver": "HUL",
+        "lap_in": 38,
+        "t_in_s": 84.542,
+        "t_out_s": 99.454,
+        "referencia_s": 80.975,
+        "perdida_s": 22.045
+      },
+      {
+        "driver": "LEC",
+        "lap_in": 24,
+        "t_in_s": 85.337,
+        "t_out_s": 98.462,
+        "referencia_s": 79.728,
+        "perdida_s": 24.343
+      },
+      {
+        "driver": "LEC",
+        "lap_in": 47,
+        "t_in_s": 83.761,
+        "t_out_s": 97.516,
+        "referencia_s": 79.728,
+        "perdida_s": 21.821
+      },
+      {
+        "driver": "MAG",
+        "lap_in": 10,
+        "t_in_s": 86.084,
+        "t_out_s": 100.571,
+        "referencia_s": 81.287,
+        "perdida_s": 24.081
+      },
+      {
+        "driver": "MAG",
+        "lap_in": 29,
+        "t_in_s": 85.381,
+        "t_out_s": 107.447,
+        "referencia_s": 81.287,
+        "perdida_s": 30.254
+      },
+      {
+        "driver": "NOR",
+        "lap_in": 23,
+        "t_in_s": 85.185,
+        "t_out_s": 97.673,
+        "referencia_s": 79.701,
+        "perdida_s": 23.456
+      },
+      {
+        "driver": "NOR",
+        "lap_in": 47,
+        "t_in_s": 82.986,
+        "t_out_s": 97.126,
+        "referencia_s": 79.701,
+        "perdida_s": 20.71
+      },
+      {
+        "driver": "OCO",
+        "lap_in": 13,
+        "t_in_s": 86.687,
+        "t_out_s": 98.526,
+        "referencia_s": 80.662,
+        "perdida_s": 23.888
+      },
+      {
+        "driver": "OCO",
+        "lap_in": 37,
+        "t_in_s": 85.378,
+        "t_out_s": 97.672,
+        "referencia_s": 80.662,
+        "perdida_s": 21.725
+      },
+      {
+        "driver": "PER",
+        "lap_in": 13,
+        "t_in_s": 85.586,
+        "t_out_s": 99.168,
+        "referencia_s": 79.75,
+        "perdida_s": 25.255
+      },
+      {
+        "driver": "PER",
+        "lap_in": 31,
+        "t_in_s": 85.42,
+        "t_out_s": 96.491,
+        "referencia_s": 79.75,
+        "perdida_s": 22.412
+      },
+      {
+        "driver": "PER",
+        "lap_in": 49,
+        "t_in_s": 83.203,
+        "t_out_s": 96.99,
+        "referencia_s": 79.75,
+        "perdida_s": 20.694
+      },
+      {
+        "driver": "PIA",
+        "lap_in": 21,
+        "t_in_s": 87.064,
+        "t_out_s": 99.096,
+        "referencia_s": 79.864,
+        "perdida_s": 26.432
+      },
+      {
+        "driver": "PIA",
+        "lap_in": 46,
+        "t_in_s": 84.084,
+        "t_out_s": 97.819,
+        "referencia_s": 79.864,
+        "perdida_s": 22.175
+      },
+      {
+        "driver": "RIC",
+        "lap_in": 16,
+        "t_in_s": 86.262,
+        "t_out_s": 100.003,
+        "referencia_s": 81.337,
+        "perdida_s": 23.591
+      },
+      {
+        "driver": "RIC",
+        "lap_in": 42,
+        "t_in_s": 84.891,
+        "t_out_s": 101.373,
+        "referencia_s": 81.337,
+        "perdida_s": 23.59
+      },
+      {
+        "driver": "RUS",
+        "lap_in": 15,
+        "t_in_s": 85.364,
+        "t_out_s": 100.24,
+        "referencia_s": 79.864,
+        "perdida_s": 25.876
+      },
+      {
+        "driver": "RUS",
+        "lap_in": 36,
+        "t_in_s": 84.372,
+        "t_out_s": 99.351,
+        "referencia_s": 79.864,
+        "perdida_s": 23.995
+      },
+      {
+        "driver": "SAI",
+        "lap_in": 15,
+        "t_in_s": 85.427,
+        "t_out_s": 98.064,
+        "referencia_s": 80.016,
+        "perdida_s": 23.459
+      },
+      {
+        "driver": "SAI",
+        "lap_in": 36,
+        "t_in_s": 83.733,
+        "t_out_s": 98.592,
+        "referencia_s": 80.016,
+        "perdida_s": 22.293
+      },
+      {
+        "driver": "SAR",
+        "lap_in": 14,
+        "t_in_s": 86.379,
+        "t_out_s": 99.619,
+        "referencia_s": 82.189,
+        "perdida_s": 21.62
+      },
+      {
+        "driver": "SAR",
+        "lap_in": 34,
+        "t_in_s": 85.825,
+        "t_out_s": 100.595,
+        "referencia_s": 82.189,
+        "perdida_s": 22.042
+      },
+      {
+        "driver": "STR",
+        "lap_in": 17,
+        "t_in_s": 86.896,
+        "t_out_s": 99.122,
+        "referencia_s": 81.262,
+        "perdida_s": 23.494
+      },
+      {
+        "driver": "STR",
+        "lap_in": 37,
+        "t_in_s": 85.201,
+        "t_out_s": 100.958,
+        "referencia_s": 81.262,
+        "perdida_s": 23.635
+      },
+      {
+        "driver": "TSU",
+        "lap_in": 9,
+        "t_in_s": 86.004,
+        "t_out_s": 98.886,
+        "referencia_s": 81.475,
+        "perdida_s": 21.94
+      },
+      {
+        "driver": "TSU",
+        "lap_in": 27,
+        "t_in_s": 85.581,
+        "t_out_s": 99.737,
+        "referencia_s": 81.475,
+        "perdida_s": 22.368
+      },
+      {
+        "driver": "TSU",
+        "lap_in": 44,
+        "t_in_s": 86.386,
+        "t_out_s": 101.067,
+        "referencia_s": 81.475,
+        "perdida_s": 24.503
+      },
+      {
+        "driver": "VER",
+        "lap_in": 17,
+        "t_in_s": 84.876,
+        "t_out_s": 97.657,
+        "referencia_s": 79.797,
+        "perdida_s": 22.938
+      },
+      {
+        "driver": "VER",
+        "lap_in": 44,
+        "t_in_s": 83.427,
+        "t_out_s": 97.053,
+        "referencia_s": 79.797,
+        "perdida_s": 20.885
+      },
+      {
+        "driver": "ZHO",
+        "lap_in": 9,
+        "t_in_s": 85.889,
+        "t_out_s": 98.315,
+        "referencia_s": 81.23,
+        "perdida_s": 21.744
+      }
+    ],
+    "2024 British Grand Prix": [
+      {
+        "driver": "ALB",
+        "lap_in": 27,
+        "t_in_s": 107.754,
+        "t_out_s": 128.459,
+        "referencia_s": 93.036,
+        "perdida_s": 50.14
+      },
+      {
+        "driver": "ALB",
+        "lap_in": 38,
+        "t_in_s": 97.843,
+        "t_out_s": 117.678,
+        "referencia_s": 93.036,
+        "perdida_s": 29.448
+      },
+      {
+        "driver": "ALO",
+        "lap_in": 27,
+        "t_in_s": 108.513,
+        "t_out_s": 124.427,
+        "referencia_s": 92.673,
+        "perdida_s": 47.594
+      },
+      {
+        "driver": "ALO",
+        "lap_in": 38,
+        "t_in_s": 98.684,
+        "t_out_s": 119.234,
+        "referencia_s": 92.673,
+        "perdida_s": 32.572
+      },
+      {
+        "driver": "BOT",
+        "lap_in": 26,
+        "t_in_s": 109.533,
+        "t_out_s": 125.367,
+        "referencia_s": 93.967,
+        "perdida_s": 46.966
+      },
+      {
+        "driver": "BOT",
+        "lap_in": 37,
+        "t_in_s": 99.987,
+        "t_out_s": 126.628,
+        "referencia_s": 93.967,
+        "perdida_s": 38.681
+      },
+      {
+        "driver": "HAM",
+        "lap_in": 27,
+        "t_in_s": 105.183,
+        "t_out_s": 120.866,
+        "referencia_s": 91.676,
+        "perdida_s": 42.697
+      },
+      {
+        "driver": "HAM",
+        "lap_in": 38,
+        "t_in_s": 97.22,
+        "t_out_s": 117.389,
+        "referencia_s": 91.676,
+        "perdida_s": 31.257
+      },
+      {
+        "driver": "HUL",
+        "lap_in": 26,
+        "t_in_s": 101.853,
+        "t_out_s": 122.727,
+        "referencia_s": 92.684,
+        "perdida_s": 39.211
+      },
+      {
+        "driver": "HUL",
+        "lap_in": 39,
+        "t_in_s": 97.245,
+        "t_out_s": 115.659,
+        "referencia_s": 92.684,
+        "perdida_s": 27.535
+      },
+      {
+        "driver": "LEC",
+        "lap_in": 19,
+        "t_in_s": 105.868,
+        "t_out_s": 120.269,
+        "referencia_s": 92.705,
+        "perdida_s": 40.727
+      },
+      {
+        "driver": "LEC",
+        "lap_in": 27,
+        "t_in_s": 105.912,
+        "t_out_s": 123.138,
+        "referencia_s": 92.705,
+        "perdida_s": 43.64
+      },
+      {
+        "driver": "LEC",
+        "lap_in": 37,
+        "t_in_s": 98.357,
+        "t_out_s": 117.811,
+        "referencia_s": 92.705,
+        "perdida_s": 30.758
+      },
+      {
+        "driver": "MAG",
+        "lap_in": 27,
+        "t_in_s": 111.325,
+        "t_out_s": 125.299,
+        "referencia_s": 93.208,
+        "perdida_s": 50.208
+      },
+      {
+        "driver": "MAG",
+        "lap_in": 37,
+        "t_in_s": 102.038,
+        "t_out_s": 123.931,
+        "referencia_s": 93.208,
+        "perdida_s": 39.553
+      },
+      {
+        "driver": "NOR",
+        "lap_in": 27,
+        "t_in_s": 104.806,
+        "t_out_s": 120.915,
+        "referencia_s": 91.863,
+        "perdida_s": 41.995
+      },
+      {
+        "driver": "NOR",
+        "lap_in": 39,
+        "t_in_s": 96.746,
+        "t_out_s": 114.84,
+        "referencia_s": 91.863,
+        "perdida_s": 27.86
+      },
+      {
+        "driver": "OCO",
+        "lap_in": 19,
+        "t_in_s": 101.731,
+        "t_out_s": 121.025,
+        "referencia_s": 94.688,
+        "perdida_s": 33.381
+      },
+      {
+        "driver": "OCO",
+        "lap_in": 21,
+        "t_in_s": 99.736,
+        "t_out_s": 115.208,
+        "referencia_s": 94.688,
+        "perdida_s": 25.569
+      },
+      {
+        "driver": "OCO",
+        "lap_in": 26,
+        "t_in_s": 118.71,
+        "t_out_s": 122.736,
+        "referencia_s": 94.688,
+        "perdida_s": 52.071
+      },
+      {
+        "driver": "OCO",
+        "lap_in": 38,
+        "t_in_s": 99.44,
+        "t_out_s": 120.13,
+        "referencia_s": 94.688,
+        "perdida_s": 30.195
+      },
+      {
+        "driver": "PER",
+        "lap_in": 19,
+        "t_in_s": 101.868,
+        "t_out_s": 119.15,
+        "referencia_s": 93.219,
+        "perdida_s": 34.58
+      },
+      {
+        "driver": "PER",
+        "lap_in": 28,
+        "t_in_s": 105.224,
+        "t_out_s": 124.385,
+        "referencia_s": 93.219,
+        "perdida_s": 43.171
+      },
+      {
+        "driver": "PER",
+        "lap_in": 37,
+        "t_in_s": 99.697,
+        "t_out_s": 120.171,
+        "referencia_s": 93.219,
+        "perdida_s": 33.43
+      },
+      {
+        "driver": "PER",
+        "lap_in": 47,
+        "t_in_s": 90.795,
+        "t_out_s": 125.507,
+        "referencia_s": 93.219,
+        "perdida_s": 29.864
+      },
+      {
+        "driver": "PIA",
+        "lap_in": 28,
+        "t_in_s": 112.976,
+        "t_out_s": 121.184,
+        "referencia_s": 91.907,
+        "perdida_s": 50.345
+      },
+      {
+        "driver": "PIA",
+        "lap_in": 38,
+        "t_in_s": 97.106,
+        "t_out_s": 114.658,
+        "referencia_s": 91.907,
+        "perdida_s": 27.949
+      },
+      {
+        "driver": "RIC",
+        "lap_in": 26,
+        "t_in_s": 104.813,
+        "t_out_s": 122.788,
+        "referencia_s": 93.429,
+        "perdida_s": 40.743
+      },
+      {
+        "driver": "RIC",
+        "lap_in": 37,
+        "t_in_s": 100.483,
+        "t_out_s": 123.328,
+        "referencia_s": 93.429,
+        "perdida_s": 36.953
+      },
+      {
+        "driver": "RUS",
+        "lap_in": 27,
+        "t_in_s": 107.698,
+        "t_out_s": 124.342,
+        "referencia_s": 91.724,
+        "perdida_s": 48.593
+      },
+      {
+        "driver": "SAI",
+        "lap_in": 26,
+        "t_in_s": 102.481,
+        "t_out_s": 121.664,
+        "referencia_s": 92.367,
+        "perdida_s": 39.411
+      },
+      {
+        "driver": "SAI",
+        "lap_in": 39,
+        "t_in_s": 96.802,
+        "t_out_s": 116.753,
+        "referencia_s": 92.367,
+        "perdida_s": 28.821
+      },
+      {
+        "driver": "SAI",
+        "lap_in": 50,
+        "t_in_s": 89.434,
+        "t_out_s": 112.546,
+        "referencia_s": 92.367,
+        "perdida_s": 17.246
+      },
+      {
+        "driver": "SAR",
+        "lap_in": 27,
+        "t_in_s": 112.246,
+        "t_out_s": 125.981,
+        "referencia_s": 93.075,
+        "perdida_s": 52.077
+      },
+      {
+        "driver": "SAR",
+        "lap_in": 38,
+        "t_in_s": 98.811,
+        "t_out_s": 116.256,
+        "referencia_s": 93.075,
+        "perdida_s": 28.917
+      },
+      {
+        "driver": "STR",
+        "lap_in": 26,
+        "t_in_s": 100.784,
+        "t_out_s": 121.611,
+        "referencia_s": 92.752,
+        "perdida_s": 36.891
+      },
+      {
+        "driver": "STR",
+        "lap_in": 39,
+        "t_in_s": 97.759,
+        "t_out_s": 116.032,
+        "referencia_s": 92.752,
+        "perdida_s": 28.287
+      },
+      {
+        "driver": "TSU",
+        "lap_in": 27,
+        "t_in_s": 108.126,
+        "t_out_s": 123.448,
+        "referencia_s": 93.047,
+        "perdida_s": 45.481
+      },
+      {
+        "driver": "TSU",
+        "lap_in": 38,
+        "t_in_s": 98.67,
+        "t_out_s": 118.637,
+        "referencia_s": 93.047,
+        "perdida_s": 31.214
+      },
+      {
+        "driver": "VER",
+        "lap_in": 26,
+        "t_in_s": 101.491,
+        "t_out_s": 119.169,
+        "referencia_s": 91.934,
+        "perdida_s": 36.792
+      },
+      {
+        "driver": "ZHO",
+        "lap_in": 12,
+        "t_in_s": 94.235,
+        "t_out_s": 115.049,
+        "referencia_s": 95.107,
+        "perdida_s": 19.07
+      }
+    ],
+    "2024 Italian Grand Prix": [
+      {
+        "driver": "ALB",
+        "lap_in": 17,
+        "t_in_s": 91.436,
+        "t_out_s": 106.033,
+        "referencia_s": 85.065,
+        "perdida_s": 27.339
+      },
+      {
+        "driver": "ALO",
+        "lap_in": 12,
+        "t_in_s": 89.74,
+        "t_out_s": 105.594,
+        "referencia_s": 84.891,
+        "perdida_s": 25.552
+      },
+      {
+        "driver": "ALO",
+        "lap_in": 35,
+        "t_in_s": 89.799,
+        "t_out_s": 104.152,
+        "referencia_s": 84.891,
+        "perdida_s": 24.169
+      },
+      {
+        "driver": "BOT",
+        "lap_in": 33,
+        "t_in_s": 90.924,
+        "t_out_s": 105.462,
+        "referencia_s": 86.317,
+        "perdida_s": 23.752
+      },
+      {
+        "driver": "COL",
+        "lap_in": 16,
+        "t_in_s": 91.193,
+        "t_out_s": 106.349,
+        "referencia_s": 85.128,
+        "perdida_s": 27.286
+      },
+      {
+        "driver": "GAS",
+        "lap_in": 10,
+        "t_in_s": 91.535,
+        "t_out_s": 105.677,
+        "referencia_s": 85.316,
+        "perdida_s": 26.58
+      },
+      {
+        "driver": "GAS",
+        "lap_in": 30,
+        "t_in_s": 91.004,
+        "t_out_s": 105.757,
+        "referencia_s": 85.316,
+        "perdida_s": 26.129
+      },
+      {
+        "driver": "HAM",
+        "lap_in": 15,
+        "t_in_s": 90.365,
+        "t_out_s": 105.664,
+        "referencia_s": 83.673,
+        "perdida_s": 28.683
+      },
+      {
+        "driver": "HAM",
+        "lap_in": 37,
+        "t_in_s": 88.349,
+        "t_out_s": 102.426,
+        "referencia_s": 83.673,
+        "perdida_s": 23.429
+      },
+      {
+        "driver": "HUL",
+        "lap_in": 5,
+        "t_in_s": 91.729,
+        "t_out_s": 120.178,
+        "referencia_s": 85.258,
+        "perdida_s": 41.391
+      },
+      {
+        "driver": "HUL",
+        "lap_in": 32,
+        "t_in_s": 89.903,
+        "t_out_s": 116.554,
+        "referencia_s": 85.258,
+        "perdida_s": 35.941
+      },
+      {
+        "driver": "LEC",
+        "lap_in": 15,
+        "t_in_s": 90.192,
+        "t_out_s": 104.888,
+        "referencia_s": 83.718,
+        "perdida_s": 27.644
+      },
+      {
+        "driver": "MAG",
+        "lap_in": 14,
+        "t_in_s": 89.943,
+        "t_out_s": 107.023,
+        "referencia_s": 84.799,
+        "perdida_s": 27.368
+      },
+      {
+        "driver": "NOR",
+        "lap_in": 14,
+        "t_in_s": 89.417,
+        "t_out_s": 103.84,
+        "referencia_s": 83.601,
+        "perdida_s": 26.055
+      },
+      {
+        "driver": "NOR",
+        "lap_in": 32,
+        "t_in_s": 87.414,
+        "t_out_s": 104.073,
+        "referencia_s": 83.601,
+        "perdida_s": 24.285
+      },
+      {
+        "driver": "OCO",
+        "lap_in": 31,
+        "t_in_s": 90.757,
+        "t_out_s": 104.71,
+        "referencia_s": 86.019,
+        "perdida_s": 23.429
+      },
+      {
+        "driver": "PER",
+        "lap_in": 23,
+        "t_in_s": 89.869,
+        "t_out_s": 105.017,
+        "referencia_s": 84.537,
+        "perdida_s": 25.812
+      },
+      {
+        "driver": "PER",
+        "lap_in": 35,
+        "t_in_s": 88.255,
+        "t_out_s": 104.074,
+        "referencia_s": 84.537,
+        "perdida_s": 23.255
+      },
+      {
+        "driver": "PIA",
+        "lap_in": 16,
+        "t_in_s": 89.939,
+        "t_out_s": 104.25,
+        "referencia_s": 83.48,
+        "perdida_s": 27.229
+      },
+      {
+        "driver": "PIA",
+        "lap_in": 38,
+        "t_in_s": 88.125,
+        "t_out_s": 103.438,
+        "referencia_s": 83.48,
+        "perdida_s": 24.603
+      },
+      {
+        "driver": "RIC",
+        "lap_in": 11,
+        "t_in_s": 91.962,
+        "t_out_s": 112.188,
+        "referencia_s": 85.047,
+        "perdida_s": 34.056
+      },
+      {
+        "driver": "RUS",
+        "lap_in": 11,
+        "t_in_s": 91.175,
+        "t_out_s": 113.412,
+        "referencia_s": 84.521,
+        "perdida_s": 35.545
+      },
+      {
+        "driver": "RUS",
+        "lap_in": 33,
+        "t_in_s": 88.264,
+        "t_out_s": 104.863,
+        "referencia_s": 84.521,
+        "perdida_s": 24.085
+      },
+      {
+        "driver": "SAI",
+        "lap_in": 19,
+        "t_in_s": 90.388,
+        "t_out_s": 104.811,
+        "referencia_s": 83.931,
+        "perdida_s": 27.337
+      },
+      {
+        "driver": "STR",
+        "lap_in": 19,
+        "t_in_s": 91.321,
+        "t_out_s": 105.665,
+        "referencia_s": 85.231,
+        "perdida_s": 26.525
+      },
+      {
+        "driver": "STR",
+        "lap_in": 36,
+        "t_in_s": 89.334,
+        "t_out_s": 103.775,
+        "referencia_s": 85.231,
+        "perdida_s": 22.648
+      },
+      {
+        "driver": "STR",
+        "lap_in": 50,
+        "t_in_s": 90.186,
+        "t_out_s": 110.98,
+        "referencia_s": 85.231,
+        "perdida_s": 30.705
+      },
+      {
+        "driver": "VER",
+        "lap_in": 22,
+        "t_in_s": 89.668,
+        "t_out_s": 107.839,
+        "referencia_s": 83.621,
+        "perdida_s": 30.265
+      },
+      {
+        "driver": "VER",
+        "lap_in": 41,
+        "t_in_s": 88.738,
+        "t_out_s": 104.09,
+        "referencia_s": 83.621,
+        "perdida_s": 25.586
+      },
+      {
+        "driver": "ZHO",
+        "lap_in": 15,
+        "t_in_s": 92.048,
+        "t_out_s": 109.128,
+        "referencia_s": 85.944,
+        "perdida_s": 29.288
+      }
+    ],
+    "2024 United States Grand Prix": [
+      {
+        "driver": "ALB",
+        "lap_in": 33,
+        "t_in_s": 101.702,
+        "t_out_s": 121.549,
+        "referencia_s": 101.425,
+        "perdida_s": 20.401
+      },
+      {
+        "driver": "ALO",
+        "lap_in": 26,
+        "t_in_s": 102.193,
+        "t_out_s": 120.837,
+        "referencia_s": 100.578,
+        "perdida_s": 21.874
+      },
+      {
+        "driver": "BOT",
+        "lap_in": 15,
+        "t_in_s": 102.714,
+        "t_out_s": 121.652,
+        "referencia_s": 101.067,
+        "perdida_s": 22.232
+      },
+      {
+        "driver": "COL",
+        "lap_in": 39,
+        "t_in_s": 100.591,
+        "t_out_s": 119.212,
+        "referencia_s": 100.451,
+        "perdida_s": 18.901
+      },
+      {
+        "driver": "GAS",
+        "lap_in": 18,
+        "t_in_s": 101.038,
+        "t_out_s": 125.822,
+        "referencia_s": 100.698,
+        "perdida_s": 25.464
+      },
+      {
+        "driver": "HUL",
+        "lap_in": 27,
+        "t_in_s": 101.173,
+        "t_out_s": 122.271,
+        "referencia_s": 99.687,
+        "perdida_s": 24.07
+      },
+      {
+        "driver": "LAW",
+        "lap_in": 36,
+        "t_in_s": 101.342,
+        "t_out_s": 119.598,
+        "referencia_s": 100.484,
+        "perdida_s": 19.972
+      },
+      {
+        "driver": "LEC",
+        "lap_in": 26,
+        "t_in_s": 100.211,
+        "t_out_s": 119.522,
+        "referencia_s": 98.992,
+        "perdida_s": 21.75
+      },
+      {
+        "driver": "MAG",
+        "lap_in": 17,
+        "t_in_s": 101.895,
+        "t_out_s": 119.791,
+        "referencia_s": 100.25,
+        "perdida_s": 21.186
+      },
+      {
+        "driver": "MAG",
+        "lap_in": 38,
+        "t_in_s": 99.843,
+        "t_out_s": 118.617,
+        "referencia_s": 100.25,
+        "perdida_s": 17.96
+      },
+      {
+        "driver": "NOR",
+        "lap_in": 31,
+        "t_in_s": 101.469,
+        "t_out_s": 119.605,
+        "referencia_s": 99.334,
+        "perdida_s": 22.406
+      },
+      {
+        "driver": "OCO",
+        "lap_in": 31,
+        "t_in_s": 103.409,
+        "t_out_s": 120.757,
+        "referencia_s": 101.361,
+        "perdida_s": 21.444
+      },
+      {
+        "driver": "OCO",
+        "lap_in": 51,
+        "t_in_s": 101.838,
+        "t_out_s": 129.77,
+        "referencia_s": 101.361,
+        "perdida_s": 28.886
+      },
+      {
+        "driver": "PER",
+        "lap_in": 26,
+        "t_in_s": 100.789,
+        "t_out_s": 119.807,
+        "referencia_s": 99.739,
+        "perdida_s": 21.118
+      },
+      {
+        "driver": "PIA",
+        "lap_in": 32,
+        "t_in_s": 101.107,
+        "t_out_s": 119.344,
+        "referencia_s": 99.348,
+        "perdida_s": 21.755
+      },
+      {
+        "driver": "SAI",
+        "lap_in": 21,
+        "t_in_s": 100.695,
+        "t_out_s": 117.897,
+        "referencia_s": 98.984,
+        "perdida_s": 20.623
+      },
+      {
+        "driver": "STR",
+        "lap_in": 27,
+        "t_in_s": 102.199,
+        "t_out_s": 123.231,
+        "referencia_s": 101.173,
+        "perdida_s": 23.084
+      },
+      {
+        "driver": "TSU",
+        "lap_in": 18,
+        "t_in_s": 102.676,
+        "t_out_s": 122.848,
+        "referencia_s": 100.793,
+        "perdida_s": 23.938
+      },
+      {
+        "driver": "VER",
+        "lap_in": 25,
+        "t_in_s": 100.718,
+        "t_out_s": 119.619,
+        "referencia_s": 99.086,
+        "perdida_s": 22.165
+      },
+      {
+        "driver": "ZHO",
+        "lap_in": 13,
+        "t_in_s": 102.427,
+        "t_out_s": 122.835,
+        "referencia_s": 101.37,
+        "perdida_s": 22.522
+      },
+      {
+        "driver": "ZHO",
+        "lap_in": 35,
+        "t_in_s": 101.783,
+        "t_out_s": 126.093,
+        "referencia_s": 101.37,
+        "perdida_s": 25.136
+      }
+    ],
+    "2026 Azerbaijan Grand Prix": [
+      {
+        "driver": "BOT",
+        "lap_in": 26,
+        "t_in_s": 119.011,
+        "t_out_s": 133.575,
+        "referencia_s": 111.772,
+        "perdida_s": 29.042
+      },
+      {
+        "driver": "SAI",
+        "lap_in": 20,
+        "t_in_s": 113.455,
+        "t_out_s": 127.727,
+        "referencia_s": 109.347,
+        "perdida_s": 22.488
+      }
+    ],
+    "2026 Singapore Grand Prix": [
+      {
+        "driver": "ALB",
+        "lap_in": 22,
+        "t_in_s": 106.035,
+        "t_out_s": 117.267,
+        "referencia_s": 99.585,
+        "perdida_s": 24.132
+      },
+      {
+        "driver": "ALO",
+        "lap_in": 35,
+        "t_in_s": 105.85,
+        "t_out_s": 116.796,
+        "referencia_s": 99.965,
+        "perdida_s": 22.716
+      },
+      {
+        "driver": "ANT",
+        "lap_in": 23,
+        "t_in_s": 103.732,
+        "t_out_s": 115.413,
+        "referencia_s": 97.577,
+        "perdida_s": 23.991
+      },
+      {
+        "driver": "BEA",
+        "lap_in": 33,
+        "t_in_s": 105.487,
+        "t_out_s": 116.457,
+        "referencia_s": 99.128,
+        "perdida_s": 23.688
+      },
+      {
+        "driver": "HAD",
+        "lap_in": 33,
+        "t_in_s": 106.564,
+        "t_out_s": 115.73,
+        "referencia_s": 98.968,
+        "perdida_s": 24.359
+      },
+      {
+        "driver": "HAM",
+        "lap_in": 18,
+        "t_in_s": 104.182,
+        "t_out_s": 114.442,
+        "referencia_s": 98.041,
+        "perdida_s": 22.541
+      },
+      {
+        "driver": "LEC",
+        "lap_in": 24,
+        "t_in_s": 104.408,
+        "t_out_s": 116.04,
+        "referencia_s": 97.179,
+        "perdida_s": 26.09
+      },
+      {
+        "driver": "LIN",
+        "lap_in": 26,
+        "t_in_s": 106.454,
+        "t_out_s": 116.807,
+        "referencia_s": 99.786,
+        "perdida_s": 23.688
+      },
+      {
+        "driver": "NOR",
+        "lap_in": 32,
+        "t_in_s": 104.755,
+        "t_out_s": 115.421,
+        "referencia_s": 97.879,
+        "perdida_s": 24.418
+      },
+      {
+        "driver": "OCO",
+        "lap_in": 28,
+        "t_in_s": 105.688,
+        "t_out_s": 117.629,
+        "referencia_s": 99.228,
+        "perdida_s": 24.86
+      },
+      {
+        "driver": "PER",
+        "lap_in": 21,
+        "t_in_s": 106.283,
+        "t_out_s": 118.293,
+        "referencia_s": 100.626,
+        "perdida_s": 23.324
+      },
+      {
+        "driver": "PIA",
+        "lap_in": 33,
+        "t_in_s": 104.874,
+        "t_out_s": 117.098,
+        "referencia_s": 98.046,
+        "perdida_s": 25.88
+      },
+      {
+        "driver": "PIA",
+        "lap_in": 41,
+        "t_in_s": 102.522,
+        "t_out_s": 114.151,
+        "referencia_s": 98.046,
+        "perdida_s": 20.581
+      },
+      {
+        "driver": "SAI",
+        "lap_in": 31,
+        "t_in_s": 106.907,
+        "t_out_s": 117.447,
+        "referencia_s": 99.778,
+        "perdida_s": 24.799
+      },
+      {
+        "driver": "STR",
+        "lap_in": 26,
+        "t_in_s": 106.084,
+        "t_out_s": 117.241,
+        "referencia_s": 100.916,
+        "perdida_s": 21.493
+      },
+      {
+        "driver": "VER",
+        "lap_in": 32,
+        "t_in_s": 103.902,
+        "t_out_s": 115.014,
+        "referencia_s": 97.29,
+        "perdida_s": 24.336
+      }
+    ]
+  }
+}

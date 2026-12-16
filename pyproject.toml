@@ -1,0 +1,102 @@
+[project]
+name = "f1-llm-lab"
+version = "0.1.0"
+description = "IA aplicada a la F1: RAG sobre reglamentos FIA (Proyecto 1) + agente de telemetria con LangGraph (Proyecto 2)"
+requires-python = ">=3.10,<3.13"
+
+# Fase 0 — entorno F1 y analisis de datos (nucleo, siempre instalado).
+# Notas de version:
+#  - fastf1 fijado exacto: su parser depende de pandas/numpy y rompe con minors nuevos.
+#  - pandas/numpy acotados a los rangos que fastf1 declara como soportados.
+dependencies = [
+    "fastf1==3.8.3",
+    "pandas>=2.1.1,<3.0",
+    "numpy>=1.26,<3.0",
+    "matplotlib>=3.8,<4.0",
+    "seaborn>=0.13",
+    "requests>=2.32",
+    "python-dotenv>=1.0",
+    "reportlab>=4.0",
+]
+
+# El stack de LLM vive en grupos aparte: asi el spike de datos F1 no depende de que
+# LangChain/LlamaIndex/Ragas resuelvan entre si. Instalar con:
+#   uv sync --group rag      (Proyecto 1)
+#   uv sync --group agent    (Proyecto 2)
+[dependency-groups]
+rag = [
+    "langchain>=1.4,<2",
+    "langchain-community>=0.4,<0.5",
+    "langchain-core>=1.0,<2",
+    "langgraph>=1.2,<2",
+    "langgraph-checkpoint-sqlite>=3.0",
+    "qdrant-client>=1.19,<2",
+    "rank-bm25>=0.2.2",
+    "pypdf>=5.0",
+    "pymupdf4llm>=1.26",
+    "langsmith>=0.14",
+    "langfuse>=4.0,<5",
+    "ragas>=0.4",
+    # Embeddings locales: sin clave de API y sin coste por token. El modelo BGE se
+    # descarga la primera vez (~100 MB) y despues va todo en local.
+    "fastembed>=0.8",
+    "langchain-qdrant>=1.1.0",
+    "flashrank>=0.2.10",
+    # Port a LlamaIndex para la comparativa de frameworks (D-6): versiones fijadas por el
+    # lock de uv, igual que el resto de dependencias del proyecto (evita que un minor nuevo
+    # rompa el port con una API cambiada).
+    "llama-index==0.14.25",
+    "llama-index-retrievers-bm25==0.8.0",
+    "llama-index-embeddings-fastembed==0.7.0",
+]
+agent = [
+    "langgraph>=1.2,<2",
+    "langgraph-checkpoint-sqlite>=3.0",
+    "langchain>=1.4,<2",
+    "langchain-core>=1.0,<2",
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.35",
+]
+dev = [
+    "pypdf>=6.19.0",
+    "pytest>=8.0",
+    "pytest-cov>=6.0",
+    "ruff>=0.9",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+# Permite `from src.project1_virtual_steward... import` sin instalar el paquete.
+pythonpath = ["."]
+
+[tool.coverage.run]
+source = ["src"]
+
+[tool.coverage.report]
+# Umbral DECLARADO, no perseguido. Medido hoy: 72% (3374 sentencias, 932 sin cubrir).
+# Se fija en 70 y no en 72 a proposito: un umbral pegado al valor actual convierte cualquier
+# refactor en un fallo de CI y acaba desactivado. Lo que tiene que fallar es una CAIDA real.
+# Lo interesante no es el porcentaje global: es que `telemetry.py` esta en 38% y es el modulo que
+# sostiene la regla de datos del proyecto (ver docs/qa/coverage_report.md).
+fail_under = 70
+show_missing = true
+skip_covered = true
+exclude_lines = [
+    "pragma: no cover",
+    "if TYPE_CHECKING:",
+    "raise NotImplementedError",
+]
+
+[tool.ruff]
+# 120 y no 100: el codigo del proyecto usa lineas descriptivas largas a proposito (los comentarios
+# explican el porque de cada decision, no el que). Con 100 la herramienta daba 345 avisos y dejaba de
+# ser utilizable: nadie mira 345 avisos. A 120 solo quedaban 9, y esos SI se arreglan.
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

@@ -1,0 +1,118 @@
+# QA Pack — F1 LLM Lab
+
+A software testing portfolio built on a real system, not a tutorial. Everything here was produced by
+testing an actual multi-component application — and every defect in the register is one that really
+happened, with its cause and the test that now prevents it.
+
+**Why this exists:** the F1 Junior Software Tester role asks for test design and execution, requirements
+traceability, exploratory testing, defect lifecycle management, UAT and accessibility. This folder is
+the evidence for each of those, applied to a system with a failure mode that makes the work matter:
+**its worst outcome is not a crash, it is a confident wrong answer.**
+
+---
+
+## Contents
+
+| Document | What it is | Read it for |
+|---|---|---|
+| [`test_plan.md`](test_plan.md) | Test plan: system under test, scope, risk profile, strategy, entry/exit criteria | **Start here.** How the testing was planned and why |
+| [`user_journeys.md`](user_journeys.md) | **6 core user journeys** end to end, each with its acceptance criterion and **the silent failure it guards** | Regression testing that protects what a person actually does |
+| [`defect_register.md`](defect_register.md) | **43 defects**, all closed, in Jira-style format with root cause and regression test | The defect lifecycle: log, triage, fix, verify, prevent |
+| [`traceability_matrix.md`](traceability_matrix.md) | **35 requirements** → acceptance criteria → tests, **including the gaps** | Requirements traceability, and an honest coverage claim |
+| [`exploratory_sessions.md`](exploratory_sessions.md) | 5 charter-based exploratory sessions, with what was **disproved** | Where ~40 % of the defects were actually found |
+| [`accessibility_review.md`](accessibility_review.md) | WCAG 2.1 review with **measured** contrast ratios | Accessibility testing against a standard |
+| [`api_collection.json`](api_collection.json) | Postman collection: 8 requests, contract + negative + state-transition | API testing, ready to import and run |
+| [`coverage_report.md`](coverage_report.md) | **76.90 %** measured coverage, per module, with the gaps named | Why the lowest module is not the riskiest one |
+| [`numeros.json`](numeros.json) + [`../../scripts/qa/verificar_numeros.py`](../../scripts/qa/verificar_numeros.py) | The measured numbers, and a checker that **fails CI** when a document asserts a number the project does not have | How a claim in a document stays true |
+
+---
+
+## The system under test
+
+Three components, tested as one product:
+
+| Component | What it does | Failure mode that matters |
+|---|---|---|
+| **Virtual Steward** | RAG over 45 FIA regulation PDFs and real stewards' decisions, with citation verification | Citing an article that does not exist |
+| **Race Engineer** | LangGraph agent over FastF1 telemetry, with human-in-the-loop approval | Acting on telemetry it misread |
+| **Forensic Steward** | Turns a short incident video into a report with evidence and a proposed verdict | **Declaring an incident that did not happen** |
+
+---
+
+## The numbers
+
+| | |
+|---|---|
+| Test cases | **541**, all passing |
+| Smoke suite | **28 cases in 5 s** — the gate before a release |
+| Defects | **38 raised, 38 closed, 0 open** (6 Critical · 14 High · 16 Medium · 2 Low) |
+| Defect types | Logic, validation, data, usability, measurement, performance, integration |
+| Exploratory sessions | 5 charters, ~40 % of defects |
+| API coverage | 4 endpoints, contract + negative + state transitions |
+| Accessibility | 4 automated WCAG checks |
+| Code coverage | **76.90 %** measured · threshold 70 % declared · reproducible with one command |
+| CI | GitHub Actions workflow: lint + suite + smoke as its own step |
+
+---
+
+## How to run it
+
+```bash
+# The full suite
+uv run pytest
+
+# The smoke suite — the gate before calling anything "released"
+uv run pytest tests/test_smoke.py -q
+
+# Lint (kept at zero findings)
+uv run ruff check src scripts tests
+```
+
+**The API collection** needs the API running:
+
+```bash
+uv run python -m uvicorn src.project2_race_engineer.api:app --port 8077
+```
+
+Then import `api_collection.json` into Postman and run the folder. **Run it in order** — the chat
+request captures the `trace_id` that the feedback request consumes, and that ordering is deliberate:
+feedback without a trace is useless.
+
+---
+
+## What makes this a QA portfolio rather than a project README
+
+**1. The defects are real, and they are the interesting kind.** Not "the button is the wrong colour".
+The register contains a model that invented a multi-car accident, a report that accused a driver of
+the collision it had just said did not happen, a check that reported "valid" while citing the wrong
+article, and a cache that turned a transient failure into a permanent one.
+
+**2. Every high-severity defect has a test that would catch it again.** The smoke suite references
+defect IDs. Coverage here is measured against **history**, not against imagination — a suite that
+does not protect the failures that already happened is decoration.
+
+**3. The register records a mistake of its own.** BUG-014 originally described correct behaviour as a
+defect. That correction is kept in the entry, because a defect register that has never been wrong is a
+register nobody is reading carefully.
+
+**4. The gaps are declared.** Accessibility automation was a gap; it was then closed. CI, load testing
+and document-level accessibility review are still gaps, and they are listed as gaps with the risk
+accepted — not quietly dropped.
+
+**5. The testing changed the product.** The safeguard against fabricated observations, the separate
+"signs without contact" field, the negation filter, the frame-window anchoring and the removal of the
+fallback model all exist *because* of testing. That is the difference between testing a product and
+performing tests on one.
+
+---
+
+## What this pack does not claim
+
+- **It is not a substitute for a test management tool.** Test cases live in the code and in this
+  register, not in Testmo. The tooling would change; the practice is the same.
+- **There is no CI.** The smoke suite runs in 5 s and nothing runs it automatically. That is a real
+  gap and it is in the roadmap's Phase 4.
+- **No load or concurrency testing.** There is no production traffic model to test against; testing a
+  fiction would produce fictional confidence.
+- **No mobile or Connected TV testing.** This system has no such clients. Listed in the traceability
+  matrix so the omission is explicit.

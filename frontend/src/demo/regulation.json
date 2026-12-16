@@ -1,0 +1,64 @@
+{
+  "answer": "Según el Art. B1.6.3 del Reglamento (Sección B, 2026), «Any Competitor whose driver exceeds the limit during any free practice session, qualifying session, or sprint qualifying session will be fined €100 for each km/h above the limit, up to a maximum of €1000.» [FUENTE 1]\n\n«During a TTCS, the stewards may impose either a 5-Second Penalty, a 10-Second Penalty, a Drive-Through Penalty or a Stop-and-Go Penalty on any driver who exceeds the limit.» [FUENTE 1]",
+  "citations_ok": true,
+  "citations_valid": [
+    "b1.6.3"
+  ],
+  "citations_invalid": [],
+  "sources": [
+    {
+      "citation": "2026 FIA F1 Regulations | Seccion B (Sporting) | Art. B1.6.3 | p. 10",
+      "article": "B1",
+      "sub_article": "B1.6.3",
+      "title": "ORGANISATION OF A COMPETITION",
+      "year": 2026,
+      "section": "B",
+      "page": 10,
+      "score": 0.9986,
+      "doc_id": "reg_2026_B_08",
+      "text": "A speed limit of 80km/h will be imposed in the Pit Lane during the whole Competition. \nHowever, to ensure the safe and orderly conduct of the Competition this limit may be amended \nby the Race Director. \nAny Competitor whose driver exceeds the limit during any free practice session, qualifying \nsession, or sprint qualifying session will be fined €100 for each km/h above the limit, up to \na maximum of €1000. \nii. \nIn accordance with Article B1.9.3 the stewards may impose an additional penalty if they \nsuspect a driver was speeding in order to gain any sort of advantage. \niii. During a TTCS, the stewards may impose either a 5-Second Penalty, a 10-Second Penalty, \na Drive-Through Penalty or a Stop-and-Go Penalty on any driver who exceeds the limit. \nAt no time may an F1 Car be reversed in the Pit Lane under its own power. \nNo F1 Car should be driven from its Designated Pit Stop Position at any time unless: \nIt has first been driven into the Designated Pit Stop Position having just entered the Pit \nLane from the track; and \nii. \nIt is then driven immediately back onto the track from the Designated Pit Stop Position. \nd. \nUnless an F1 Car is pushed from the grid at any time during the start procedure, F1 Cars may \nonly be driven from the Competitors’ Designated Garage Area to the end of the Pit Lane. \nAny car(s) driven to the end of the Pit Lane prior to the start or re-start of a LTCS must form up \nin a line in the Fast Lane and leave in the order they got there unless another F1 Car is unduly \ndelayed. \ne. \nThere will be a green and a red light at the end of the Pit Lane. F1 Cars may only be driven out \nof the Pit Lane when the light at the end of the Pit Lane is green. Additionally, a blue flag and/or \na flashing blue light will be shown in the Pit Exit Road to warn drivers leaving the Pit Lane if F1 \nCars are approaching on the track."
+    },
+    {
+      "citation": "2026 FIA F1 Regulations | Seccion B (Sporting) | Art. B1.9.6 | p. 14",
+      "article": "B1",
+      "sub_article": "B1.9.6",
+      "title": "ORGANISATION OF A COMPETITION",
+      "year": 2026,
+      "section": "B",
+      "page": 14,
+      "score": 0.9976,
+      "doc_id": "reg_2026_B_08",
+      "text": "Should the stewards impose a 5-Second Penalty, a 10-Second Penalty, a Drive-Through Penalty or \na Stop-and-Go Penalty, the following procedures must be followed: \nThe stewards will give written notification of the penalty which has been imposed to the \nCompetitor concerned and will inform all Competitors using the OMS. \nIn the case of a 5-Second Penalty or a 10-Second Penalty: \nWith the exceptions of entering the Pit Lane for the sole purpose of following the Safety \nCar (Article B5.13.3) or entering the Pit Lane following the red flag during a suspension \nprocedure (Articles B5.14.1, B5.14.2 and B5.14.3), the driver concerned must carry out \nthe penalty the next time they enter the Pit Lane."
+    },
+    {
+      "citation": "2026 FIA F1 Regulations | Seccion B (Sporting) | Art. B1.9.5 | p. 14",
+      "article": "B1",
+      "sub_article": "B1.9.5",
+      "title": "ORGANISATION OF A COMPETITION",
+      "year": 2026,
+      "section": "B",
+      "page": 14,
+      "score": 0.9968,
+      "doc_id": "reg_2026_B_08",
+      "text": "In the event of an incident during any TTCS, the stewards may impose any one of the penalties \nbelow on any driver involved in an Incident: \nA five (5) second time penalty (“5-Second Penalty”): The driver must enter the Pit Lane, stop \nin their Designated Pit Stop Position for at least five seconds and then re-join the TTCS. \nA ten (10) second time penalty (“10-Second Penalty”): The driver must enter the Pit Lane, stop \nin their Designated Pit Stop Position for at least ten seconds and then re-join the TTCS. \nA drive-through penalty (“Drive-Through Penalty”): The driver must enter the Pit Lane and re-\njoin the TTCS without stopping. \nd. \nA ten second stop-and-go time penalty (“Stop-and-Go Penalty”): The driver must enter the Pit \nLane, stop in their Designated Pit Stop Position for at least ten seconds and then re-join the \nTTCS. \ne. \nA time penalty. \nf. \nA Driver reprimand. \nAny driver who receives five (5) reprimands, at least four (4) of which being imposed for a driving \ninfringement, in the same Championship will upon the imposition of the fifth be given a ten (10) \ngrid place penalty for the Race at that Competition. If the fifth reprimand is imposed following \nan Incident during a Race the ten (10) grid place penalty will be applied for the Race at the \ndriver’s next Competition. \ng. \nA Competitor (F1 Team) reprimand. \nh. \nA drop of any number of grid positions for the next Sprint or Race in which the driver \nparticipates in the subsequent twelve (12) month period. \nDisqualification from the results. \nj. \nSuspension from the driver’s next Competition."
+    },
+    {
+      "citation": "2026 FIA F1 Regulations | Seccion B (Sporting) | Art. B5.9.4 | p. 39",
+      "article": "B5",
+      "sub_article": "B5.9.4",
+      "title": "TOTAL TIME CLASSIFIED SESSIONS (TTCS)",
+      "year": 2026,
+      "section": "B",
+      "page": 39,
+      "score": 0.9895,
+      "doc_id": "reg_2026_B_08",
+      "text": "formation lap must enter the Pit Lane at the end of the lap and must start the TTCS from the end of \nthe Pit Lane as specified in B5.3. \nA Stop-and-Go Penalty will be imposed on any driver who fails to start the TTCS from the Pit Lane."
+    }
+  ],
+  "model": "gpt-6-luna",
+  "cost_usd": 0.0002955,
+  "retrieval_text": "What penalty applies for speeding in the pit lane?",
+  "translated": true,
+  "trace_id": "d44c3c1fe7fdb9369ac3a9da37fa4a06",
+  "latency_ms": 5192.424800006847
+}
