@@ -3,17 +3,17 @@
 **Measured:** 2026-12-16 · **Tool:** `pytest-cov` · **Threshold declared:** 70 % (CI fails below it)
 **Reproduce with:** `uv run python scripts/qa/cobertura_por_modulo.py`
 
-> Medido en CI limpio (sin PDFs de la FIA, índice Qdrant ni caché FastF1 locales): 541 tests y
-> 76,90 %. En la máquina con esos recursos locales el mismo código mide más tests y mayor cobertura; los
+> Medido en CI limpio (sin PDFs de la FIA, índice Qdrant ni caché FastF1 locales): 545 tests y
+> 76,97 %. En la máquina con esos recursos locales el mismo código mide más tests y mayor cobertura; los
 > números publicados aquí son los reproducibles por cualquiera que clone el repo.
 
 | | |
 |---|---|
-| **Total coverage** | **76.90 %** (5856 statements, 1353 not covered) |
-| **Simple mean across 44 modules** | 84.0 % |
-| **Test cases** | **541**, all passing |
+| **Total coverage** | **76.97 %** (5948 statements, 1370 not covered) |
+| **Simple mean across 45 modules** | 83.9 % |
+| **Test cases** | **545**, all passing |
 | **Modules at 100 %** | `api_gateway/errors.py`, `incident_triage/triage.py`, `aprobacion.py`, `cache_vision.py` |
-| **Nuevo** | `triage.py` 100 % · `fts_store.py` 95.0 % · `triage` API 89.4 % · `rules.py` 80.0 % · `panel.py` 89.9 % · `kinematics.py` 86.0 % · `grafo.py` 93.2 % · `graph.py` 87.6 % |
+| **Nuevo** | `triage.py` 100 % · `fts_store.py` 95.0 % · `triage` API 89.4 % · `rules.py` 80.0 % · `panel.py` 89.9 % · `kinematics.py` 87.8 % · `fastf1_pack.py` 77.8 % · `grafo.py` 93.2 % · `graph.py` 87.6 % |
 
 ---
 
@@ -31,14 +31,15 @@
 | 🟡 **72.2%** | `src/project1_virtual_steward/observability.py` | 151 | 42 |
 | 🟡 **72.6%** | `src/project2_race_engineer/api.py` | 168 | 46 |
 | 🟡 **74.4%** | `src/project3_forensic_steward/case_file.py` | 305 | 78 |
+| 🟡 **77.8%** | `src/incident_triage/fastf1_pack.py` | 90 | 20 |
 | 🟢 **80.0%** | `src/incident_triage/rules.py` | 100 | 20 |
 | 🟢 **81.3%** | `src/project3_forensic_steward/vision.py` | 225 | 42 |
 | 🟢 **83.1%** | `src/project3_forensic_steward/incidents.py` | 266 | 45 |
 | 🟢 **83.4%** | `src/project3_forensic_steward/frames.py` | 223 | 37 |
-| 🟢 **86.0%** | `src/incident_triage/kinematics.py` | 178 | 25 |
 | 🟢 **86.8%** | `src/api_gateway/regulations.py` | 91 | 12 |
 | 🟢 **87.2%** | `src/common/budget.py` | 78 | 10 |
 | 🟢 **87.6%** | `src/project2_race_engineer/graph.py` | 234 | 29 |
+| 🟢 **87.8%** | `src/incident_triage/kinematics.py` | 180 | 22 |
 | 🟢 **88.2%** | `src/project3_forensic_steward/taxonomy.py` | 136 | 16 |
 | 🟢 **88.5%** | `src/common/llm.py` | 156 | 18 |
 | 🟢 **88.6%** | `src/api_gateway/settings.py` | 35 | 4 |

@@ -20,8 +20,8 @@
 
 | | |
 |---|---|
-| Tests | **541 tests recolectados** (16/12/2026) · smoke suite **30/30 en verde, ~4 s** |
-| Cobertura | **76,90 %** con umbral declarado de 70 % · `ruff` en 0 avisos |
+| Tests | **545 tests recolectados** (16/12/2026) · smoke suite **30/30 en verde, ~4 s** |
+| Cobertura | **76,97 %** con umbral declarado de 70 % · `ruff` en 0 avisos |
 | Repo | Original privado `github.com/Nol3/F1_steward` (local) + copia pública **`github.com/Nol3/F1-Steward`** (MIT, CI en Actions) |
 | Frontend | SPA React/TS/Tailwind con 3 pestañas; demo pública estática en **https://nol3.vercel.app/demos/f1-steward/** (desplegada desde el portfolio) con fixtures precargados (consulta real de reglamento, comparativa real de telemetría y expediente sintético); sin backend ni claves expuestas |
 | Coste / latencia P3 | **$0,0031–0,0045** por análisis (media $0,0038) · **63–181 s** en frío (media 113 s) · **0,04 s** con caché |
@@ -30,7 +30,7 @@
 
 Notas de honestidad que también hay que llevar al portfolio:
 
-- `docs/qa/coverage_report.md` está regenerado con la foto de hoy (**541 tests, 76,90 %** en clon
+- `docs/qa/coverage_report.md` está regenerado con la foto de hoy (**545 tests, 76,97 %** en clon
   limpio; más tests y mayor cobertura con PDFs/Qdrant/caché FastF1 locales); cuando cambie la suite hay que volver
   a ejecutar `scripts/qa/cobertura_por_modulo.py`.
 - El CI público **está en verde en Actions** (run `49891913531`, 3m20s, Ubuntu con ffmpeg): lint,
@@ -87,7 +87,7 @@ Narrativa: **problema → arquitectura y orquestación → decisiones clave → 
 | **Problema** | Reglamentos densos, telemetría cruda y revisión de incidentes lenta: tres preguntas reales de un comisario | 3 preguntas con su resultado antes/después |
 | **Arquitectura** | Un solo diagrama: FastAPI → router → 3 ramas → synthesizer, con estado, checkpointer y HITL. Leyenda de color: aquí decide pandas/Python/humano | Diagrama estático + versión viva en P1 |
 | **Decisiones clave** | 3 tarjetas: citas verificadas (existe ≠ respalda, se dice), contratos `@tool` Pydantic, HITL real con `interrupt()`; abstención y doble opinión | Fragmento de código, test y captura del expediente |
-| **Evidencia** | Workbench, caso forense firmado, costes/latencia, 541 tests, cobertura y CI | Enlaces a demo, PDF, repo y badge |
+| **Evidencia** | Workbench, caso forense firmado, costes/latencia, 545 tests, cobertura y CI | Enlaces a demo, PDF, repo y badge |
 | **Límites y aprendizaje** | n=9, control negativo falla, 113 s en frío; qué harías con más datos | Tabla de límites y siguiente medición |
 
 **Reglas visuales:** un solo código de color (azul = dato, ámbar = LLM, verde = verificado, rojo =
@@ -186,14 +186,14 @@ huecos de fidelidad. **El grafo P2 no se toca.**
   sintético).
 - [x] **P1·8 · Cobertura del agente y ramas.**
   Test multi-turno guionizado; branch coverage; mantener `docs/qa/coverage_report.md` regenerado
-  (actualizado hoy: 541 tests y 76,90 % en CI limpio; `graph.py` **87,6 %** y `api.py` 72,6 %;
+  (actualizado hoy: 545 tests y 76,97 % en CI limpio; `graph.py` **87,6 %** y `api.py` 72,6 %;
   ramas de `graph.py`: 49/74 = 66,2 %, línea+rama **77,6 %**).
   **Salida:** `graph.py` ≥ 70 %, informe al día.
   **Hecho 16/12:** test multi-turno guionizado en `tests/test_race_engineer.py` (segundo turno
   hereda GP y pilotos sin repetirlos; checkpointer SQLite real); paso de CI
   `Cobertura de ramas del agente (P1.8)` con `--cov-branch --cov-fail-under=70` sobre
-  `graph.py`; 3 tests para evals y clip sintético; informe regenerado (44 módulos, media 84,0 %;
-  **541 tests, 76,90 %** en clon limpio; nuevos módulos `incident_triage/*` 80–100 % y `fts_store` 95 %).
+  `graph.py`; 3 tests para evals y clip sintético; informe regenerado (45 módulos, media 83,9 %;
+  **545 tests, 76,97 %** en clon limpio; nuevos módulos `incident_triage/*` 80–100 % y `fts_store` 95 %).
 - [x] **P1·9 · Vídeo y expediente publicable.**
   Clip propio en simulador o reconstrucción sintética ya existente; expediente firmado; guion 2–3 min
   con la corrección humana visible.
@@ -218,7 +218,7 @@ portfolio no tenía y mejorarlas en vez de copiarlas:
 | Cinemática/predicados/reglas simbólicas deterministas | Paquete `incident_triage` con procedencia por predicado, reglas versionadas con referencias legibles, `DATA.missing_kinematics → REVIEW`, panel de 3 determinista (2/3, empate/fallo → REVIEW), vecinos por coseno 8-d, `pack_hash` sin `truth` | `src/incident_triage/*`, `tests/test_incident_triage.py` |
 | Panel de 3 personas LLM sobre Groq | Mismo concepto sin coste ni red: Strict / LetThemRace / Data deterministas; `llm_voter` opcional inyectable; un voto inválido o una excepción se convierte en REVIEW | `src/incident_triage/panel.py` |
 | Ablación de título y scoreboard | `use_title_prior=false` por defecto; benchmark sintético reproducible n=8 con `full` 8/8, `telemetry_only` 5/8, `title_prior` 6/8; se declara que es sintético (no se copian sus 727 packs porque no se publican) | `scripts/qa/evaluar_triage.py`, `docs/triage_eval.md`, `docs/qa/triage_benchmark.json` |
-| UI de tablero con votos y galería | Cuarta pestaña `Triage` en el workbench React (mismo pack demo en modo estático y API viva), reglas, votos, citas y seeds; build 541 tests/76.90 % | `frontend/src/components/TriagePanel.tsx`, `frontend/src/demo/triage.json` |
+| UI de tablero con votos y galería | Cuarta pestaña `Triage` en el workbench React (mismo pack demo en modo estático y API viva), reglas, votos, citas y seeds; build 545 tests/76.97 % | `frontend/src/components/TriagePanel.tsx`, `frontend/src/demo/triage.json` |
 | SEO/README orientado a «F1-Steward» | README con nombre canónico desde la primera línea, badges, tabla comparativa de capacidades, landing `/f1-steward/`, JSON-LD `SoftwareApplication`+`FAQPage`, OG 1200×630, sitemap con demo y landing; temas/descripción/release en GitHub | `frontend/index.html`, `docs/seo_landing.md`, `scripts/qa/generar_og_image.py`, `Portfolio_Nol3` |
 
 **Lo que no se copió:** su Next.js/parquet ni sus packs (no están en el repo); su panel LLM como

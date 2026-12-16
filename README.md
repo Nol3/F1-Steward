@@ -5,7 +5,7 @@
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](pyproject.toml)
 [![React 19](https://img.shields.io/badge/frontend-React%2019-61dafb.svg)](frontend/)
 [![FastAPI](https://img.shields.io/badge/API-FastAPI-009688.svg)](src/api_gateway/)
-[![Tests: 541](https://img.shields.io/badge/tests-541%20en%20verde-brightgreen.svg)](docs/qa/coverage_report.md)
+[![Tests: 545](https://img.shields.io/badge/tests-545%20en%20verde-brightgreen.svg)](docs/qa/coverage_report.md)
 
 **F1-Steward** (también escrito **F1 Steward**) es un **steward de Fórmula 1 explicable y open source**
 (*explainable F1 race steward*): responde consultas sobre reglamentos FIA con **citas verificadas**,
@@ -107,6 +107,8 @@ req = urllib.request.Request(
 print(urllib.request.urlopen(req).read().decode())
 PY
 uv run python scripts/qa/evaluar_triage.py             # benchmark n=8 + ablaciones
+uv run python scripts/extraer_pack_fastf1.py --year 2024 --gp Monza --session R \
+    --drivers VER NOR --lap 1 --out pack.json          # adaptador FastF1 -> pack (decimetros -> metros)
 ```
 
 - **Reglas simbólicas** con `rule_id`, severidad, razón y referencias (Apéndice L, DSG, Art. 33.3/34).
@@ -270,8 +272,8 @@ porque la decisión real depende de factores que no están en el vídeo.
 | 3.13 Caché y latencia | ✅ | Reanalizar el mismo clip: **$0 y 0,7 s** (antes 1m16s) |
 | **Fase 4: pack de QA** | ✅ | Plan, 43 defectos, trazabilidad, exploratorias, WCAG y cobertura medida → [`docs/qa/`](docs/qa/README.md) |
 
-**Tests: 541 en verde** (`uv run pytest`) · **smoke suite: 30 en ~4 s** (`uv run pytest tests/test_smoke.py`)
-· **cobertura medida: 76,90 %** con umbral declarado de 70 % · `ruff` en cero avisos. *(En CI limpio;
+**Tests: 545 en verde** (`uv run pytest`) · **smoke suite: 30 en ~4 s** (`uv run pytest tests/test_smoke.py`)
+· **cobertura medida: 76,97 %** con umbral declarado de 70 % · `ruff` en cero avisos. *(En CI limpio;
 con corpus PDF/Qdrant y caché FastF1 locales: más tests y mayor cobertura.)*
 
 ---
@@ -513,18 +515,18 @@ que el testing no sea un trámite: es la parte del proyecto que decide si el res
 | [`traceability_matrix.md`](docs/qa/traceability_matrix.md) | **35 requisitos** → criterios de aceptación → tests, **con los huecos declarados** |
 | [`exploratory_sessions.md`](docs/qa/exploratory_sessions.md) | 5 sesiones exploratorias con carta y timebox, y **lo que se refutó** |
 | [`accessibility_review.md`](docs/qa/accessibility_review.md) | Revisión WCAG 2.1 con **contrastes medidos**, no estimados |
-| [`coverage_report.md`](docs/qa/coverage_report.md) | **76,90 %** de cobertura por módulo, con los huecos nombrados |
+| [`coverage_report.md`](docs/qa/coverage_report.md) | **76,97 %** de cobertura por módulo, con los huecos nombrados |
 | [`api_collection.json`](docs/qa/api_collection.json) | Colección de Postman: contrato, negativos y transiciones de estado |
 
 ### Los números
 
 | | |
 |---|---|
-| Tests | **541 en verde** (33 ficheros) |
+| Tests | **545 en verde** (33 ficheros) |
 | Smoke suite | **30 casos en ~4 s**, sin red ni claves — la puerta antes de llamar "released" a nada |
 | Defectos | **38 levantados, 38 cerrados, 0 abiertos** (6 críticos, 14 altos, 16 medios, 2 bajos) |
 | Exploratorias | **~40 % de los defectos** salieron de 5 sesiones con carta |
-| Cobertura | **76,90 %** medida · umbral **declarado** de 70 % en CI |
+| Cobertura | **76,97 %** medida · umbral **declarado** de 70 % en CI |
 | Accesibilidad | **4 comprobaciones WCAG automatizadas** (contraste, color, texto alternativo) |
 
 ### Los defectos que valen la pena leer
@@ -607,7 +609,7 @@ F1/
 │   └── project3_forensic_steward/    # frames, vision, taxonomy, incidents,
 │                                     # reconstruccion, case_file, informe_pdf, pruebas
 ├── .github/workflows/ci.yml      # lint + suite + smoke en cada push
-└── tests/                        # 541 tests (30 de humo, 8 de contrato de API, 14 de gateway, 13 de citas/presupuesto, 10 de límites)
+└── tests/                        # 545 tests (30 de humo, 8 de contrato de API, 14 de gateway, 13 de citas/presupuesto, 10 de límites)
 ```
 
 ---

@@ -55,7 +55,7 @@ por eso.
 | 2 | **El GIF de la demo** (2–3 min): preguntar al reglamento y ver la cita; el agente de telemetría con su gráfico; el incidente → expediente | `docs/demo/` | ⚠️ **1 GIF viejo (30/09) y de solo telemetría** |
 | 3 | **El pack de QA**, abierto en la entrevista: plan, 43 defectos, trazabilidad, **user journeys**, cobertura | `docs/qa/` | ✅ existe |
 | 4 | **El badge verde del CI** | GitHub Actions | ❌ **no hay remoto: el CI nunca se ha ejecutado** |
-| 5 | **Los números que se pueden comprobar** — el README dice 541 tests, y hay un script que lo comprueba | `scripts/qa/verificar_numeros.py` | ✅ hecho hoy |
+| 5 | **Los números que se pueden comprobar** — el README dice 545 tests, y hay un script que lo comprueba | `scripts/qa/verificar_numeros.py` | ✅ hecho hoy |
 
 ### Lo que falta, y quién lo desbloquea
 
@@ -128,8 +128,8 @@ que se vea.
 
 | | |
 |---|---|
-| Tests | **541 en verde** · smoke suite **30 en ~4 s** (medido 3,7–4,9 s) · `ruff` en **0 avisos** |
-| Cobertura | **76,90 %** con umbral declarado de 70 % |
+| Tests | **545 en verde** · smoke suite **30 en ~4 s** (medido 3,7–4,9 s) · `ruff` en **0 avisos** |
+| Cobertura | **76,97 %** con umbral declarado de 70 % |
 | Defectos | **38 levantados, 38 cerrados, 0 abiertos** |
 | Coste por análisis | **$0,0031–0,0045** por incidente (media $0,0038, 5 análisis medidos) |
 | Latencia | **63–181 s** en frío (media 113 s) · **0,04 s** con caché |

@@ -68,3 +68,25 @@ jobs:
         # Se ejecuta aparte y con nombre propio: es el subconjunto que tiene que pasar siempre, y
         # verlo como paso independiente deja claro cuando falla ESA puerta y no un test cualquiera.
         run: uv run pytest tests/test_smoke.py -q
+
+  frontend:
+    # El build de la SPA (TypeScript + Vite) se validaba solo en local; ahora es un gate de CI.
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Instalar Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Instalar dependencias del frontend
+        working-directory: frontend
+        run: npm ci
+
+      - name: Build del workbench (tsc + vite)
+        working-directory: frontend
+        run: npm run build

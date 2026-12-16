@@ -37,6 +37,17 @@ DEFAULT_PRE_WINDOW_S = 1.0
 DEFAULT_POST_WINDOW_S = 1.5
 DEFAULT_OVERLAP_GAP_M = 8.0
 DEFAULT_COLLISION_GAP_M = 3.5
+SCHEMA_VERSION = "triage-kinematics-2026.1"
+UNITS = {
+    "t": "s",
+    "x": "m",
+    "y": "m",
+    "speed": "km/h",
+    "throttle": "%",
+    "gap": "m",
+    "delta_v": "km/h",
+    "overlap_proxy": "ratio",
+}
 
 
 def _as_float(value: Any) -> float | None:
@@ -238,6 +249,8 @@ def compute_kinematics(
 
     return {
         "incident_id": str(pack.get("incident_id") or "sin-id"),
+        "schema_version": SCHEMA_VERSION,
+        "units": dict(UNITS),
         "cars": cars,
         "contact_t_s": float(contact_t),
         "samples_a": len(a),

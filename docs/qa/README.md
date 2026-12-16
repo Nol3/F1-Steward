@@ -22,7 +22,7 @@ the evidence for each of those, applied to a system with a failure mode that mak
 | [`exploratory_sessions.md`](exploratory_sessions.md) | 5 charter-based exploratory sessions, with what was **disproved** | Where ~40 % of the defects were actually found |
 | [`accessibility_review.md`](accessibility_review.md) | WCAG 2.1 review with **measured** contrast ratios | Accessibility testing against a standard |
 | [`api_collection.json`](api_collection.json) | Postman collection: 8 requests, contract + negative + state-transition | API testing, ready to import and run |
-| [`coverage_report.md`](coverage_report.md) | **76.90 %** measured coverage, per module, with the gaps named | Why the lowest module is not the riskiest one |
+| [`coverage_report.md`](coverage_report.md) | **76.97 %** measured coverage, per module, with the gaps named | Why the lowest module is not the riskiest one |
 | [`numeros.json`](numeros.json) + [`../../scripts/qa/verificar_numeros.py`](../../scripts/qa/verificar_numeros.py) | The measured numbers, and a checker that **fails CI** when a document asserts a number the project does not have | How a claim in a document stays true |
 
 ---
@@ -43,15 +43,15 @@ Three components, tested as one product:
 
 | | |
 |---|---|
-| Test cases | **541**, all passing |
+| Test cases | **545**, all passing |
 | Smoke suite | **30 cases in ~4 s** — the gate before a release |
 | Defects | **43 raised, 43 closed, 0 open** |
 | Defect types | Logic, validation, data, usability, measurement, performance, integration |
 | Exploratory sessions | 5 charters, ~40 % of defects |
 | API coverage | API + gateway: contract, CORS/auth/rate-limit, errores sanitizados, HITL y triaje determinista |
 | Accessibility | 4 automated WCAG checks |
-| Code coverage | **76.90 %** measured · threshold 70 % declared · reproducible with one command |
-| CI | GitHub Actions: `ruff` + suite con cobertura + cobertura de ramas de `graph.py` + verificador de números; el build del frontend se valida aparte (aún no está en CI) |
+| Code coverage | **76.97 %** measured · threshold 70 % declared · reproducible with one command |
+| CI | GitHub Actions: `ruff` + suite con cobertura + cobertura de ramas de `graph.py` + verificador de números + job `frontend` (`npm ci && npm run build`) |
 
 ---
 
@@ -95,9 +95,9 @@ does not protect the failures that already happened is decoration.
 defect. That correction is kept in the entry, because a defect register that has never been wrong is a
 register nobody is reading carefully.
 
-**4. The gaps are declared.** Accessibility automation was a gap; it was then closed. Load testing,
-frontend build in CI and document-level accessibility review are still gaps, and they are listed as
-gaps with the risk accepted — not quietly dropped.
+**4. The gaps are declared.** Accessibility automation was a gap; it was then closed. Load testing
+and document-level accessibility review are still gaps, and they are listed as gaps with the risk
+accepted — not quietly dropped.
 
 **5. The testing changed the product.** The safeguard against fabricated observations, the separate
 "signs without contact" field, the negation filter, the frame-window anchoring and the removal of the
@@ -110,9 +110,10 @@ performing tests on one.
 
 - **It is not a substitute for a test management tool.** Test cases live in the code and in this
   register, not in Testmo. The tooling would change; the practice is the same.
-- **CI cubre solo el backend.** El workflow ejecuta `ruff`, la suite con cobertura, la cobertura de
-  ramas de `graph.py` y el verificador de números; el build del frontend (`npm run build`) se valida
-  en local y todavía no está en CI. El smoke suite de 30 casos es la puerta rápida antes de publicar.
+- **CI cubre backend y build del frontend.** El workflow ejecuta `ruff`, la suite con cobertura,
+  la cobertura de ramas de `graph.py`, el verificador de números y un job `frontend` con
+  `npm ci && npm run build`. Siguen fuera de CI las pruebas de carga y la revisión de accesibilidad a
+  nivel de documento; el smoke suite de 30 casos es la puerta rápida antes de publicar.
 - **No load or concurrency testing.** There is no production traffic model to test against; testing a
   fiction would produce fictional confidence.
 - **No mobile or Connected TV testing.** This system has no such clients. Listed in the traceability

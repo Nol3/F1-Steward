@@ -28,6 +28,15 @@ un control de fuga de etiqueta (título «Offence» sin contacto).
 | `telemetry_only` | **5/8** | **62,5 %** | 0 | Sin categoría explícita ni título: los 3 casos de procedimiento (límites, salida insegura, forzar) caen a NFA; la telemetría sola no los ve |
 | `title_prior` (ablación) | **6/8** | **75 %** | 2 | Usar el título «Offence/Decision» como pista cambia votos y empeora la agreement: fuga de etiqueta |
 
+## Adaptador FastF1 y contrato de unidades
+
+`src/incident_triage/fastf1_pack.py` convierte telemetría FastF1 (`X`/`Y` en decímetros) a un pack
+con `x`/`y` en **metros** (`FASTF1_XY_SCALE=0.1`), `t` en segundos relativos al contacto y `meta`
+con año/GP/sesión/pilotos/ventana/muestras/warnings. `compute_kinematics` expone además
+`schema_version="triage-kinematics-2026.1"` y `units` explícitas; los campos ausentes siguen siendo
+`null` (nunca se convierten en `false`). Uso: `scripts/extraer_pack_fastf1.py` (requiere FastF1;
+no se ejecuta en CI). Tests propios: `tests/test_fastf1_pack.py`.
+
 ## Cómo se calcula
 
 1. **Cinemática** (`kinematics.py`): hueco mínimo en `[t-1,5 s, t+1,5 s]` (no solo en `t=0`),
