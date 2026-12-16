@@ -1,14 +1,14 @@
 # Roadmap F1-Steward
 
-Fecha de corte: **2026-12-16**. Fuentes: auditoría de `kolyakr/f1-steward` (`a74db43`), roadmap de
+Fecha de corte: **2026-12-17**. Fuentes: auditoría de `kolyakr/f1-steward` (`a74db43`), roadmap de
 portfolio, `docs/triage_eval.md`, `docs/seo_landing.md`, QA y la auditoría delegada (ver
 `Desktop\RAG_F1\docs\2026-12-16_mejora_competitiva.md`).
 
 Estado de referencia: **545 tests**, **76,97 %** de cobertura en clon limpio (5948 sentencias, 1370
 sin cubrir; 45 módulos ≥15 sentencias, media 83,9 %); `ruff` limpio; CI con jobs `test` y
-`frontend`. Último run verde conocido: `49922653410` (2m08s).
+`frontend`. Último run verde del repo público: **`49928164758` (2m30s)** para `3a89bb1`.
 
-## P0 — producto y evidencia (hecho en esta iteración)
+## P0 — producto y evidencia (hecho)
 
 - [x] **Triaje determinista** (`src/incident_triage/`): cinemática en ventana de contacto,
       predicados con procedencia, reglas simbólicas con `rule_id`/referencias, panel de 3
@@ -24,8 +24,8 @@ sin cubrir; 45 módulos ≥15 sentencias, media 83,9 %); `ruff` limpio; CI con j
 - [x] **API de producto**: `POST /incidents/triage`, `GET /regulations/search`, auth/rate limit/
       request-id/errores sanitizados heredados del gateway; documentado en `docs/api_triage.md`.
 - [x] **Workbench y demo**: 4 pestañas; Triage con 3 packs sintéticos + **1 pack FastF1 real**
-      (Monza 2024 VER/NOR, NFA, gap 40,66 m), descarga del resultado en JSON y contrato de unidades
-      visible; demo estática desplegada.
+      (Monza 2024 VER/NOR, NFA, gap 40,66 m), 4 ejemplos, descarga del resultado en JSON y
+      contrato de unidades visible; demo estática desplegada y verificada en navegador.
 - [x] **Benchmark sintético honesto**: `full` 8/8, `rules_only` 8/8, `telemetry_only` 5/8,
       `title_prior` 6/8 + 2 REVIEW (fuga de etiqueta); declarado sintético en todos los sitios.
 - [x] **Panel como crítica, HITL obligatorio**: `human_signoff_required: true`; no se delega la
@@ -58,14 +58,24 @@ sin cubrir; 45 módulos ≥15 sentencias, media 83,9 %); `ruff` limpio; CI con j
 - [x] README canónico `F1-Steward`, badges, tabla comparativa sin nombrar competidores, 4 pestañas.
 - [x] Landing `/f1-steward/` con H1, canonical, JSON-LD `SoftwareApplication`, OG/Twitter 1200×630,
       sitemap, `llms.txt`, `robots.txt`; demo `/demos/f1-steward/` con meta y JSON-LD.
+- [x] **Caso de estudio** en Portfolio: `/f1-steward/caso-estudio/` con `Article` + `FAQPage` +
+      `BreadcrumbList`, cifras y límites, enlazado desde la landing, `sitemap.xml` (4 URLs) y
+      `llms.txt`; E2E y axe en verde; Lighthouse 98/100/100/100.
 - [x] Backlinks propios: README del perfil `github.com/Nol3`, README y landing de `Portfolio_Nol3`,
       proyecto destacado; descripción y 20 topics en GitHub; release `v1.1.0` con caso sintético.
 - [x] IndexNow aceptado (HTTP 202) para Bing/Yandex/Seznam.
-- [ ] **Google Search Console**: la propiedad `https://nol3.vercel.app/` existe pero sigue sin
-      verificar; el modal no respondió a la automatización. Pasos: verificar con etiqueta HTML y
-      «Solicitar indexación» para `/`, `/demos/f1-steward/` y `/f1-steward/`.
-- [ ] **Backlinks externos**: p. ej. un post técnico o directorio que enlace la landing; sin enlaces
-      externos la autoridad de dominio sigue siendo baja.
+- [x] **Google Search Console — configuración**: propiedad `https://nol3.vercel.app/` verificada
+      con el archivo `public/googlec341ecc98db2c4a8.html` (servido en producción, HTTP 200);
+      `sitemap.xml` enviado el 2026-12-17 (3 URL descubiertas; después añadido el caso de estudio →
+      sitemap con 4 URLs). Inspección de URLs: `/` **indexada**; `/f1-steward/` y
+      `/demos/f1-steward/` aún no («Google no reconoce esta URL»); `/f1-steward/caso-estudio/`
+      pendiente de rastreo.
+- [~] **Solicitar indexación**: cupo diario agotado el 2026-12-17 al intentar `/f1-steward/` y
+      `/demos/f1-steward/` («Cuota superada»). Reintentar en 24 h para esas dos y para
+      `/f1-steward/caso-estudio/`; el sitemap ya las anuncia.
+- [~] **Backlinks externos**: material de LinkedIn y dev.to preparado en
+      `Desktop\Linkedin_MOMENTO` (post 2686 caracteres, primer comentario, tarjeta 1:1 y borrador
+      dev.to con canonical); **pendiente publicar** desde las cuentas del propietario.
 - [ ] **Monitorizar indexación**: `site:nol3.vercel.app f1-steward` y consultas de marca; no se puede
       prometer el puesto #1.
 
@@ -77,6 +87,8 @@ sin cubrir; 45 módulos ≥15 sentencias, media 83,9 %); `ruff` limpio; CI con j
 - No se sustituye el RAG híbrido con citas verificadas por FTS5; FTS5 es una segunda ruta barata y
   auditable para el triaje.
 - El vídeo/PDF firmado y el HITL siguen siendo el diferencial frente a un demo de panel LLM.
+- No se garantiza el puesto #1 en Google: se controlan contenido, sitemap, JSON-LD, enlaces y
+  verificación; la indexación y la autoridad las decide el buscador.
 
 ## Verificación reproducible
 
@@ -86,5 +98,8 @@ uv run pytest -q
 uv run python scripts/qa/verificar_numeros.py
 uv run python scripts/generar_packs_triage.py
 uv run python scripts/qa/evaluar_triage.py
+uv run python scripts/generar_packs_reales_triaje.py
+uv run python scripts/qa/evaluar_triage.py --packs docs/demo/triage_packs_reales \
+  --out docs/qa/triage_benchmark_reales.json
 npm --prefix frontend ci && npm --prefix frontend run build
 ```
