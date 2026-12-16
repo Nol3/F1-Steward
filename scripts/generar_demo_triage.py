@@ -25,6 +25,7 @@ SELECTED = (
     "syn-005-unsafe-release",
 )
 OUT = ROOT / "frontend" / "src" / "demo" / "triage.json"
+REAL_PACK = ROOT / "docs" / "demo" / "fastf1_2024_monza_ver_nor_lap1_t10.json"
 
 
 def _clean_citations(hits: list[dict[str, Any]], limit: int = 2) -> list[dict[str, Any]]:
@@ -88,6 +89,26 @@ def main() -> int:
                 "label": pack.get("description") or pack_id,
                 "pack": clean_pack,
                 "result": result,
+            }
+        )
+    if REAL_PACK.is_file():
+        real_pack = json.loads(REAL_PACK.read_text(encoding="utf-8"))
+        real_result = analyze_pack(real_pack)
+        real_result["citations"] = []
+        real_result["citations_available"] = False
+        real_result["citations_note"] = (
+            "Ejemplo FastF1 real sin categoría de procedimiento: el triaje no inventa citas FTS5 "
+            "y se apoya solo en cinemática y reglas."
+        )
+        examples.append(
+            {
+                "id": "fastf1-monza-2024-ver-nor",
+                "label": (
+                    "FastF1 real: Monza 2024, VER vs NOR, vuelta 1 (t=10 s; X/Y de decímetros a metros, "
+                    "sin etiqueta de incidente)"
+                ),
+                "pack": {k: v for k, v in real_pack.items() if k not in {"truth", "gold", "label"}},
+                "result": real_result,
             }
         )
     payload = {

@@ -127,6 +127,7 @@ uv run python scripts/extraer_pack_fastf1.py --year 2024 --gp Monza --session R 
 - Landing estática indexable: [`docs/seo_landing.md`](docs/seo_landing.md) explica la página
   `https://nol3.vercel.app/f1-steward/` y el JSON-LD de la demo.
 - `og-image.png` 1200×630 generada por `scripts/qa/generar_og_image.py` para GitHub/Vercel/OG.
+- [Cómo funciona el triaje y sus unidades](docs/api_triage.md) · [cómo se mide](docs/triage_eval.md) · [roadmap y pendientes de F1-Steward](docs/roadmap_f1_steward.md).
 - Artefactos de la auditoría competitiva y del benchmark: `docs/triage_eval.md`,
   `docs/qa/triage_benchmark.json` y la sección §5.bis de `docs/roadmap_portfolio.md`.
 - El `README` y la demo usan el nombre canónico **F1-Steward** en `<title>`, `h1`, descripción,

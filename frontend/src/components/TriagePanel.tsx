@@ -51,6 +51,17 @@ export function TriagePanel() {
 
   const selected = EXAMPLES.find((item) => item.id === selectedId);
 
+  function downloadJson() {
+    if (!result) return;
+    const blob = new Blob([JSON.stringify(result, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement("a");
+    anchor.href = url;
+    anchor.download = `triage-${selectedId || "resultado"}.json`;
+    anchor.click();
+    URL.revokeObjectURL(url);
+  }
+
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!selected || loading) return;
@@ -95,7 +106,7 @@ export function TriagePanel() {
             >
               {EXAMPLES.map((item) => (
                 <option key={item.id} value={item.id}>
-                  {item.id.replace("syn-", "")}
+                  {item.label}
                 </option>
               ))}
             </select>
@@ -149,9 +160,19 @@ export function TriagePanel() {
             )}
           </div>
           {result && (
-            <span className={`rounded-xl border px-3 py-1.5 text-sm font-bold ${VERDICT_STYLE[verdict] ?? VERDICT_STYLE.REVIEW}`}>
-              {verdict}
-            </span>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className={`rounded-xl border px-3 py-1.5 text-sm font-bold ${VERDICT_STYLE[verdict] ?? VERDICT_STYLE.REVIEW}`}>
+                {verdict}
+              </span>
+              <button
+                type="button"
+                onClick={downloadJson}
+                className="rounded-xl border border-slate-700 px-3 py-1.5 text-xs font-semibold text-slate-200 transition hover:border-sky-400 hover:text-white"
+                aria-label="Descargar el resultado del triaje en JSON"
+              >
+                Descargar JSON
+              </button>
+            </div>
           )}
         </div>
 
@@ -236,6 +257,10 @@ export function TriagePanel() {
               )}
             </div>
 
+            <p className="text-[11px] leading-relaxed text-slate-500">
+              Contrato: {String((result.kinematics as Record<string, unknown>).schema_version ?? "triage-kinematics-2026.1")} ·
+              unidades t s, x/y m, speed km/h (los campos desconocidos se muestran como «—», nunca como «no»).
+            </p>
             <p className="text-[11px] leading-relaxed text-slate-500">{result.disclaimer}</p>
           </div>
         )}
