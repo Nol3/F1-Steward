@@ -1,7 +1,10 @@
 # 🏁 Roadmap de portfolio — F1 Steward
 
-> **Qué es este documento.** El **plan activo** para convertir F1 Steward en la pieza principal del
-> portfolio, orientado al puesto **Junior AI Engineer (Full-Stack)**. Fecha de corte: **2026-12-16**.
+> **Qué es este documento.** Plan de portfolio (2026-12-16) que se conserva como registro de las
+> fases P0–P2 y de las decisiones de producto. **El estado actual y el handoff para nuevas sesiones
+> están en [`roadmap_f1_steward.md`](roadmap_f1_steward.md) (F1-Steward) y en
+> `Portfolio_Nol3/docs/roadmap_nol3_portfolio.md` (portfolio).** Fecha de corte original: 2026-12-16;
+> actualizado el 2026-12-17 con lo entregado después.
 >
 > **Relación con el roadmap técnico.** `docs/roadmap.md` **no se borra ni se reescribe**: queda como
 > el registro histórico del aprendizaje (Fases 0–4, calendario de 7 semanas, matriz para la oferta de
@@ -23,7 +26,7 @@
 | Tests | **545 tests recolectados** (16/12/2026) · smoke suite **30/30 en verde, ~4 s** |
 | Cobertura | **76,97 %** con umbral declarado de 70 % · `ruff` en 0 avisos |
 | Repo | Original privado `github.com/Nol3/F1_steward` (local) + copia pública **`github.com/Nol3/F1-Steward`** (MIT, CI en Actions) |
-| Frontend | SPA React/TS/Tailwind con 3 pestañas; demo pública estática en **https://nol3.vercel.app/demos/f1-steward/** (desplegada desde el portfolio) con fixtures precargados (consulta real de reglamento, comparativa real de telemetría y expediente sintético); sin backend ni claves expuestas |
+| Frontend | SPA React/TS/Tailwind con **4 pestañas** (Reglamento, Race Engineer, Steward forense, Triage); demo pública estática en **https://nol3.vercel.app/demos/f1-steward/** con 4 ejemplos de triaje (3 sintéticos + 1 FastF1 real Monza 2024), descarga JSON y contrato de unidades; landing `/f1-steward/` y caso de estudio `/f1-steward/caso-estudio/`; sin backend ni claves expuestas |
 | Coste / latencia P3 | **$0,0031–0,0045** por análisis (media $0,0038) · **63–181 s** en frío (media 113 s) · **0,04 s** con caché |
 | Acierto P3 | Detección 8/9 · estricta 1/9 · categoría 1/4 · coches 10 % · **n = 9** · control negativo falla |
 | Observabilidad | LangSmith + Langfuse · sobrecarga **+2,7 ms (+1,1 %)** |
@@ -33,9 +36,7 @@ Notas de honestidad que también hay que llevar al portfolio:
 - `docs/qa/coverage_report.md` está regenerado con la foto de hoy (**545 tests, 76,97 %** en clon
   limpio; más tests y mayor cobertura con PDFs/Qdrant/caché FastF1 locales); cuando cambie la suite hay que volver
   a ejecutar `scripts/qa/cobertura_por_modulo.py`.
-- El CI público **está en verde en Actions** (run `49891913531`, 3m20s, Ubuntu con ffmpeg): lint,
-  suite con cobertura, verificador de números y smoke. Los tests de smoke ya no dependen del `.env`
-  local (se arregló la resolución de roles para clones limpios).
+- El CI público **está en verde en Actions** con jobs `test` y `frontend` (últimos runs: `49936056774`, 3m9s y `49928164758`, 2m30s): `ruff`, suite con cobertura, ramas de `graph.py`, verificador de números, smoke y `npm ci && npm run build`; ffmpeg preinstalado o `apt` con timeout. Los tests de smoke ya no dependen del `.env` local.
 - La precisión de P3 es una muestra pequeña y el control negativo falla. En el portfolio se cuenta
   con su `n` y como **triage que se abstiene**, no como oráculo.
 
@@ -292,3 +293,28 @@ bloquean la primera publicación.
 **Si se interrumpe aquí:** el estado de partida está en la sección 1; el siguiente paso es P0·1, y la
 primera tarea técnica sin esperar a nadie es el gateway de P0·3 (CORS, auth, request-id, `/plots` y
 warm-up del RAG) junto al esqueleto de la SPA de P0·2.
+
+
+---
+
+## 9 · Actualización 2026-12-17 (lo entregado después del plan)
+
+Este bloque resume lo que ya está hecho y remite al roadmap activo; no repetir el trabajo:
+
+- [x] Copia pública **https://github.com/Nol3/F1-Steward** (MIT) con CI verde y snapshot sincronizado.
+- [x] Workbench con 4 pestañas, demo pública estática y caso de estudio en
+      **https://nol3.vercel.app/f1-steward/caso-estudio/** (`Article` + `FAQPage` +
+      `BreadcrumbList`, cifras y límites).
+- [x] Triaje determinista, FTS5/BM25, adaptador FastF1 real, contrato de unidades/desconocidos y
+      benchmark real n=4 (1/4 honesto) documentado en `docs/triage_eval.md` y
+      `docs/api_triage.md`.
+- [x] 545 tests / 76,97 % de cobertura en clon limpio; `ruff` limpio; CI con frontend.
+- [x] Google Search Console: propiedad verificada, sitemap enviado con 4 URLs, home indexada;
+      quedan solicitar indexación de landing, demo y caso de estudio (cuota diaria) y publicar
+      LinkedIn/dev.to desde `Linkedin_MOMENTO/`.
+- [x] Roadmap activo y handoff: **`docs/roadmap_f1_steward.md`** y
+      `Portfolio_Nol3/docs/roadmap_nol3_portfolio.md`.
+- [x] Artefactos, informes y campaña: `RAG_F1/` y `Linkedin_MOMENTO/`.
+
+**Para retomar:** usar `docs/roadmap_f1_steward.md` §0 y §9; las secciones 1–8 de este documento
+son el plan histórico y las decisiones de diseño que siguen vigentes (no reescribir el orquestador).

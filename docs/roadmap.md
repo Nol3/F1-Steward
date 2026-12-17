@@ -9,6 +9,14 @@
 > **Para retomar el trabajo, empieza por esa sección**: tiene el estado medido y la lista de lo que
 > falta, marcando lo que está bloqueado en una decisión de una persona y lo que no.
 
+> **Actualización 2026-12-17 — documento histórico de aprendizaje.** El estado operativo, el
+> backlog priorizado y el handoff para nuevas sesiones viven en
+> [`roadmap_f1_steward.md`](roadmap_f1_steward.md) (producto, calidad, benchmark y SEO de
+> F1-Steward) y [`roadmap_portfolio.md`](roadmap_portfolio.md) (portfolio). Las cifras y los hitos
+> de este documento se actualizaron el 16–17/12/2026; referencias antiguas (466 tests, estado a
+> 2026-10-11) son históricas y no deben usarse como estado actual.
+
+
 
 Este roadmap está diseñado para dominar el ecosistema de LLMs (**LangChain**, **LlamaIndex**, **LangGraph**) y herramientas de observabilidad/evaluación (**LangSmith**, **Langfuse**) aplicados directamente a datos reales de **Fórmula 1**.
 
