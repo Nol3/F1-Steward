@@ -1,0 +1,335 @@
+{
+  "incident_id": "fia-2026-azerbaijan-race-b",
+  "title": "FIA 2026 Azerbaiyán carrera B: coches 41/30",
+  "cars": [
+    "LIN",
+    "LAW"
+  ],
+  "rows": [
+    {
+      "t": -1.9,
+      "car": "LAW",
+      "x": -970.9,
+      "y": -553.0,
+      "speed": 225.0,
+      "brake": 0.0,
+      "throttle": 12.0
+    },
+    {
+      "t": -1.9,
+      "car": "LIN",
+      "x": -1064.8,
+      "y": -622.4,
+      "speed": 75.0,
+      "brake": 0.0,
+      "throttle": 0.0
+    },
+    {
+      "t": -1.64,
+      "car": "LAW",
+      "x": -983.7,
+      "y": -562.8,
+      "speed": 220.0,
+      "brake": 0.0,
+      "throttle": 0.0
+    },
+    {
+      "t": -1.64,
+      "car": "LIN",
+      "x": -1069.6,
+      "y": -623.7,
+      "speed": 71.0,
+      "brake": 0.0,
+      "throttle": 0.0
+    },
+    {
+      "t": -1.36,
+      "car": "LAW",
+      "x": -997.0,
+      "y": -572.7,
+      "speed": 214.0,
+      "brake": 1.0,
+      "throttle": 0.0
+    },
+    {
+      "t": -1.36,
+      "car": "LIN",
+      "x": -1074.6,
+      "y": -623.6,
+      "speed": 67.0,
+      "brake": 0.0,
+      "throttle": 3.0
+    },
+    {
+      "t": -1.2,
+      "car": "LAW",
+      "x": -1009.0,
+      "y": -581.7,
+      "speed": 198.0,
+      "brake": 1.0,
+      "throttle": 0.0
+    },
+    {
+      "t": -1.2,
+      "car": "LIN",
+      "x": -1079.2,
+      "y": -621.7,
+      "speed": 67.0,
+      "brake": 0.0,
+      "throttle": 18.0
+    },
+    {
+      "t": -0.9,
+      "car": "LAW",
+      "x": -1016.1,
+      "y": -587.1,
+      "speed": 170.0,
+      "brake": 1.0,
+      "throttle": 0.0
+    },
+    {
+      "t": -0.9,
+      "car": "LIN",
+      "x": -1081.9,
+      "y": -619.5,
+      "speed": 72.0,
+      "brake": 0.0,
+      "throttle": 40.0
+    },
+    {
+      "t": -0.66,
+      "car": "LAW",
+      "x": -1024.6,
+      "y": -593.6,
+      "speed": 149.0,
+      "brake": 1.0,
+      "throttle": 0.0
+    },
+    {
+      "t": -0.66,
+      "car": "LIN",
+      "x": -1085.2,
+      "y": -615.7,
+      "speed": 79.0,
+      "brake": 0.0,
+      "throttle": 52.0
+    },
+    {
+      "t": -0.5,
+      "car": "LAW",
+      "x": -1029.7,
+      "y": -597.7,
+      "speed": 149.0,
+      "brake": 1.0,
+      "throttle": 0.0
+    },
+    {
+      "t": -0.5,
+      "car": "LIN",
+      "x": -1087.2,
+      "y": -612.6,
+      "speed": 79.0,
+      "brake": 0.0,
+      "throttle": 52.0
+    },
+    {
+      "t": -0.2,
+      "car": "LAW",
+      "x": -1038.4,
+      "y": -604.9,
+      "speed": 125.0,
+      "brake": 1.0,
+      "throttle": 0.0
+    },
+    {
+      "t": -0.2,
+      "car": "LIN",
+      "x": -1090.5,
+      "y": -606.1,
+      "speed": 91.0,
+      "brake": 0.0,
+      "throttle": 68.0
+    },
+    {
+      "t": 0.0,
+      "car": "LAW",
+      "x": -1046.4,
+      "y": -611.3,
+      "speed": 107.0,
+      "brake": 1.0,
+      "throttle": 0.0
+    },
+    {
+      "t": 0.0,
+      "car": "LIN",
+      "x": -1093.7,
+      "y": -598.0,
+      "speed": 102.0,
+      "brake": 0.0,
+      "throttle": 75.0
+    },
+    {
+      "t": 0.48,
+      "car": "LAW",
+      "x": -1054.3,
+      "y": -616.9,
+      "speed": 89.0,
+      "brake": 1.0,
+      "throttle": 0.0
+    },
+    {
+      "t": 0.48,
+      "car": "LIN",
+      "x": -1097.4,
+      "y": -587.5,
+      "speed": 123.0,
+      "brake": 0.0,
+      "throttle": 100.0
+    },
+    {
+      "t": 0.6,
+      "car": "LAW",
+      "x": -1056.8,
+      "y": -618.5,
+      "speed": 89.0,
+      "brake": 1.0,
+      "throttle": 0.0
+    },
+    {
+      "t": 0.6,
+      "car": "LIN",
+      "x": -1098.6,
+      "y": -583.6,
+      "speed": 123.0,
+      "brake": 0.0,
+      "throttle": 100.0
+    },
+    {
+      "t": 0.8,
+      "car": "LAW",
+      "x": -1060.9,
+      "y": -620.7,
+      "speed": 82.0,
+      "brake": 1.0,
+      "throttle": 0.0
+    },
+    {
+      "t": 0.8,
+      "car": "LIN",
+      "x": -1100.7,
+      "y": -576.9,
+      "speed": 134.0,
+      "brake": 0.0,
+      "throttle": 100.0
+    },
+    {
+      "t": 1.039,
+      "car": "LAW",
+      "x": -1068.1,
+      "y": -623.4,
+      "speed": 79.0,
+      "brake": 0.0,
+      "throttle": 0.0
+    },
+    {
+      "t": 1.039,
+      "car": "LIN",
+      "x": -1104.6,
+      "y": -564.0,
+      "speed": 140.0,
+      "brake": 0.0,
+      "throttle": 100.0
+    },
+    {
+      "t": 1.419,
+      "car": "LAW",
+      "x": -1073.1,
+      "y": -623.9,
+      "speed": 71.0,
+      "brake": 0.0,
+      "throttle": 10.0
+    },
+    {
+      "t": 1.419,
+      "car": "LIN",
+      "x": -1107.6,
+      "y": -553.8,
+      "speed": 152.0,
+      "brake": 0.0,
+      "throttle": 100.0
+    },
+    {
+      "t": 1.64,
+      "car": "LAW",
+      "x": -1077.0,
+      "y": -622.9,
+      "speed": 71.0,
+      "brake": 0.0,
+      "throttle": 13.0
+    },
+    {
+      "t": 1.64,
+      "car": "LIN",
+      "x": -1112.8,
+      "y": -535.7,
+      "speed": 155.0,
+      "brake": 0.0,
+      "throttle": 100.0
+    },
+    {
+      "t": 1.92,
+      "car": "LAW",
+      "x": -1082.8,
+      "y": -618.7,
+      "speed": 73.0,
+      "brake": 0.0,
+      "throttle": 31.0
+    },
+    {
+      "t": 1.92,
+      "car": "LIN",
+      "x": -1117.9,
+      "y": -519.2,
+      "speed": 165.0,
+      "brake": 0.0,
+      "throttle": 100.0
+    }
+  ],
+  "meta": {
+    "source": "fastf1",
+    "schema_version": "triage-pack-2026.1",
+    "xy_scale": 0.1,
+    "units": {
+      "t": "s",
+      "x": "m",
+      "y": "m",
+      "speed": "km/h",
+      "brake": "0/1",
+      "throttle": "%"
+    },
+    "window": {
+      "t_center_s": 8090.212,
+      "half_window_s": 2.0
+    },
+    "samples": {
+      "LIN": 16,
+      "LAW": 16,
+      "total": {
+        "LIN": 16,
+        "LAW": 16
+      }
+    },
+    "warnings": [],
+    "fia_case": "B",
+    "fia_source": "FIA, GP Azerbaiyan 2026: mensajes de la vuelta 40 (incidente Turn 1, coches 41/30), 41 (bajo investigacion) y 44 (NO FURTHER ACTION)",
+    "fia_sanction": "no further action",
+    "fia_message_t_s": null,
+    "fia_lap": 40,
+    "contact_t_s": 8090.21,
+    "min_gap_raw_m": 49.13,
+    "resolution_note": "FastF1 posiciones ~11.8 m; el instante del mensaje FIA no es el del contacto; t_contact es el minimo de distancia en la ventana previa al mensaje (o en la vuelta FIA)."
+  },
+  "truth": "NFA",
+  "label_basis": "sancion FIA revisado/sin mas investigacion o no further action -> NFA",
+  "description": "FIA B: coches 41/30 (LIN vs LAW), categoria=ninguna, sancion=no further action"
+}

@@ -37,15 +37,17 @@ con año/GP/sesión/pilotos/ventana/muestras/warnings. `compute_kinematics` expo
 `null` (nunca se convierten en `false`). Uso: `scripts/extraer_pack_fastf1.py` (requiere FastF1;
 no se ejecuta en CI). Tests propios: `tests/test_fastf1_pack.py`.
 
-## Benchmark real (n=4, FastF1 + etiquetas FIA)
+## Benchmark real (n=5, FastF1 + etiquetas FIA)
 
 `docs/qa/triage_benchmark_reales.json` y `docs/demo/triage_packs_reales/` contienen un set
-**real** extraído con `scripts/generar_packs_reales_triaje.py` de la sprint de Singapur 2026
-(FastF1, coches reales) y etiquetado con mensajes de race control de la FIA
-(`data/processed/casos_evaluacion.jsonl`). Solo entran los casos con dos coches y timestamp en la
-fuente: S1 (PER/STR, `causing_a_collision`), S3 (BOR/ALB, `causing_a_collision`), S5 (GAS/HUL,
-`revisado, sin mas investigacion`) y S6 (NOR/PIA, `causing_a_collision`). S2 y S4 quedan fuera
-porque la FIA solo nombra un coche y el triaje necesita dos.
+**real** extraído con `scripts/generar_packs_reales_triaje.py` de la sprint de Singapur 2026 y de
+la carrera de Azerbaiyán 2026 (FastF1, coches reales) y etiquetado con mensajes de race control de
+la FIA (`data/processed/casos_evaluacion.jsonl`). Solo entran los casos con dos coches y una
+referencia temporal o de vuelta en la fuente: S1 (PER/STR, `causing_a_collision`), S3 (BOR/ALB,
+`causing_a_collision`), S5 (GAS/HUL, `revisado, sin mas investigacion`) y S6 (NOR/PIA,
+`causing_a_collision`) de Singapur, más B (LIN/LAW, vuelta 40, `no further action`) de Azerbaiyán.
+S2 y S4 quedan fuera porque la FIA solo nombra un coche; A queda fuera porque implica tres coches y
+el triaje de cinemática es de dos.
 
 | Caso | Etiqueta FIA (`truth`) | Predicción `full` | ¿Acierto? |
 |---|---|---|---|
@@ -53,20 +55,24 @@ porque la FIA solo nombra un coche y el triaje necesita dos.
 | S3 | PENALTY | NFA | no |
 | S5 | NFA | PENALTY | no |
 | S6 | PENALTY | NFA | no |
+| B | NFA | NFA | sí |
 
-Resultado honesto: **1/4 (25 %)** en todos los modos (full, rules_only, telemetry_only y
+Resultado honesto: **2/5 (40 %)** en todos los modos (full, rules_only, telemetry_only y
 title_prior; sin abstenciones). No se ha maquillado: el set real saca a la luz los límites de la
 telemetría pública:
 
 - La etiqueta es la categoría/disposición FIA (`causing_a_collision` → `PENALTY`;
-  `revisado, sin más investigación` → `NFA`), **no una sanción final**; se guarda en `label_basis`.
+  `revisado, sin más investigación` / `no further action` → `NFA`), **no una sanción final**; se
+  guarda en `label_basis`.
 - El instante del mensaje FIA no es el del contacto; el script elige el mínimo de distancia en la
-  ventana previa al mensaje. En S3 la telemetría no muestra acercamiento (9,34 m en unidades
-  escaladas) y en S6 el mínimo queda a 2,38 m con resolución ~11,8 m: ambos acaban en `NFA`
-  cuando la FIA los etiqueta como colisión.
+  ventana previa al mensaje (o en la vuelta FIA cuando la fuente solo da `vuelta N`). En S3 la
+  telemetría no muestra acercamiento (9,34 m en unidades escaladas) y en S6 el mínimo queda a
+  2,38 m con resolución ~11,8 m: ambos acaban en `NFA` cuando la FIA los etiqueta como colisión.
 - En S5 la telemetría sí ve contacto (gap ~0,1 m) y el sistema propone `PENALTY`, pero la FIA lo
   revisó y dijo «sin más investigación». Es un falso positivo real, no un fallo del arnés.
-- `n=4` es pequeño y de una sola sesión; sirve de **regresión real y aviso de dominios**, no de
+- En B (Azerbaiyán, vuelta 40) la ventana de la vuelta da un hueco mínimo de 49,13 m, sin contacto
+  apreciable; el sistema propone `NFA`, que coincide con el `no further action` de la FIA.
+- `n=5` es pequeño y de dos sesiones; sirve de **regresión real y aviso de dominios**, no de
   muestra representativa. Ampliar a ≥30 casos reales con etiquetas revisadas por personas sigue
   como P1 en `docs/roadmap_f1_steward.md`.
 

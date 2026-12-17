@@ -360,9 +360,10 @@
     "fia_source": "FIA, sprint de Singapur 2026, t=6109.9s (v11): TURN 1 INCIDENT INVOLVING CARS 10 (GAS) AND 27 (HUL) NOTED (y t=6638.9s: REVIEWED NO FURTHER INVESTIGATION)",
     "fia_sanction": "revisado, sin mas investigacion",
     "fia_message_t_s": 6109.9,
+    "fia_lap": null,
     "contact_t_s": 5773.65,
     "min_gap_raw_m": 0.1,
-    "resolution_note": "FastF1 posiciones ~11.8 m; el instante del mensaje FIA no es el del contacto; t_contact es el minimo de distancia en la ventana previa al mensaje."
+    "resolution_note": "FastF1 posiciones ~11.8 m; el instante del mensaje FIA no es el del contacto; t_contact es el minimo de distancia en la ventana previa al mensaje (o en la vuelta FIA)."
   },
   "truth": "NFA",
   "label_basis": "sancion FIA revisado/sin mas investigacion o no further action -> NFA",

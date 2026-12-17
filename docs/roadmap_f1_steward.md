@@ -38,7 +38,7 @@ Repositorios:
 | Commits recientes (público) | `d695a09` docs roadmap · `3a89bb1` benchmark real n=4 · `8cfc6e1` demo 4 packs · `96c6b70` demo real |
 | Frontend | React 19 + Vite + Tailwind 4, 4 pestañas (Reglamento, Race Engineer, Steward forense, Triage). Demo estática con 4 ejemplos de triaje. |
 | Benchmark sintético | n=8: `full` 8/8, `rules_only` 8/8, `telemetry_only` 5/8, `title_prior` 6/8 (+2 REVIEW, fuga de etiqueta) |
-| Benchmark real | n=4 (sprint Singapur 2026, FastF1 + etiquetas FIA): **1/4** en todos los modos; ver §5 |
+| Benchmark real | n=5 (sprint Singapur 2026 + carrera Azerbaiyán 2026, FastF1 + etiquetas FIA): **2/5** en todos los modos; ver §5 |
 | Evals P1.7 | Router heurístico 11/12; router LLM real 12/12; P2 guionizado 6/6; P3 n=9 detección 8/9, estricta 1/9, categoría 1/4, coches 10,4 %; coste forense ~$0,0038, 113 s frío / 0,04 s caché |
 | Search Console | Propiedad `https://nol3.vercel.app/` **verificada** con archivo `googlec341ecc98db2c4a8.html`; sitemap enviado con 4 URLs; `/` **indexada**; landing, demo y caso de estudio pendientes (ver §7) |
 
@@ -172,18 +172,22 @@ Estados: `[x]` hecho · `[~]` parcial/en curso · `[ ]` pendiente · `[B]` bloqu
       en docs, README, landing y Portfolio; `verificar_numeros.py` OK.
 - [x] **F1-P1-04 Tests del adaptador** (`tests/test_fastf1_pack.py`, 4 tests).
 - [x] **F1-P1-05 QA docs al día** (`docs/qa/README.md`: 30 smoke, 43 defectos, CI real).
-- [~] **F1-P1-06 Benchmark real etiquetado** — hecho n=4, falta ampliar:
-      - Hecho: `docs/demo/triage_packs_reales/fia-2026-singapore-sprint-s{1,3,5,6}.json`,
-        `docs/qa/triage_benchmark_reales.json`, `scripts/generar_packs_reales_triaje.py`.
-      - Resultado: **1/4** en todos los modos (S1 PENALTY acierta; S3 y S6 salen NFA por falta de
-        señal con resolución ~11,8 m; S5 sale PENALTY y la FIA lo revisó como NFA). Etiqueta =
-        categoría/disposición FIA, no sanción final. S2 y S4 fuera por tener un solo coche.
+- [~] **F1-P1-06 Benchmark real etiquetado** — hecho n=5 en dos sesiones, falta ampliar:
+      - Hecho: packs `fia-2026-singapore-sprint-s{1,3,5,6}.json` y `fia-2026-azerbaijan-race-b.json`,
+        `docs/qa/triage_benchmark_reales.json`, `scripts/generar_packs_reales_triaje.py` (ampliado
+        para leer `vuelta N` y cargar varias sesiones).
+      - Resultado: **2/5 (40 %)** en todos los modos (S1 PENALTY y B NFA aciertan; S3 y S6 salen
+        NFA por falta de señal con resolución ~11,8 m; S5 sale PENALTY y la FIA lo revisó como NFA).
+        Etiqueta = categoría/disposición FIA, no sanción final. S2/S4 fuera por un solo coche y A
+        por tres coches.
       - Siguiente: sumar más casos reales de dos coches con etiquetas humanas (revisar
         `data/processed/casos_evaluacion.jsonl`, `data/processed/decisions.jsonl` y sesiones en
         `data/f1_cache/`: 2024 Japón, España, Gran Bretaña, Italia, EE. UU.; 2026 Singapur,
-        Azerbaiyán), guardar `label_basis` y fuente, medir agreement global y por categoría.
+        Azerbaiyán), guardar `label_basis` y fuente, medir agreement global y por categoría. Las
+        sesiones 2024 no traen `race_control_messages` y FastF1 no pudo descargarlas en esta
+        máquina (sin red para la API); las 2026 en caché solo tienen dos carreras con mensajes.
       - Criterio de cierre: **≥30 packs reales** con etiqueta revisada por personas y resultados
-        separados de detección/categoría/veredicto. No maquillar el 1/4 actual.
+        separados de detección/categoría/veredicto. No maquillar el 2/5 actual.
       - Trampas conocidas: el timestamp del mensaje FIA no es el del contacto; `pos_data` puede
         venir con ceros repetidos; los coches deben ser dos; la sanción final no está en
         `casos_evaluacion.jsonl`.
@@ -253,7 +257,7 @@ Estados: `[x]` hecho · `[~]` parcial/en curso · `[ ]` pendiente · `[B]` bloqu
 banco de regresión; **no** es una muestra real de la FIA. La ablación `title_prior` demuestra fuga
 de etiqueta; por eso `use_title_prior=false` por defecto.
 
-### 5.2 Benchmark real (n=4)
+### 5.2 Benchmark real (n=5)
 
 `docs/qa/triage_benchmark_reales.json` · packs `docs/demo/triage_packs_reales/` · script
 `scripts/generar_packs_reales_triaje.py`. Fuente: sprint de Singapur 2026 (FastF1) + mensajes FIA de
@@ -265,11 +269,12 @@ de etiqueta; por eso `use_title_prior=false` por defecto.
 | S3 | 5/23 BOR/ALB | PENALTY | NFA | no | sin acercamiento en telemetría (9,34 m) |
 | S5 | 10/27 GAS/HUL | NFA | PENALTY | no | telemetría ve gap ~0,1 m; FIA revisó NFA |
 | S6 | 1/81 NOR/PIA | PENALTY | NFA | no | mínimo 2,38 m con resolución ~11,8 m |
+| B | 41/30 LIN/LAW | NFA | NFA | sí | vuelta 40 Azerbaiyán; hueco mínimo 49,13 m, FIA `no further action` |
 
-Resultado **1/4 (25 %)** en full/rules_only/telemetry_only/title_prior. Límites: n=4 de una sesión;
-etiqueta = categoría/disposición FIA, no sanción final; `title_prior` no aporta; S2/S4 excluidos
-(la FIA solo nombra un coche). Cualquier mejora de reglas debe re-evaluar ambos sets y no tocar
-`truth` para subir el score.
+Resultado **2/5 (40 %)** en full/rules_only/telemetry_only/title_prior. Límites: n=5 de dos
+sesiones; etiqueta = categoría/disposición FIA, no sanción final; `title_prior` no aporta; S2/S4
+excluidos (la FIA solo nombra un coche) y A excluido (tres coches). Cualquier mejora de reglas debe
+re-evaluar ambos sets y no tocar `truth` para subir el score.
 
 ### 5.3 Forense P3 y otros
 
@@ -331,7 +336,7 @@ sitemap, canonical, `llms.txt` y IndexNow; no reutilizar el archivo de verificac
 - **Bloqueo humano**: cuota diaria de «Solicitar indexación» hasta 24 h; publicar LinkedIn/dev.to
   desde cuentas propias; la verificación de Google ya está hecha.
 - **Datos**: no hay corpus Apéndice L/DSG redistribuible; los 727 casos del competidor no están en
-  su repo y no se copian. Los sets propios son n=8 sintético + n=4 real; no presentarlos como
+  su repo y no se copian. Los sets propios son n=8 sintético + n=5 real; no presentarlos como
   precisión real.
 - **Calidad**: no romper el contrato de unidades/`null`; no usar título por defecto; mantener HITL.
 - **Publicación**: sincronizar la copia pública por parche normal, no `--force`; vigilar que

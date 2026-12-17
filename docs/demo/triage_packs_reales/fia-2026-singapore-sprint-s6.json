@@ -342,9 +342,10 @@
     "fia_source": "FIA, sprint de Singapur 2026, t=7188.9s (v20): TURN 5 INCIDENT INVOLVING CARS 1 (NOR) AND 81 (PIA) NOTED - CAUSING A COLLISION",
     "fia_sanction": "notado; investigado despues de la sprint",
     "fia_message_t_s": 7188.9,
+    "fia_lap": null,
     "contact_t_s": 7052.81,
     "min_gap_raw_m": 2.38,
-    "resolution_note": "FastF1 posiciones ~11.8 m; el instante del mensaje FIA no es el del contacto; t_contact es el minimo de distancia en la ventana previa al mensaje."
+    "resolution_note": "FastF1 posiciones ~11.8 m; el instante del mensaje FIA no es el del contacto; t_contact es el minimo de distancia en la ventana previa al mensaje (o en la vuelta FIA)."
   },
   "category": "collision",
   "truth": "PENALTY",

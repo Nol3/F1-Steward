@@ -306,7 +306,7 @@ Este bloque resume lo que ya está hecho y remite al roadmap activo; no repetir 
       **https://nol3.vercel.app/f1-steward/caso-estudio/** (`Article` + `FAQPage` +
       `BreadcrumbList`, cifras y límites).
 - [x] Triaje determinista, FTS5/BM25, adaptador FastF1 real, contrato de unidades/desconocidos y
-      benchmark real n=4 (1/4 honesto) documentado en `docs/triage_eval.md` y
+      benchmark real n=5 (2/5 honesto, Singapur y Azerbaiyán) documentado en `docs/triage_eval.md` y
       `docs/api_triage.md`.
 - [x] 545 tests / 76,97 % de cobertura en clon limpio; `ruff` limpio; CI con frontend.
 - [x] Google Search Console: propiedad verificada, sitemap enviado con 4 URLs, home indexada;

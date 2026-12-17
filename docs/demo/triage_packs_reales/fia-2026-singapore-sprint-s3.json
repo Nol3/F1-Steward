@@ -270,9 +270,10 @@
     "fia_source": "FIA, sprint de Singapur 2026, t=5800.9s (v8): TURN 16 INCIDENT INVOLVING CARS 23 (ALB) AND 5 (BOR) NOTED - CAUSING A COLLISION",
     "fia_sanction": "notado; bajo investigacion despues de la sprint",
     "fia_message_t_s": 5800.9,
+    "fia_lap": null,
     "contact_t_s": 4830.47,
     "min_gap_raw_m": 9.34,
-    "resolution_note": "FastF1 posiciones ~11.8 m; el instante del mensaje FIA no es el del contacto; t_contact es el minimo de distancia en la ventana previa al mensaje."
+    "resolution_note": "FastF1 posiciones ~11.8 m; el instante del mensaje FIA no es el del contacto; t_contact es el minimo de distancia en la ventana previa al mensaje (o en la vuelta FIA)."
   },
   "category": "collision",
   "truth": "PENALTY",

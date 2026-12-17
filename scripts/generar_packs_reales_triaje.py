@@ -1,9 +1,10 @@
 """Genera packs de triaje REALES etiquetados desde FastF1 + casos FIA documentados.
 
 Fuente de etiquetas: `data/processed/casos_evaluacion.jsonl` (mensajes de race control de la
-FIA para la sprint de Singapur 2026). Solo se usan casos con dos coches identificados y con
-marca temporal `t=...s` en la fuente; los casos de un solo coche (S2, S4) no se pueden pasar al
-triaje de dos coches y se declaran fuera del set.
+FIA para la sprint de Singapur 2026 y la carrera de Azerbaiyán 2026). Solo se usan casos con dos
+coches identificados y con marca temporal `t=...s` o `vuelta N` en la fuente; los casos de un solo
+coche (S2, S4) y el de tres coches (A) no se pueden pasar al triaje de dos coches y se declaran
+fuera del set. Para `vuelta N` se busca el mínimo de distancia entre ambos coches en esa vuelta.
 
 Mapeo de etiqueta (se guarda en `label_basis` para que nadie lo confunda con una sancion final):
   - categoria FIA `causing_a_collision` -> `PENALTY`
@@ -89,15 +90,22 @@ def _nearest_value(times: np.ndarray, values: np.ndarray, t: float, tol: float =
     return None if best is None else float(best)
 
 
-def _contact_time(session: Any, cars: tuple[str, str], t_message: float) -> tuple[float, float]:
+def _contact_time(
+    session: Any,
+    cars: tuple[str, str],
+    t_message: float,
+    *,
+    t_start: float | None = None,
+) -> tuple[float, float]:
     race_start = float(session.laps["LapStartTime"].min().total_seconds())
+    lower = (t_start - 2.0) if t_start is not None else (race_start + 60.0)
     a = _series(session, cars[0])
     b = _series(session, cars[1])
     n = min(len(a["t"]), len(b["t"]))
     t = a["t"][:n]
     d = np.sqrt((a["x"][:n] - b["x"][:n]) ** 2 + (a["y"][:n] - b["y"][:n]) ** 2)
     mask = (
-        (t > race_start + 60.0)
+        (t >= lower)
         & (t <= t_message)
         & (a["status"][:n] == "OnTrack")
         & (b["status"][:n] == "OnTrack")
@@ -106,7 +114,7 @@ def _contact_time(session: Any, cars: tuple[str, str], t_message: float) -> tupl
         & (d > 0.05)
     )
     if not mask.any():
-        window = (t > race_start + 60.0) & (t <= t_message)
+        window = (t >= lower) & (t <= t_message)
         if not window.any():
             window = t <= t_message
         idxs = np.where(window)[0]
@@ -149,56 +157,113 @@ def _rows_for(session: Any, num: str, t_center: float, half_window: float) -> li
     return rows
 
 
+def _session_and_window(
+    caso: dict[str, Any],
+    sessions: dict[str, Any],
+) -> tuple[Any, float, float, float | None, dict[str, Any]] | None:
+    """Devuelve (sesión, t_mensaje, coches, t_inicio_ventana, metadatos) o None si no aplica."""
+    cars = [str(c) for c in (caso.get("coches") or [])]
+    if len(cars) != 2:
+        return None
+    case_id = str(caso.get("caso"))
+    source = str(caso.get("fuente") or "")
+    match_t = re.search(r"t=(\d+(?:\.\d+)?)s", source)
+    match_lap = re.search(r"vuelta (\d+)", source, re.IGNORECASE)
+    if case_id.startswith("S") and match_t:
+        key = "singapore_sprint"
+        if key not in sessions:
+            sessions[key] = T.load_session(2026, "Singapore", "S", telemetry=True)
+        session = sessions[key]
+        t_message = float(match_t.group(1))
+        meta = {
+            "session_label": "2026 Singapur sprint",
+            "prefix": "fia-2026-singapore-sprint",
+            "fia_message_t_s": t_message,
+            "t_start": None,
+        }
+    elif case_id == "B" and match_lap:
+        key = "azerbaijan_race"
+        if key not in sessions:
+            sessions[key] = T.load_session(2026, "Azerbaijan", "R", telemetry=True)
+        session = sessions[key]
+        lap = int(match_lap.group(1))
+        laps = session.laps
+        current = laps[laps["LapNumber"] == lap]
+        following = laps[laps["LapNumber"] == lap + 1]
+        if current.empty or following.empty:
+            raise ValueError(f"caso {case_id}: no hay vueltas {lap}/{lap + 1} en la sesión")
+        t_start = float(current["LapStartTime"].min().total_seconds())
+        t_end = float(following["LapStartTime"].min().total_seconds())
+        t_message = t_end
+        meta = {
+            "session_label": "2026 Azerbaiyán carrera",
+            "prefix": "fia-2026-azerbaijan-race",
+            "fia_lap": lap,
+            "t_start": t_start,
+            "t_message": round(t_end, 2),
+        }
+    else:
+        return None
+    return session, t_message, cars, meta["t_start"], meta
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--out-dir", type=Path, default=OUT_DIR)
     args = parser.parse_args()
 
-    session = T.load_session(2026, "Singapore", "S", telemetry=True)
-    num_to_code = {}
-    for code in session.laps["Driver"].dropna().unique():
-        info = session.get_driver(str(code))
-        num_to_code[str(info["DriverNumber"])] = str(code)
-
     args.out_dir.mkdir(parents=True, exist_ok=True)
     for old in args.out_dir.glob("*.json"):
         old.unlink()
+    sessions: dict[str, Any] = {}
+    codes_cache: dict[str, dict[str, str]] = {}
     summary: list[dict[str, Any]] = []
     for line in CASOS.read_text(encoding="utf-8").splitlines():
         caso = json.loads(line)
-        cars = [str(c) for c in (caso.get("coches") or [])]
-        if len(cars) != 2 or not str(caso.get("caso")).startswith("S"):
+        prepared = _session_and_window(caso, sessions)
+        if prepared is None:
             continue
-        match = re.search(r"t=(\d+(?:\.\d+)?)s", str(caso.get("fuente") or ""))
-        if not match:
-            continue
-        t_message = float(match.group(1))
-        codes: tuple[str, str] = (str(num_to_code.get(cars[0], cars[0])), str(num_to_code.get(cars[1], cars[1])))
-        t_contact, min_gap_raw = _contact_time(session, (cars[0], cars[1]), t_message)
+        session, t_message, cars, t_start, meta = prepared
+        if meta.get("prefix") not in codes_cache:
+            mapping: dict[str, str] = {}
+            for code in session.laps["Driver"].dropna().unique():
+                info = session.get_driver(str(code))
+                mapping[str(info["DriverNumber"])] = str(code)
+            codes_cache[meta["prefix"]] = mapping
+        num_to_code = codes_cache[meta["prefix"]]
+        codes: tuple[str, str] = (
+            str(num_to_code.get(cars[0], cars[0])),
+            str(num_to_code.get(cars[1], cars[1])),
+        )
+        t_contact, min_gap_raw = _contact_time(
+            session, (cars[0], cars[1]), t_message, t_start=t_start
+        )
         rows_a = _rows_for(session, cars[0], t_contact, HALF_WINDOW_S)
         rows_b = _rows_for(session, cars[1], t_contact, HALF_WINDOW_S)
         truth, basis = _truth_from_fia(caso)
         category = "collision" if caso.get("categoria") == "causing_a_collision" else None
         case_id = str(caso["caso"])
+        incident_id = f"{meta['prefix']}-{case_id.lower()}"
         pack = pack_from_telemetry(
             rows_a,
             rows_b,
-            incident_id=f"fia-2026-singapore-sprint-{case_id.lower()}",
+            incident_id=incident_id,
             car_labels=codes,
             t_center=t_contact,
             half_window_s=HALF_WINDOW_S,
-            title=f"FIA 2026 Singapur sprint {case_id}: coches {cars[0]}/{cars[1]}",
+            title=f"FIA {meta['session_label']} {case_id}: coches {cars[0]}/{cars[1]}",
             category=category,
             source_meta={
                 "fia_case": case_id,
                 "fia_source": caso.get("fuente"),
                 "fia_sanction": caso.get("sancion"),
-                "fia_message_t_s": t_message,
+                "fia_message_t_s": meta.get("fia_message_t_s"),
+                "fia_lap": meta.get("fia_lap"),
                 "contact_t_s": round(t_contact, 2),
                 "min_gap_raw_m": round(min_gap_raw * 0.1, 2),
                 "resolution_note": (
                     "FastF1 posiciones ~11.8 m; el instante del mensaje FIA no es el del contacto; "
-                    "t_contact es el minimo de distancia en la ventana previa al mensaje."
+                    "t_contact es el minimo de distancia en la ventana previa al mensaje (o en la vuelta FIA)."
                 ),
             },
         )
@@ -208,11 +273,12 @@ def main() -> int:
             f"FIA {case_id}: coches {cars[0]}/{cars[1]} ({codes[0]} vs {codes[1]}), "
             f"categoria={caso.get('categoria') or 'ninguna'}, sancion={caso.get('sancion')}"
         )
-        path = args.out_dir / f"fia-2026-singapore-sprint-{case_id.lower()}.json"
+        path = args.out_dir / f"{incident_id}.json"
         path.write_text(json.dumps(pack, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         summary.append(
             {
                 "caso": case_id,
+                "incident_id": incident_id,
                 "coches": cars,
                 "pilotos": list(codes),
                 "truth": truth,
