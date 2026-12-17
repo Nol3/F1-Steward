@@ -280,7 +280,7 @@ etiqueta = categoría/disposición FIA, no sanción final; `title_prior` no apor
 Propiedad: `https://nol3.vercel.app/` (URL prefix). Verificación: archivo HTML
 `googlec341ecc98db2c4a8.html` en `Portfolio_Nol3/public/` (sirve HTTP 200 en
 `https://nol3.vercel.app/googlec341ecc98db2c4a8.html`). También existe la cuenta
-`alejandrocp95btl@gmail.com` como segunda cuenta; la propiedad puede verse desde la cuenta
+la cuenta propietaria y una segunda cuenta de Gmail; la propiedad puede verse desde la cuenta
 propietaria; si hace falta, añadir la otra como Propietario en Configuración → Usuarios y permisos.
 
 Sitemap: `https://nol3.vercel.app/sitemap.xml` con 4 URLs:
