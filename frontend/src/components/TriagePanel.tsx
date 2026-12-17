@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import triageDemo from "../demo/triage.json";
 import { ApiError, runTriage, type TriageResult } from "../api";
-import { DEMO_DELAY_MS, DEMO_MODE } from "../demoData";
+import { DEMO_DELAY_MS, DEMO_MODE } from "../demoFlag";
 
 interface TriageExample {
   id: string;

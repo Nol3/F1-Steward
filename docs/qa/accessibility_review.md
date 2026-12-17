@@ -99,15 +99,17 @@ claiming the check passed.
 
 ---
 
-## 5. Declared gap — no automated accessibility check for the whole report
+## 5. Document-level review — partially automated (2026-12-17)
 
-The contrast, the colour-independence and the alt text are now asserted in the suite. **What is still
-manual** is the review of the report *as a document*: heading order, table structure, and the language
-switching above.
+The contrast, the colour-independence and the alt text are asserted in the suite. For the report
+*as a document*, `scripts/qa/revisar_pdf_accesible.py` now audits the PDF automatically: text layer,
+metadata, `/Lang` (the generator sets `lang="es"`), document title in the viewer
+(`/DisplayDocTitle`) and whether it is tagged (`StructTreeRoot`/`MarkInfo`). Results and limits are
+in [`accesibilidad_documental.md`](accesibilidad_documental.md).
 
-This is a real gap and it is recorded in `traceability_matrix.md` (REQ-21) rather than closed by
-declaration. The honest position: three specific WCAG failures are now prevented by tests; the
-document-level review is a manual pass that has been done once.
+**Still manual / open:** tagged PDF (PDF/UA), per-image `/Alt`, heading/table semantics and the
+inline language switching above. The automated audit says so explicitly instead of calling the PDF
+"accessible"; the Markdown/HTML report remains the accessible reading version.
 
 ---
 

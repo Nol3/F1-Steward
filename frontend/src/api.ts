@@ -6,7 +6,6 @@ import {
   demoChat,
   demoRegulation,
 } from "./demoData";
-import triageDemo from "./demo/triage.json";
 
 export const API_URL = (
   (import.meta.env.VITE_API_URL as string | undefined) ?? "http://127.0.0.1:8077"
@@ -394,6 +393,7 @@ export async function runTriage(
 ): Promise<TriageResult> {
   if (DEMO_MODE) {
     await wait(DEMO_DELAY_MS);
+    const { default: triageDemo } = await import("./demo/triage.json");
     const examples = (triageDemo.examples ?? []) as unknown as { pack: Record<string, unknown>; result: TriageResult }[];
     const match = examples.find((item) => item.pack.incident_id === pack.incident_id);
     if (match) return structuredClone(match.result);

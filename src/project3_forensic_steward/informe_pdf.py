@@ -204,6 +204,8 @@ def expediente_a_pdf(expediente, destino: Path | None = None) -> Path:
         title=f"Expediente {expediente.analisis.clave}",
         author="F1 LLM Lab — Steward forense (apoyo al triaje, no sustituye a los comisarios)",
         subject="Analisis de incidente con evidencia visual y limites declarados",
+        lang="es",
+        displayDocTitle=True,
     )
 
     def _pie(pdf, _doc):

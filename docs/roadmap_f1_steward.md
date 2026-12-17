@@ -190,9 +190,15 @@ Estados: `[x]` hecho · `[~]` parcial/en curso · `[ ]` pendiente · `[B]` bloqu
 - [ ] **F1-P1-07 Corpus Apéndice L / DSG** — pendiente por derechos: no redistribuir PDFs FIA.
       Si se añade corpus local, reconstruir FTS5, comprobar citas de colisión y actualizar
       `citations_note`; no incluir PDFs en la copia pública.
-- [ ] **F1-P1-08 Carga y accesibilidad documental** — pruebas de carga (p. ej. `locust`/`hey` sobre
-      `/health`, `/regulations/search`, `/incidents/triage`) y revisión de accesibilidad a nivel de
-      documento del expediente PDF. Fuera de CI por ahora.
+- [x] **F1-P1-08 Carga y accesibilidad documental** — hecho 2026-12-17:
+      - carga: `scripts/qa/carga_api.py` (100 peticiones, concurrencia 8, pack real S1, sin citas:
+        100/0, p50 17,86 ms, p95 26,71 ms, p99 27,90 ms, ~407,6 req/s en uvicorn local); resultado en
+        `RAG_F1/logs/2026-12-17_carga_triage.json` y `docs/qa/load_test.md`;
+      - accesibilidad del PDF: `scripts/qa/revisar_pdf_accesible.py`; el generador ahora pone
+        `lang="es"` y `displayDocTitle=True`; auditoría en
+        `RAG_F1/logs/2026-12-17_pdf_accesibilidad.json` y `docs/qa/accesibilidad_documental.md`.
+      - límite honesto: no es benchmark de producción ni PDF/UA; carga fuera de CI; etiquetado PDF
+        y `/Alt` por imagen siguen pendientes y declarados.
 - [ ] **F1-P1-09 Re-medición cuando cambien tests**: cualquier test nuevo sube el contador; ejecutar
       §3.2 y actualizar Portfolio; no editar solo un archivo.
 

@@ -21,6 +21,8 @@ the evidence for each of those, applied to a system with a failure mode that mak
 | [`traceability_matrix.md`](traceability_matrix.md) | **35 requirements** → acceptance criteria → tests, **including the gaps** | Requirements traceability, and an honest coverage claim |
 | [`exploratory_sessions.md`](exploratory_sessions.md) | 5 charter-based exploratory sessions, with what was **disproved** | Where ~40 % of the defects were actually found |
 | [`accessibility_review.md`](accessibility_review.md) | WCAG 2.1 review with **measured** contrast ratios | Accessibility testing against a standard |
+| [`accesibilidad_documental.md`](accesibilidad_documental.md) | Auditoría automática del PDF del expediente (texto, metadatos, `/Lang`, etiquetado) y límites PDF/UA | Qué se puede medir y qué sigue siendo manual |
+| [`load_test.md`](load_test.md) | Prueba de carga reproducible de `POST /incidents/triage` (p50/p95/p99, throughput, errores) | Línea base de latencia, sin disfrazarla de SLA |
 | [`api_collection.json`](api_collection.json) | Postman collection: 8 requests, contract + negative + state-transition | API testing, ready to import and run |
 | [`coverage_report.md`](coverage_report.md) | **76.97 %** measured coverage, per module, with the gaps named | Why the lowest module is not the riskiest one |
 | [`numeros.json`](numeros.json) + [`../../scripts/qa/verificar_numeros.py`](../../scripts/qa/verificar_numeros.py) | The measured numbers, and a checker that **fails CI** when a document asserts a number the project does not have | How a claim in a document stays true |
@@ -96,8 +98,9 @@ defect. That correction is kept in the entry, because a defect register that has
 register nobody is reading carefully.
 
 **4. The gaps are declared.** Accessibility automation was a gap; it was then closed. Load testing
-and document-level accessibility review are still gaps, and they are listed as gaps with the risk
-accepted — not quietly dropped.
+now has a reproducible local harness (`scripts/qa/carga_api.py`, baseline in `load_test.md`) and the
+PDF has a partial automated audit (`revisar_pdf_accesible.py`, `accesibilidad_documental.md`); they
+are still manual QA tools outside CI, and tagged PDF/PDF-UA remains an open gap — not quietly dropped.
 
 **5. The testing changed the product.** The safeguard against fabricated observations, the separate
 "signs without contact" field, the negation filter, the frame-window anchoring and the removal of the

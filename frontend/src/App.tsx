@@ -1,9 +1,18 @@
-import { useState } from "react";
-import { DEMO_MODE } from "./demoData";
-import { RegulationsPanel } from "./components/RegulationsPanel";
-import { RaceEngineerPanel } from "./components/RaceEngineerPanel";
-import { ForensicPanel } from "./components/ForensicPanel";
-import { TriagePanel } from "./components/TriagePanel";
+import { lazy, Suspense, useState } from "react";
+import { DEMO_MODE } from "./demoFlag";
+
+const RegulationsPanel = lazy(() =>
+  import("./components/RegulationsPanel").then((m) => ({ default: m.RegulationsPanel })),
+);
+const RaceEngineerPanel = lazy(() =>
+  import("./components/RaceEngineerPanel").then((m) => ({ default: m.RaceEngineerPanel })),
+);
+const ForensicPanel = lazy(() =>
+  import("./components/ForensicPanel").then((m) => ({ default: m.ForensicPanel })),
+);
+const TriagePanel = lazy(() =>
+  import("./components/TriagePanel").then((m) => ({ default: m.TriagePanel })),
+);
 
 type TabId = "reglamento" | "race-engineer" | "forense" | "triage";
 
@@ -150,10 +159,18 @@ export default function App() {
         </div>
 
         <div className="mt-6">
-          {tab === "reglamento" && <RegulationsPanel />}
-          {tab === "race-engineer" && <RaceEngineerPanel />}
-          {tab === "forense" && <ForensicPanel />}
-          {tab === "triage" && <TriagePanel />}
+          <Suspense
+            fallback={
+              <div className="card p-5 text-sm text-slate-400" role="status">
+                Cargando módulo…
+              </div>
+            }
+          >
+            {tab === "reglamento" && <RegulationsPanel />}
+            {tab === "race-engineer" && <RaceEngineerPanel />}
+            {tab === "forense" && <ForensicPanel />}
+            {tab === "triage" && <TriagePanel />}
+          </Suspense>
         </div>
       </main>
 
